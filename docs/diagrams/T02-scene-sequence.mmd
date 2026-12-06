@@ -1,0 +1,28 @@
+sequenceDiagram
+    participant UI as 场景页面
+    participant API as api
+    participant S as strategy
+    participant R as Repository/UoW
+    participant C as control
+    participant D as Gateway
+    UI->>API: trigger(sceneId,requestId)
+    API->>S: scene intent
+    S->>R: 读场景、传感有效性、配置、接管
+    alt 离家有人或读数无效
+        S-->>UI: 409 CONDITION_BLOCKED，无执行计划
+    else 获准
+        S->>R: 保存执行快照、逐动作计划、租约/fence
+        R-->>S: commit
+        S-->>UI: 202 executionId
+        loop 到期动作，设备间可并行，同设备串行
+            C->>R: 重验授权、取消、过期和fence
+            opt 温控引用
+                C-->>S: core action.due 事件（无反向import）
+                S->>R: 用最新有效读数和配置生成即时动作组
+            end
+            C->>D: 下发有效指令
+            D-->>C: ACK或失败
+            C->>R: 持久结果，提交后广播进度
+        end
+        R-->>UI: 可恢复查询的真实逐项汇总
+    end

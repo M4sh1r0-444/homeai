@@ -1,0 +1,7 @@
+ Container homeai-stage2-test-backend-run-3c0cb7ce3a45 Creating 
+ Container homeai-stage2-test-backend-run-3c0cb7ce3a45 Created 
+All checks passed!
+Layer check passed (AST only; responsibility review still required).
+Exported HTTP and WS contracts; no database connection.
+....................                                                     [100%]
+20 passed in 11.23s

@@ -1,0 +1,28 @@
+stateDiagram-v2
+    [*] --> 灯设备
+    state 灯设备 {
+        state 连接状态 {
+            [*] --> offline
+            offline --> online: 有效心跳并全量对齐
+            online --> offline: 超过6真实秒无心跳
+        }
+        --
+        state 确认工作状态 {
+            [*] --> restoring
+            restoring --> off: 恢复确认 power=false
+            restoring --> on: 恢复确认 power=true
+            off --> on: ACK或上报 power=true
+            on --> off: ACK或上报 power=false
+            off --> off: 亮度或色温确认更新
+            on --> on: 亮度或色温确认更新
+        }
+    }
+    灯设备 --> archived: 删除关联家具并归档
+    archived --> [*]: 保留只读历史，不再接受控制
+    note right of 灯设备
+        连接状态与工作状态正交。
+        pending属于命令，不是设备状态。
+        brightness=0不隐式改变power。
+        失败/超时不虚构确认状态；迟到上报可更新物理状态。
+        归档后只读历史，不再接受控制。
+    end note

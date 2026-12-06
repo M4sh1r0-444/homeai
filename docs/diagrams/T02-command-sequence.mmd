@@ -1,0 +1,28 @@
+sequenceDiagram
+    actor User as 用户
+    participant UI as 三处视图/deviceStore
+    participant API as api
+    participant S as strategy
+    participant R as Repository/UoW
+    participant C as control
+    participant D as Gateway
+    participant B as core总线/WS
+    User->>UI: 单能力设值
+    UI->>UI: 独立pending，仍展示旧确认值
+    UI->>API: POST command(requestId,capability,value)
+    API->>API: session/Origin/CSRF/schema
+    API->>S: execute(intent)
+    S->>R: 读取能力、接管、在线性并仲裁
+    S->>R: 原子保存幂等占位、接管、fence、计划和初始日志
+    R-->>S: commit
+    S-->>API: 已提交的Command
+    API-->>UI: 202，仅受理
+    C->>R: 扫描到期计划并核对fence
+    C->>D: 幂等设值，最多3次尝试
+    D-->>C: ACK / 拒绝 / 超时
+    C->>R: 状态+版本+历史+命令结果同事务
+    R-->>C: commit
+    C->>B: 发布提交后事件
+    B-->>UI: command.updated / device.updated
+    UI->>UI: 按版本去重，确认后更新，清pending
+    Note over UI,B: 重连先订阅再快照；无WS轮询。此时序属于后续设计，T01未实现。

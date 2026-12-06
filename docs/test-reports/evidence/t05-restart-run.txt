@@ -1,0 +1,112 @@
+Exception in thread Thread-1 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\21279\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\21279\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\21279\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1599, in _readerthread
+    buffer.append(fh.read())
+                  ^^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc5 in position 0: invalid continuation byte
+{
+  "project": "homeai-stage2-test",
+  "database": "homeai_test",
+  "signal": "SIGKILL",
+  "beforeKill": [
+    {
+      "requestId": "f745b55a-6d21-4c9e-a584-01d7ffea8192",
+      "capability": "power",
+      "value": true,
+      "deviceId": "88888888-8888-4888-8888-888888888888",
+      "source": "manual",
+      "status": "sent",
+      "attempts": 1,
+      "version": 2,
+      "createdAt": "2026-12-05T20:00:25.790284Z",
+      "sentAt": "2026-12-05T20:00:25.821419Z",
+      "finishedAt": null,
+      "errorCode": null
+    },
+    {
+      "requestId": "585bac28-df38-4280-9124-d3e7a07ad198",
+      "capability": "brightness",
+      "value": 27,
+      "deviceId": "88888888-8888-4888-8888-888888888888",
+      "source": "manual",
+      "status": "pending",
+      "attempts": 0,
+      "version": 1,
+      "createdAt": "2026-12-05T20:00:25.994492Z",
+      "sentAt": null,
+      "finishedAt": null,
+      "errorCode": null
+    }
+  ],
+  "afterRestart": [
+    {
+      "requestId": "f745b55a-6d21-4c9e-a584-01d7ffea8192",
+      "capability": "power",
+      "value": true,
+      "deviceId": "88888888-8888-4888-8888-888888888888",
+      "source": "manual",
+      "status": "success",
+      "attempts": 2,
+      "version": 4,
+      "createdAt": "2026-12-05T20:00:25.790284Z",
+      "sentAt": "2026-12-05T20:00:26.151120Z",
+      "finishedAt": "2026-12-05T20:00:30.584371Z",
+      "errorCode": null
+    },
+    {
+      "requestId": "585bac28-df38-4280-9124-d3e7a07ad198",
+      "capability": "brightness",
+      "value": 27,
+      "deviceId": "88888888-8888-4888-8888-888888888888",
+      "source": "manual",
+      "status": "timeout",
+      "attempts": 3,
+      "version": 5,
+      "createdAt": "2026-12-05T20:00:25.994492Z",
+      "sentAt": "2026-12-05T20:00:31.294126Z",
+      "finishedAt": "2026-12-05T20:00:31.676503Z",
+      "errorCode": "ACK_TIMEOUT"
+    }
+  ],
+  "sessionPreserved": true,
+  "beforeVersion": 221,
+  "afterVersion": 226,
+  "beforePhysical": {
+    "physicalRevision": 59,
+    "requests": {},
+    "state": {
+      "brightness": 43,
+      "color_temp": 4500,
+      "power": false
+    }
+  },
+  "afterPhysical": {
+    "physicalRevision": 61,
+    "requests": {
+      "585bac28-df38-4280-9124-d3e7a07ad198": {
+        "attempts": 3,
+        "commandCount": 1,
+        "receiptCount": 1,
+        "status": "timeout"
+      },
+      "f745b55a-6d21-4c9e-a584-01d7ffea8192": {
+        "attempts": 2,
+        "commandCount": 1,
+        "receiptCount": 1,
+        "status": "success"
+      }
+    },
+    "state": {
+      "brightness": 27,
+      "color_temp": 4500,
+      "power": true
+    }
+  },
+  "sameRequestReplayNoEffect": true,
+  "exitCode": 0
+}

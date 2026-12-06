@@ -1,0 +1,351 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\homeai\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/history.spec.js",
+      "tests/control.spec.js",
+      "--project=chrome-1366"
+    ],
+    "configFile": "D:\\homeai\\frontend\\playwright.config.js",
+    "rootDir": "D:/homeai/frontend/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/homeai/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome-1366",
+        "name": "chrome-1366",
+        "testDir": "D:/homeai/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "D:/homeai/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome-1920",
+        "name": "chrome-1920",
+        "testDir": "D:/homeai/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "D:/homeai/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "msedge-1366",
+        "name": "msedge-1366",
+        "testDir": "D:/homeai/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "D:/homeai/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "msedge-1920",
+        "name": "msedge-1920",
+        "testDir": "D:/homeai/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\homeai\\frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chrome-1366",
+        "testDir": "D:\\homeai\\frontend\\tests",
+        "snapshotDir": "D:\\homeai\\frontend\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:8081",
+          "trace": "off",
+          "screenshot": "off",
+          "channel": "chrome",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chrome-1366"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../docs/test-reports/evidence/t10-playwright.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "control.spec.js",
+      "file": "control.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "真实页面单灯闭环：pending、ACK三处更新、刷新保留",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome-1366",
+              "projectName": "chrome-1366",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1287,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"关闭\",\u001b[22m\n\u001b[32m-   \"关闭\",\u001b[39m\n\u001b[31m+   \"关闭亮度：37%色温：4500K开关：关闭\",\u001b[39m\n\u001b[2m    \"关闭\",\u001b[22m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"关闭\",\u001b[22m\n\u001b[32m-   \"关闭\",\u001b[39m\n\u001b[31m+   \"关闭亮度：37%色温：4500K开关：关闭\",\u001b[39m\n\u001b[2m    \"关闭\",\u001b[22m\n\u001b[2m  ]\u001b[22m\n    at D:\\homeai\\frontend\\tests\\control.spec.js:14:31",
+                    "location": {
+                      "file": "D:\\homeai\\frontend\\tests\\control.spec.js",
+                      "column": 31,
+                      "line": 14
+                    },
+                    "snippet": " \u001b[90m 12 |\u001b[39m   \u001b[90m// Observe all three projections together, immediately after real HTTP acceptance.\u001b[39m\n \u001b[90m 13 |\u001b[39m   \u001b[36mconst\u001b[39m atAcceptance \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m ({values\u001b[33m:\u001b[39m [\u001b[32m'floor-power'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'list-power'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'panel-power'\u001b[39m]\u001b[33m.\u001b[39mmap(id \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mquerySelector(\u001b[32m`[data-testid=\"${id}\"]`\u001b[39m)\u001b[33m.\u001b[39mtextContent)\u001b[33m,\u001b[39m pending\u001b[33m:\u001b[39m \u001b[33m!\u001b[39m\u001b[33m!\u001b[39mdocument\u001b[33m.\u001b[39mquerySelector(\u001b[32m'[data-testid=\"pending-power\"]'\u001b[39m)}))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 14 |\u001b[39m   expect(atAcceptance\u001b[33m.\u001b[39mvalues)\u001b[33m.\u001b[39mtoEqual([before\u001b[33m,\u001b[39m before\u001b[33m,\u001b[39m before])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 15 |\u001b[39m   expect(atAcceptance\u001b[33m.\u001b[39mpending)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 16 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m id \u001b[36mof\u001b[39m [\u001b[32m'floor-power'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'list-power'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'panel-power'\u001b[39m]) \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(id))\u001b[33m.\u001b[39mtoHaveText(target)\u001b[33m;\u001b[39m\n \u001b[90m 17 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'pending-power'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\homeai\\frontend\\tests\\control.spec.js",
+                        "column": 31,
+                        "line": 14
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"关闭\",\u001b[22m\n\u001b[32m-   \"关闭\",\u001b[39m\n\u001b[31m+   \"关闭亮度：37%色温：4500K开关：关闭\",\u001b[39m\n\u001b[2m    \"关闭\",\u001b[22m\n\u001b[2m  ]\u001b[22m\n\n  12 |   // Observe all three projections together, immediately after real HTTP acceptance.\n  13 |   const atAcceptance = await page.evaluate(() => ({values: ['floor-power', 'list-power', 'panel-power'].map(id => document.querySelector(`[data-testid=\"${id}\"]`).textContent), pending: !!document.querySelector('[data-testid=\"pending-power\"]')}));\n> 14 |   expect(atAcceptance.values).toEqual([before, before, before]);\n     |                               ^\n  15 |   expect(atAcceptance.pending).toBe(true);\n  16 |   for (const id of ['floor-power', 'list-power', 'panel-power']) await expect(page.getByTestId(id)).toHaveText(target);\n  17 |   await expect(page.getByTestId('pending-power')).toHaveCount(0);\n    at D:\\homeai\\frontend\\tests\\control.spec.js:14:31"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T07:34:21.434Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\homeai\\frontend\\test-results\\control-真实页面单灯闭环：pending、ACK三处更新、刷新保留-chrome-1366\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\homeai\\frontend\\tests\\control.spec.js",
+                    "column": 31,
+                    "line": 14
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "229aa3d7e70b21aee442-d89c74f3727a870162bc",
+          "file": "control.spec.js",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "真实HTTP：同号重放、不同值冲突、成员可控制且不能管理",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome-1366",
+              "projectName": "chrome-1366",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1560,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T07:34:25.334Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "229aa3d7e70b21aee442-9f9a03e02e0ea78203af",
+          "file": "control.spec.js",
+          "line": 27,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "history.spec.js",
+      "file": "history.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T10 真数值历史、布尔事件、三处一致及归档后历史",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "browserVersion",
+                  "description": "158.0.8127.88"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chrome-1366",
+              "projectName": "chrome-1366",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2913,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T07:34:27.482Z",
+                  "annotations": [
+                    {
+                      "type": "browserVersion",
+                      "description": "158.0.8127.88"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "256e00334ecda521afce-493c02296a928481f1e4",
+          "file": "history.spec.js",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "T10 枚举事件、加载/错误重试/空历史与离线控件",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome-1366",
+              "projectName": "chrome-1366",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1870,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T07:34:30.406Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "256e00334ecda521afce-6cf1809a2f4b8fa92ccc",
+          "file": "history.spec.js",
+          "line": 36,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T07:34:20.594Z",
+    "duration": 12208.496000000001,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,15 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test tests/catalog.spec.js tests/control.spec.js --project=chrome-1366
+
+
+Running 4 tests using 1 worker
+
+(node:39048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chrome-1366] › tests\catalog.spec.js:4:1 › T07 管理界面注册加湿器、通用图布放和动态能力真实控制 (4.2s)
+  ok 2 [chrome-1366] › tests\catalog.spec.js:39:1 › T07 每类本地示意图可访问 (742ms)
+  ok 3 [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.4s)
+  ok 4 [chrome-1366] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.2s)
+
+  4 passed (10.7s)

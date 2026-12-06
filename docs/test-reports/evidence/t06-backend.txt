@@ -1,0 +1,6 @@
+ Container homeai-stage2-test-backend-run-1706ef19074b Creating 
+ Container homeai-stage2-test-backend-run-1706ef19074b Created 
+All checks passed!
+Layer check passed (AST only; responsibility review still required).
+................                                                         [100%]
+16 passed in 10.78s

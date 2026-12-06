@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-06T07:55:54.749598+00:00",
+  "document": {
+    "widthCm": 600,
+    "heightCm": 500,
+    "rooms": [],
+    "walls": [],
+    "objects": [
+      {
+        "id": "640b0a35-07b2-4068-abce-b9eb16556ee0",
+        "typeCode": "stage4_sample_humidifier_item",
+        "name": "样例加湿器",
+        "xCm": 120,
+        "yCm": 180,
+        "widthCm": 30,
+        "depthCm": 30,
+        "heightCm": 45,
+        "rotationDeg": 0,
+        "attributes": {}
+      }
+    ],
+    "furnitureTypes": [
+      {
+        "code": "stage4_sample_humidifier_item",
+        "name": "样例加湿器模板",
+        "category": "appliance",
+        "defaultWidthCm": 30,
+        "defaultDepthCm": 30,
+        "defaultHeightCm": 45,
+        "iconKey": "generic",
+        "imagePath": "/assets/generic.svg",
+        "attributeDefinitions": [],
+        "deviceTypeCode": "stage4_sample_humidifier"
+      }
+    ],
+    "deviceTypes": [
+      {
+        "code": "stage4_sample_humidifier",
+        "name": "样例加湿器",
+        "iconKey": "generic",
+        "capabilities": [
+          {
+            "key": "power",
+            "label": "开关",
+            "dataType": "boolean",
+            "writable": true,
+            "defaultValue": false
+          },
+          {
+            "key": "humidity_target",
+            "label": "目标湿度",
+            "dataType": "number",
+            "writable": true,
+            "defaultValue": 50,
+            "min": 20,
+            "max": 80,
+            "step": 5,
+            "unit": "%"
+          }
+        ]
+      }
+    ]
+  }
+}

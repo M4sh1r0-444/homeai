@@ -1,0 +1,25 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test tests/control.spec.js tests/reliability.spec.js --grep 真实页面单灯闭环|两次断WS
+
+
+Running 8 tests using 1 worker
+
+(node:43128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.4s)
+  ok 2 [chrome-1366] › tests\reliability.spec.js:54:1 › 两次断WS后真实轮询并在恢复后快照对齐 (8.6s)
+(node:48056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [chrome-1920] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.5s)
+  ok 4 [chrome-1920] › tests\reliability.spec.js:54:1 › 两次断WS后真实轮询并在恢复后快照对齐 (8.2s)
+(node:57492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 5 [msedge-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.8s)
+  ok 6 [msedge-1366] › tests\reliability.spec.js:54:1 › 两次断WS后真实轮询并在恢复后快照对齐 (8.3s)
+(node:59156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 7 [msedge-1920] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.5s)
+  ok 8 [msedge-1920] › tests\reliability.spec.js:54:1 › 两次断WS后真实轮询并在恢复后快照对齐 (16.8s)
+
+  8 passed (57.0s)

@@ -1,0 +1,27 @@
+ Container homeai-stage2-test-backend-run-cdff54ce913b Creating 
+ Container homeai-stage2-test-backend-run-cdff54ce913b Created 
+Found 3 errors (3 fixed, 0 remaining).
+Layer check passed (AST only; responsibility review still required).
+Exported HTTP and WS contracts; no database connection.
+.........F......................                                         [100%]
+=================================== FAILURES ===================================
+______________ test_all_ws_variants_schema_and_model_and_bad_time ______________
+
+    def test_all_ws_variants_schema_and_model_and_bad_time():
+        schema = event_schema()
+        validator = Draft202012Validator(schema, format_checker=FormatChecker())
+        Draft202012Validator.check_schema(schema)
+        for model in EVENTS:
+            local = model.model_json_schema()
+            payload = sample(local, local.get("$defs", {}))
+            validator.validate(payload)
+            EventAdapter.validate_python(payload)
+            payload["occurredAt"] = "not-a-time"
+>           with pytest.raises(ValidationError):
+E           Failed: DID NOT RAISE ValidationError
+
+tests/test_contracts.py:48: Failed
+=========================== short test summary info ============================
+FAILED tests/test_contracts.py::test_all_ws_variants_schema_and_model_and_bad_time
+1 failed, 31 passed in 12.85s
+

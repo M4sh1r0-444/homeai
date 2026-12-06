@@ -1,0 +1,41 @@
+{
+  "applicationAuthUnchangedDuringTests": true,
+  "applicationAuthPreservedAfterUpgradeAndSeed": true,
+  "tables": {
+    "audit_logs": {
+      "rows": 5,
+      "sha256": "e0b21b2a43e87a4cf03a7417b35a85d454fb548d70ddad749546d090f5b906ac"
+    },
+    "login_rates": {
+      "rows": 2,
+      "sha256": "a58196a3f758329532bda130f31091ef3114d6952019bf56c9641c058b5580fd"
+    },
+    "sessions": {
+      "rows": 3,
+      "sha256": "a1046debcba78440c6b6a94719f023d3734db2dc179d268f2d833fb04b3301e0"
+    },
+    "users": {
+      "rows": 2,
+      "sha256": "9e408e2e864d77fa783ea7d4a1c05de46931fc27b7bd86dade0151a789c07cbc"
+    }
+  },
+  "applicationAuthPreservedDuringFinalResume": true,
+  "finalResumeTables": {
+    "audit_logs": {
+      "rows": 5,
+      "sha256": "e0b21b2a43e87a4cf03a7417b35a85d454fb548d70ddad749546d090f5b906ac"
+    },
+    "login_rates": {
+      "rows": 2,
+      "sha256": "a58196a3f758329532bda130f31091ef3114d6952019bf56c9641c058b5580fd"
+    },
+    "sessions": {
+      "rows": 3,
+      "sha256": "a1046debcba78440c6b6a94719f023d3734db2dc179d268f2d833fb04b3301e0"
+    },
+    "users": {
+      "rows": 2,
+      "sha256": "9e408e2e864d77fa783ea7d4a1c05de46931fc27b7bd86dade0151a789c07cbc"
+    }
+  }
+}

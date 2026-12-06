@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "taskStates": {
+    "T00": "已验收",
+    "T01": "已验收",
+    "T02": "已验收",
+    "T03": "已验收",
+    "T04": "已验收",
+    "T05": "已验收",
+    "T06": "待开始",
+    "T07": "待开始",
+    "T08": "待开始",
+    "T09": "待开始",
+    "T10": "待开始",
+    "T11": "待开始",
+    "T12": "待开始",
+    "T13": "待开始",
+    "T14": "待开始",
+    "T15": "待开始",
+    "T16": "待开始",
+    "T17": "待开始"
+  },
+  "filesChecked": 263,
+  "localMarkdownLinksChecked": 194,
+  "configurationRefusals": [
+    {
+      "arguments": [
+        "scripts/validate_env.py",
+        ".env",
+        "--test"
+      ],
+      "exitCode": 1,
+      "refused": true
+    },
+    {
+      "arguments": [
+        "scripts/validate_env.py",
+        ".env.example"
+      ],
+      "exitCode": 1,
+      "refused": true
+    },
+    {
+      "arguments": [
+        "scripts/validate_env.py",
+        ".missing-stage3-env"
+      ],
+      "exitCode": 1,
+      "refused": true
+    },
+    {
+      "arguments": [
+        "scripts/configure.py"
+      ],
+      "exitCode": 1,
+      "refused": true
+    }
+  ],
+  "sensitiveValuePaths": [],
+  "tokenValuePaths": [],
+  "ignoredLocalPaths": 4,
+  "httpOperations": 57,
+  "implementedHttpOperations": 16,
+  "unimplementedHttpOperations": 41,
+  "browserEvidence": {
+    "startTime": "2026-12-06T05:58:26.579Z",
+    "duration": 142059.305,
+    "expected": 40,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "browserEvidenceFile": "docs/test-reports/evidence/t05-final-playwright.json",
+  "realRestartPassing": true,
+  "applicationAuthUnchangedDuringTests": true,
+  "errors": [],
+  "exitCode": 0
+}

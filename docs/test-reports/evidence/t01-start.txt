@@ -1,0 +1,176 @@
+����У��ͨ����Ŀ����Ŀ=homeai-stage2�����ݿ�=homeai_app
+29.8.0
+ Image homeai-stage2-backend Building 
+ Image homeai-stage2-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 933B 0.0s done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 DONE 0.0s
+
+#3 [frontend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 428B done
+#3 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 732B done
+#2 DONE 0.1s
+
+#4 [frontend internal] load metadata for docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85
+#4 DONE 0.1s
+
+#5 [backend internal] load metadata for docker.io/library/python:3.12.5-slim@sha256:c24c34b502635f1f7c4e99dc09a2cbd85d480b7dcfd077198c6b5af138906390
+#5 DONE 0.1s
+
+#6 [frontend internal] load metadata for docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+#6 DONE 0.1s
+
+#7 [frontend internal] load .dockerignore
+#7 transferring context: 89B done
+#7 DONE 0.0s
+
+#8 [frontend internal] load build context
+#8 DONE 0.0s
+
+#9 [backend internal] load .dockerignore
+#9 transferring context: 90B done
+#9 DONE 0.0s
+
+#10 [backend internal] load build context
+#10 DONE 0.0s
+
+#11 [backend 1/6] FROM docker.io/library/python:3.12.5-slim@sha256:c24c34b502635f1f7c4e99dc09a2cbd85d480b7dcfd077198c6b5af138906390
+#11 resolve docker.io/library/python:3.12.5-slim@sha256:c24c34b502635f1f7c4e99dc09a2cbd85d480b7dcfd077198c6b5af138906390
+#11 ...
+
+#12 [frontend build 1/6] FROM docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85
+#12 resolve docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85 0.1s done
+#12 DONE 0.1s
+
+#11 [backend 1/6] FROM docker.io/library/python:3.12.5-slim@sha256:c24c34b502635f1f7c4e99dc09a2cbd85d480b7dcfd077198c6b5af138906390
+#11 resolve docker.io/library/python:3.12.5-slim@sha256:c24c34b502635f1f7c4e99dc09a2cbd85d480b7dcfd077198c6b5af138906390 0.1s done
+#11 DONE 0.1s
+
+#8 [frontend internal] load build context
+#8 transferring context: 2.11kB 0.0s done
+#8 DONE 0.1s
+
+#13 [frontend stage-1 1/3] FROM docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+#13 resolve docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 0.1s done
+#13 CACHED
+
+#10 [backend internal] load build context
+#10 transferring context: 3.13kB 0.0s done
+#10 DONE 0.1s
+
+#14 [frontend build 2/6] WORKDIR /app
+#14 CACHED
+
+#15 [frontend build 3/6] COPY package*.json ./
+#15 CACHED
+
+#16 [frontend build 4/6] RUN npm ci
+#16 CACHED
+
+#17 [frontend build 5/6] COPY . .
+#17 ...
+
+#18 [backend 2/6] WORKDIR /app
+#18 CACHED
+
+#19 [backend 3/6] COPY requirements.lock .
+#19 CACHED
+
+#20 [backend 4/6] RUN pip install --no-cache-dir --require-hashes -r requirements.lock && pip check
+#20 CACHED
+
+#21 [frontend stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#21 DONE 0.2s
+
+#22 [backend 5/6] COPY . .
+#22 DONE 0.2s
+
+#17 [frontend build 5/6] COPY . .
+#17 DONE 0.2s
+
+#23 [backend 6/6] RUN groupadd --gid 10001 homeai && useradd --uid 10001 --gid homeai --no-create-home homeai
+#23 DONE 0.5s
+
+#24 [backend] exporting to image
+#24 exporting layers
+#24 exporting layers 0.3s done
+#24 exporting manifest sha256:1a84592301fb8b0b2ec1e086080694f2fbb3f00c04548965032ae9292cf52b88 0.0s done
+#24 exporting config sha256:d96645983b24e27a3a9b6ab9ad2510d0ad0bdb317d7342a9e93bd978114b4de5 0.0s done
+#24 exporting attestation manifest sha256:754cecb333e5949db58bb86ffb40c9ea9c3344919ccfd3f2d5510cdccf7319a3
+#24 exporting attestation manifest sha256:754cecb333e5949db58bb86ffb40c9ea9c3344919ccfd3f2d5510cdccf7319a3 0.0s done
+#24 exporting manifest list sha256:e11f0848d4818a099be54541ff899868a6cbffeb04c4a501cd333e7d9747197b 0.0s done
+#24 naming to docker.io/library/homeai-stage2-backend:latest done
+#24 unpacking to docker.io/library/homeai-stage2-backend:latest 0.1s done
+#24 DONE 0.6s
+
+#25 [frontend build 6/6] RUN npm run lint && npm run build
+#25 0.516 
+#25 0.516 > homeai-frontend@0.1.0 lint
+#25 0.516 > eslint .
+#25 0.516 
+#25 ...
+
+#26 [backend] resolving provenance for metadata file
+#26 DONE 0.0s
+
+#25 [frontend build 6/6] RUN npm run lint && npm run build
+#25 1.462 
+#25 1.462 > homeai-frontend@0.1.0 build
+#25 1.462 > vite build
+#25 1.462 
+#25 1.796 vite v8.4.1 building client environment for production...
+#25 1.818 transforming...
+#25 1.885 ✓ 23 modules transformed.
+#25 1.934 rendering chunks...
+#25 1.979 computing gzip size...
+#25 1.985 dist/index.html                   0.36 kB │ gzip:  0.28 kB
+#25 1.985 dist/assets/index-NaQCgbNC.css    2.45 kB │ gzip:  1.02 kB
+#25 1.985 dist/assets/index-DQp5v9j-.js   225.29 kB │ gzip: 71.30 kB
+#25 1.985 
+#25 1.986 ✓ built in 187ms
+#25 DONE 2.0s
+
+#27 [frontend stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#27 DONE 0.1s
+
+#28 [frontend] exporting to image
+#28 exporting layers 0.3s done
+#28 exporting manifest sha256:5482925c9aa954b3ba809825a3a9550b0012f6a7affcaa8dfb776b2a85a2a81c 0.0s done
+#28 exporting config sha256:637828cb29b884ce9ab2858a1d7a821fbdef77f0c4f9bb98db860e38ef67e5ed 0.0s done
+#28 exporting attestation manifest sha256:6687eb56127969a4dc25fa9bd39c4b3a389ff52f7e7c951f99d0afa1a8250fc5
+#28 exporting attestation manifest sha256:6687eb56127969a4dc25fa9bd39c4b3a389ff52f7e7c951f99d0afa1a8250fc5 0.0s done
+#28 exporting manifest list sha256:ab3f5841594cc21ac9f3faeb74fe97d86077ccc3a337801d872f100ee7dd96a7 0.0s done
+#28 naming to docker.io/library/homeai-stage2-frontend:latest done
+#28 unpacking to docker.io/library/homeai-stage2-frontend:latest 0.1s done
+#28 DONE 0.6s
+
+#29 [frontend] resolving provenance for metadata file
+#29 DONE 0.0s
+ Image homeai-stage2-backend Built 
+ Image homeai-stage2-frontend Built 
+ Container homeai-stage2-mysql-1 Running 
+ Container homeai-stage2-backend-1 Recreate 
+ Container homeai-stage2-backend-1 Recreated 
+ Container homeai-stage2-frontend-1 Recreate 
+ Container homeai-stage2-frontend-1 Recreated 
+ Container homeai-stage2-mysql-1 Waiting 
+ Container homeai-stage2-mysql-1 Healthy 
+ Container homeai-stage2-backend-1 Starting 
+ Container homeai-stage2-backend-1 Started 
+ Container homeai-stage2-backend-1 Waiting 
+ Container homeai-stage2-backend-1 Healthy 
+ Container homeai-stage2-frontend-1 Starting 
+ Container homeai-stage2-frontend-1 Started 
+ Container homeai-stage2-backend-1 Waiting 
+ Container homeai-stage2-frontend-1 Waiting 
+ Container homeai-stage2-mysql-1 Waiting 
+ Container homeai-stage2-backend-1 Healthy 
+ Container homeai-stage2-mysql-1 Healthy 
+ Container homeai-stage2-frontend-1 Healthy 
+服务已就绪；访问地址见配置 APP_ORIGIN。此入口不清库。

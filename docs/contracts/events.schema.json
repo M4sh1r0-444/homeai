@@ -1,0 +1,1053 @@
+{
+  "$defs": {
+    "CatalogChanged": {
+      "additionalProperties": false,
+      "properties": {
+        "resource": {
+          "title": "Resource",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "resource",
+        "id",
+        "version"
+      ],
+      "title": "CatalogChanged",
+      "type": "object"
+    },
+    "Command": {
+      "additionalProperties": false,
+      "properties": {
+        "requestId": {
+          "format": "uuid",
+          "title": "Requestid",
+          "type": "string"
+        },
+        "capability": {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "title": "Capability",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "deviceId": {
+          "format": "uuid",
+          "title": "Deviceid",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "manual",
+            "scene",
+            "auto",
+            "nl"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "sent",
+            "success",
+            "failed",
+            "timeout",
+            "cancelled",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "attempts": {
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "createdAt": {
+          "format": "date-time",
+          "title": "Createdat",
+          "type": "string"
+        },
+        "sentAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sentat"
+        },
+        "finishedAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finishedat"
+        },
+        "errorCode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Errorcode"
+        }
+      },
+      "required": [
+        "requestId",
+        "capability",
+        "value",
+        "deviceId",
+        "source",
+        "status",
+        "attempts",
+        "version",
+        "createdAt",
+        "sentAt",
+        "finishedAt",
+        "errorCode"
+      ],
+      "title": "Command",
+      "type": "object"
+    },
+    "Device": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "furnitureId": {
+          "format": "uuid",
+          "title": "Furnitureid",
+          "type": "string"
+        },
+        "deviceTypeId": {
+          "format": "uuid",
+          "title": "Devicetypeid",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "roomId": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Roomid"
+        },
+        "online": {
+          "title": "Online",
+          "type": "boolean"
+        },
+        "state": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "State",
+          "type": "object"
+        },
+        "stateVersion": {
+          "minimum": 1,
+          "title": "Stateversion",
+          "type": "integer"
+        },
+        "lastSeenAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lastseenat"
+        },
+        "updatedAt": {
+          "format": "date-time",
+          "title": "Updatedat",
+          "type": "string"
+        },
+        "stale": {
+          "title": "Stale",
+          "type": "boolean"
+        },
+        "archived": {
+          "title": "Archived",
+          "type": "boolean"
+        },
+        "lease": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Lease"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "furnitureId",
+        "deviceTypeId",
+        "name",
+        "roomId",
+        "online",
+        "state",
+        "stateVersion",
+        "lastSeenAt",
+        "updatedAt",
+        "stale",
+        "archived",
+        "lease"
+      ],
+      "title": "Device",
+      "type": "object"
+    },
+    "Environment": {
+      "additionalProperties": false,
+      "properties": {
+        "simulationTime": {
+          "format": "date-time",
+          "title": "Simulationtime",
+          "type": "string"
+        },
+        "rooms": {
+          "items": {
+            "$ref": "#/$defs/RoomEnvironment"
+          },
+          "title": "Rooms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "simulationTime",
+        "rooms"
+      ],
+      "title": "Environment",
+      "type": "object"
+    },
+    "Execution": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "requestId": {
+          "format": "uuid",
+          "title": "Requestid",
+          "type": "string"
+        },
+        "sceneId": {
+          "format": "uuid",
+          "title": "Sceneid",
+          "type": "string"
+        },
+        "sceneVersion": {
+          "title": "Sceneversion",
+          "type": "integer"
+        },
+        "configVersion": {
+          "title": "Configversion",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "running",
+            "success",
+            "partial",
+            "failed",
+            "cancelled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "createdAt": {
+          "format": "date-time",
+          "title": "Createdat",
+          "type": "string"
+        },
+        "finishedAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finishedat"
+        },
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ExecutionAction"
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "summary": {
+          "$ref": "#/$defs/ExecutionSummary"
+        }
+      },
+      "required": [
+        "id",
+        "requestId",
+        "sceneId",
+        "sceneVersion",
+        "configVersion",
+        "status",
+        "version",
+        "createdAt",
+        "finishedAt",
+        "actions",
+        "summary"
+      ],
+      "title": "Execution",
+      "type": "object"
+    },
+    "ExecutionAction": {
+      "additionalProperties": false,
+      "properties": {
+        "actionId": {
+          "title": "Actionid",
+          "type": "string"
+        },
+        "dueAt": {
+          "format": "date-time",
+          "title": "Dueat",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "sent",
+            "success",
+            "failed",
+            "timeout",
+            "cancelled",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "commandRequestIds": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Commandrequestids",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "actionId",
+        "dueAt",
+        "status",
+        "commandRequestIds",
+        "reason"
+      ],
+      "title": "ExecutionAction",
+      "type": "object"
+    },
+    "ExecutionSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "success": {
+          "minimum": 0,
+          "title": "Success",
+          "type": "integer"
+        },
+        "failed": {
+          "minimum": 0,
+          "title": "Failed",
+          "type": "integer"
+        },
+        "timeout": {
+          "minimum": 0,
+          "title": "Timeout",
+          "type": "integer"
+        },
+        "skipped": {
+          "minimum": 0,
+          "title": "Skipped",
+          "type": "integer"
+        },
+        "cancelled": {
+          "minimum": 0,
+          "title": "Cancelled",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "success",
+        "failed",
+        "timeout",
+        "skipped",
+        "cancelled"
+      ],
+      "title": "ExecutionSummary",
+      "type": "object"
+    },
+    "FloorplanChanged": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "const": "home",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "FloorplanChanged",
+      "type": "object"
+    },
+    "Lease": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "manual",
+            "scene",
+            "nl"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "expiresAt": {
+          "format": "date-time",
+          "title": "Expiresat",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "expiresAt"
+      ],
+      "title": "Lease",
+      "type": "object"
+    },
+    "Reading": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "observedAt": {
+          "format": "date-time",
+          "title": "Observedat",
+          "type": "string"
+        },
+        "simulationAt": {
+          "format": "date-time",
+          "title": "Simulationat",
+          "type": "string"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "value",
+        "observedAt",
+        "simulationAt",
+        "valid",
+        "reason"
+      ],
+      "title": "Reading",
+      "type": "object"
+    },
+    "ResyncRequired": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "ResyncRequired",
+      "type": "object"
+    },
+    "RoomEnvironment": {
+      "additionalProperties": false,
+      "properties": {
+        "roomId": {
+          "format": "uuid",
+          "title": "Roomid",
+          "type": "string"
+        },
+        "temperature": {
+          "$ref": "#/$defs/Reading"
+        },
+        "humidity": {
+          "$ref": "#/$defs/Reading"
+        },
+        "illuminance": {
+          "$ref": "#/$defs/Reading"
+        },
+        "presence": {
+          "$ref": "#/$defs/Reading"
+        },
+        "outdoorTemperature": {
+          "$ref": "#/$defs/Reading"
+        }
+      },
+      "required": [
+        "roomId",
+        "temperature",
+        "humidity",
+        "illuminance",
+        "presence",
+        "outdoorTemperature"
+      ],
+      "title": "RoomEnvironment",
+      "type": "object"
+    },
+    "SettingsChanged": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "title": "SettingsChanged",
+      "type": "object"
+    },
+    "StateSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "serverTime": {
+          "format": "date-time",
+          "title": "Servertime",
+          "type": "string"
+        },
+        "devices": {
+          "items": {
+            "$ref": "#/$defs/Device"
+          },
+          "title": "Devices",
+          "type": "array"
+        },
+        "floorplanVersion": {
+          "minimum": 1,
+          "title": "Floorplanversion",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "serverTime",
+        "devices",
+        "floorplanVersion"
+      ],
+      "title": "StateSnapshot",
+      "type": "object"
+    },
+    "catalog_updated_event": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1,
+          "title": "Schemaversion",
+          "type": "integer"
+        },
+        "eventId": {
+          "format": "uuid",
+          "title": "Eventid",
+          "type": "string"
+        },
+        "type": {
+          "const": "catalog.updated",
+          "title": "Type",
+          "type": "string"
+        },
+        "occurredAt": {
+          "format": "date-time",
+          "title": "Occurredat",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/CatalogChanged"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "eventId",
+        "type",
+        "occurredAt",
+        "data"
+      ],
+      "title": "catalog_updated_event",
+      "type": "object"
+    },
+    "command_updated_event": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1,
+          "title": "Schemaversion",
+          "type": "integer"
+        },
+        "eventId": {
+          "format": "uuid",
+          "title": "Eventid",
+          "type": "string"
+        },
+        "type": {
+          "const": "command.updated",
+          "title": "Type",
+          "type": "string"
+        },
+        "occurredAt": {
+          "format": "date-time",
+          "title": "Occurredat",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Command"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "eventId",
+        "type",
+        "occurredAt",
+        "data"
+      ],
+      "title": "command_updated_event",
+      "type": "object"
+    },
+    "device_updated_event": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1,
+          "title": "Schemaversion",
+          "type": "integer"
+        },
+        "eventId": {
+          "format": "uuid",
+          "title": "Eventid",
+          "type": "string"
+        },
+        "type": {
+          "const": "device.updated",
+          "title": "Type",
+          "type": "string"
+        },
+        "occurredAt": {
+          "format": "date-time",
+          "title": "Occurredat",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Device"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "eventId",
+        "type",
+        "occurredAt",
+        "data"
+      ],
+      "title": "device_updated_event",
+      "type": "object"
+    },
+    "env_updated_event": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1,
+          "title": "Schemaversion",
+          "type": "integer"
+        },
+        "eventId": {
+          "format": "uuid",
+          "title": "Eventid",
+          "type": "string"
+        },
+        "type": {
+          "const": "env.updated",
+          "title": "Type",
+          "type": "string"
+        },
+        "occurredAt": {
+          "format": "date-time",
+          "title": "Occurredat",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Environment"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "eventId",
+        "type",
+        "occurredAt",
+        "data"
+      ],
+      "title": "env_updated_event",
+      "type": "object"
+    },
+    "floorplan_updated_event": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1,
+          "title": "Schemaversion",
+          "type": "integer"
+        },
+        "eventId": {
+          "format": "uuid",
+          "title": "Eventid",
+          "type": "string"
+        },
+        "type": {
+          "const": "floorplan.updated",
+          "title": "Type",
+          "type": "string"
+        },
+        "occurredAt": {
+          "format": "date-time",
+          "title": "Occurredat",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/FloorplanChanged"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "eventId",
+        "type",
+        "occurredAt",
+        "data"
+      ],
+      "title": "floorplan_updated_event",
+      "type": "object"
+    },
+    "resync_required_event": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1,
+          "title": "Schemaversion",
+          "type": "integer"
+        },
+        "eventId": {
+          "format": "uuid",
+          "title": "Eventid",
+          "type": "string"
+        },
+        "type": {
+          "const": "resync.required",
+          "title": "Type",
+          "type": "string"
+        },
+        "occurredAt": {
+          "format": "date-time",
+          "title": "Occurredat",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/ResyncRequired"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "eventId",
+        "type",
+        "occurredAt",
+        "data"
+      ],
+      "title": "resync_required_event",
+      "type": "object"
+    },
+    "scene_updated_event": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1,
+          "title": "Schemaversion",
+          "type": "integer"
+        },
+        "eventId": {
+          "format": "uuid",
+          "title": "Eventid",
+          "type": "string"
+        },
+        "type": {
+          "const": "scene.updated",
+          "title": "Type",
+          "type": "string"
+        },
+        "occurredAt": {
+          "format": "date-time",
+          "title": "Occurredat",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Execution"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "eventId",
+        "type",
+        "occurredAt",
+        "data"
+      ],
+      "title": "scene_updated_event",
+      "type": "object"
+    },
+    "settings_updated_event": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1,
+          "title": "Schemaversion",
+          "type": "integer"
+        },
+        "eventId": {
+          "format": "uuid",
+          "title": "Eventid",
+          "type": "string"
+        },
+        "type": {
+          "const": "settings.updated",
+          "title": "Type",
+          "type": "string"
+        },
+        "occurredAt": {
+          "format": "date-time",
+          "title": "Occurredat",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/SettingsChanged"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "eventId",
+        "type",
+        "occurredAt",
+        "data"
+      ],
+      "title": "settings_updated_event",
+      "type": "object"
+    },
+    "state_snapshot_event": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1,
+          "title": "Schemaversion",
+          "type": "integer"
+        },
+        "eventId": {
+          "format": "uuid",
+          "title": "Eventid",
+          "type": "string"
+        },
+        "type": {
+          "const": "state.snapshot",
+          "title": "Type",
+          "type": "string"
+        },
+        "occurredAt": {
+          "format": "date-time",
+          "title": "Occurredat",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/StateSnapshot"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "eventId",
+        "type",
+        "occurredAt",
+        "data"
+      ],
+      "title": "state_snapshot_event",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "catalog.updated": "#/$defs/catalog_updated_event",
+      "command.updated": "#/$defs/command_updated_event",
+      "device.updated": "#/$defs/device_updated_event",
+      "env.updated": "#/$defs/env_updated_event",
+      "floorplan.updated": "#/$defs/floorplan_updated_event",
+      "resync.required": "#/$defs/resync_required_event",
+      "scene.updated": "#/$defs/scene_updated_event",
+      "settings.updated": "#/$defs/settings_updated_event",
+      "state.snapshot": "#/$defs/state_snapshot_event"
+    },
+    "propertyName": "type"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/state_snapshot_event"
+    },
+    {
+      "$ref": "#/$defs/device_updated_event"
+    },
+    {
+      "$ref": "#/$defs/command_updated_event"
+    },
+    {
+      "$ref": "#/$defs/scene_updated_event"
+    },
+    {
+      "$ref": "#/$defs/floorplan_updated_event"
+    },
+    {
+      "$ref": "#/$defs/catalog_updated_event"
+    },
+    {
+      "$ref": "#/$defs/settings_updated_event"
+    },
+    {
+      "$ref": "#/$defs/env_updated_event"
+    },
+    {
+      "$ref": "#/$defs/resync_required_event"
+    }
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "WS /ws/state；按资源版本去重。scene/env/settings等仅契约，业务待对应任务。"
+}

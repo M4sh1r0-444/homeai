@@ -1,0 +1,8 @@
+ Container homeai-stage2-test-backend-run-9aa53fc3cc63 Creating 
+ Container homeai-stage2-test-backend-run-9aa53fc3cc63 Created 
+All checks passed!
+Layer check passed (AST only; responsibility review still required).
+Migration complete (no data reset).
+Exported HTTP and WS contracts; no database connection.
+...................                                                      [100%]
+19 passed in 8.12s

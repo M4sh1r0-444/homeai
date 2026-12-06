@@ -1,0 +1,30 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test tests/control.spec.js
+
+
+Running 8 tests using 1 worker
+
+(node:58820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chrome-1366] › tests\control.spec.js:15:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (317ms)
+(node:56596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chrome-1366] › tests\control.spec.js:37:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (296ms)
+(node:40564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chrome-1920] › tests\control.spec.js:15:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (289ms)
+(node:51292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 [chrome-1920] › tests\control.spec.js:37:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (306ms)
+(node:55612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 [msedge-1366] › tests\control.spec.js:15:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (5ms)
+(node:56000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  6 [msedge-1366] › tests\control.spec.js:37:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (5ms)
+(node:58516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  7 [msedge-1920] › tests\control.spec.js:15:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (5ms)
+(node:51932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

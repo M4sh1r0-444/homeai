@@ -1,0 +1,101 @@
+{
+  "project": "homeai-stage2-test",
+  "database": "homeai_test",
+  "signal": "SIGKILL",
+  "beforeKill": [
+    {
+      "requestId": "9bc864ea-0017-4d3a-aa26-0ca9b07d35a8",
+      "capability": "power",
+      "value": false,
+      "deviceId": "88888888-8888-4888-8888-888888888888",
+      "source": "manual",
+      "status": "sent",
+      "attempts": 1,
+      "version": 2,
+      "createdAt": "2026-12-05T20:07:10.153868Z",
+      "sentAt": "2026-12-05T20:07:10.183190Z",
+      "finishedAt": null,
+      "errorCode": null
+    },
+    {
+      "requestId": "231af7ab-6b11-4152-a4bb-6c9e3c089e55",
+      "capability": "brightness",
+      "value": 27,
+      "deviceId": "88888888-8888-4888-8888-888888888888",
+      "source": "manual",
+      "status": "pending",
+      "attempts": 0,
+      "version": 1,
+      "createdAt": "2026-12-05T20:07:10.374496Z",
+      "sentAt": null,
+      "finishedAt": null,
+      "errorCode": null
+    }
+  ],
+  "afterRestart": [
+    {
+      "requestId": "9bc864ea-0017-4d3a-aa26-0ca9b07d35a8",
+      "capability": "power",
+      "value": false,
+      "deviceId": "88888888-8888-4888-8888-888888888888",
+      "source": "manual",
+      "status": "success",
+      "attempts": 2,
+      "version": 4,
+      "createdAt": "2026-12-05T20:07:10.153868Z",
+      "sentAt": "2026-12-05T20:07:10.523321Z",
+      "finishedAt": "2026-12-05T20:07:15.071506Z",
+      "errorCode": null
+    },
+    {
+      "requestId": "231af7ab-6b11-4152-a4bb-6c9e3c089e55",
+      "capability": "brightness",
+      "value": 27,
+      "deviceId": "88888888-8888-4888-8888-888888888888",
+      "source": "manual",
+      "status": "timeout",
+      "attempts": 3,
+      "version": 5,
+      "createdAt": "2026-12-05T20:07:10.374496Z",
+      "sentAt": "2026-12-05T20:07:15.770365Z",
+      "finishedAt": "2026-12-05T20:07:16.109021Z",
+      "errorCode": "ACK_TIMEOUT"
+    }
+  ],
+  "sessionPreserved": true,
+  "beforeVersion": 305,
+  "afterVersion": 310,
+  "beforePhysical": {
+    "physicalRevision": 73,
+    "requests": {},
+    "state": {
+      "brightness": 68,
+      "color_temp": 4500,
+      "power": true
+    }
+  },
+  "afterPhysical": {
+    "physicalRevision": 75,
+    "requests": {
+      "231af7ab-6b11-4152-a4bb-6c9e3c089e55": {
+        "attempts": 3,
+        "commandCount": 1,
+        "receiptCount": 1,
+        "status": "timeout"
+      },
+      "9bc864ea-0017-4d3a-aa26-0ca9b07d35a8": {
+        "attempts": 2,
+        "commandCount": 1,
+        "receiptCount": 1,
+        "status": "success"
+      }
+    },
+    "state": {
+      "brightness": 27,
+      "color_temp": 4500,
+      "power": false
+    }
+  },
+  "sameRequestReplayNoEffect": true,
+  "exitCode": 0
+}

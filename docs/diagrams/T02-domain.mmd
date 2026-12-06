@@ -1,0 +1,101 @@
+classDiagram
+    class User {
+        +UUID id
+        +string username
+        +Role role
+    }
+    class Session {
+        +string tokenHash
+        +UTC expiresAt
+    }
+    class Room {
+        +UUID id
+        +Rect geometry
+    }
+    class FloorplanDocument {
+        +int version
+        +JSON geometry
+        +save(expectedVersion)
+    }
+    class FurnitureType {
+        +string code
+        +Dimensions defaults
+        +AttributeDefinition[] attributes
+    }
+    class Furniture {
+        +UUID id
+        +UUID roomId
+        +UUID deviceId
+        +Geometry transform
+    }
+    class DeviceType {
+        +string code
+        +Capability[] capabilities
+    }
+    class Capability {
+        +string key
+        +DataType dataType
+        +Range constraints
+        +bool writable
+    }
+    class Device {
+        +UUID id
+        +Map confirmedState
+        +int stateVersion
+        +bool online
+    }
+    class Command {
+        +UUID requestId
+        +Status status
+        +int attempts
+        +int version
+    }
+    class Scene {
+        +Condition[] conditions
+        +Action[] actions
+        +int version
+    }
+    class SceneExecution {
+        +UUID requestId
+        +JSON snapshot
+        +Status status
+    }
+    class ScheduledAction {
+        +UTC dueAt
+        +int fence
+    }
+    class DeviceLease {
+        +Owner owner
+        +UTC expiresAt
+    }
+    class SensorReading {
+        +UTC observedAt
+        +SimulationTime simulationAt
+        +bool valid
+    }
+    class AutomationBinding {
+        +string semanticRole
+        +string capabilityKey
+    }
+    class DecisionLog {
+        +JSON inputs
+        +string reason
+        +int configVersion
+    }
+    User "1" --> "0..*" Session
+    FloorplanDocument "1" *-- "0..*" Room
+    FloorplanDocument "1" *-- "0..*" Furniture
+    Furniture "*" --> "1" FurnitureType
+    FurnitureType "*" --> "0..1" DeviceType
+    DeviceType "1" *-- "1..*" Capability
+    Furniture "1" --> "0..1" Device
+    Device "*" --> "1" DeviceType
+    Device "1" --> "0..*" Command
+    Device "1" --> "0..1" DeviceLease
+    Device "1" --> "0..*" SensorReading
+    Scene "1" --> "0..*" SceneExecution
+    SceneExecution "1" *-- "1..*" ScheduledAction
+    ScheduledAction --> Command
+    Room --> AutomationBinding
+    AutomationBinding --> Device
+    DecisionLog --> Command

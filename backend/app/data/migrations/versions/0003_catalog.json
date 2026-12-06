@@ -1,0 +1,318 @@
+{
+  "categories": [
+    {
+      "code": "furniture",
+      "name": "家具"
+    },
+    {
+      "code": "lighting",
+      "name": "照明"
+    },
+    {
+      "code": "appliance",
+      "name": "家电"
+    },
+    {
+      "code": "sensor",
+      "name": "传感器"
+    }
+  ],
+  "deviceTypes": [
+    {
+      "code": "light",
+      "name": "灯",
+      "iconKey": "light",
+      "capabilities": [
+        {
+          "key": "power",
+          "label": "开关",
+          "dataType": "boolean",
+          "writable": true,
+          "defaultValue": false
+        },
+        {
+          "key": "brightness",
+          "label": "亮度",
+          "dataType": "number",
+          "writable": true,
+          "defaultValue": 100,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        },
+        {
+          "key": "color_temp",
+          "label": "色温",
+          "dataType": "number",
+          "writable": true,
+          "defaultValue": 4000,
+          "min": 2700,
+          "max": 6500,
+          "step": 100,
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "code": "air_conditioner",
+      "name": "空调",
+      "iconKey": "ac",
+      "capabilities": [
+        {
+          "key": "power",
+          "label": "开关",
+          "dataType": "boolean",
+          "writable": true,
+          "defaultValue": false
+        },
+        {
+          "key": "mode",
+          "label": "模式",
+          "dataType": "enum",
+          "writable": true,
+          "defaultValue": "cool",
+          "options": [
+            "cool",
+            "heat",
+            "dry",
+            "fan"
+          ]
+        },
+        {
+          "key": "target_temp",
+          "label": "目标温度",
+          "dataType": "number",
+          "writable": true,
+          "defaultValue": 26,
+          "min": 16,
+          "max": 30,
+          "step": 1,
+          "unit": "℃"
+        },
+        {
+          "key": "fan_speed",
+          "label": "风速",
+          "dataType": "enum",
+          "writable": true,
+          "defaultValue": "auto",
+          "options": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "curtain",
+      "name": "窗帘",
+      "iconKey": "curtain",
+      "capabilities": [
+        {
+          "key": "position",
+          "label": "开合度",
+          "dataType": "number",
+          "writable": true,
+          "defaultValue": 100,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "code": "temperature_sensor",
+      "name": "温度传感器",
+      "iconKey": "temperature",
+      "capabilities": [
+        {
+          "key": "temperature",
+          "label": "温度",
+          "dataType": "number",
+          "writable": false,
+          "defaultValue": 25,
+          "min": -20,
+          "max": 60,
+          "step": 0.1,
+          "unit": "℃"
+        }
+      ]
+    },
+    {
+      "code": "humidity_sensor",
+      "name": "湿度传感器",
+      "iconKey": "humidity",
+      "capabilities": [
+        {
+          "key": "humidity",
+          "label": "湿度",
+          "dataType": "number",
+          "writable": false,
+          "defaultValue": 60,
+          "min": 0,
+          "max": 100,
+          "step": 0.1,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "code": "illuminance_sensor",
+      "name": "光照传感器",
+      "iconKey": "illuminance",
+      "capabilities": [
+        {
+          "key": "illuminance",
+          "label": "光照",
+          "dataType": "number",
+          "writable": false,
+          "defaultValue": 200,
+          "min": 0,
+          "max": 100000,
+          "step": 1,
+          "unit": "lx"
+        }
+      ]
+    },
+    {
+      "code": "presence_sensor",
+      "name": "人体传感器",
+      "iconKey": "presence",
+      "capabilities": [
+        {
+          "key": "presence",
+          "label": "有人",
+          "dataType": "boolean",
+          "writable": false,
+          "defaultValue": false
+        }
+      ]
+    }
+  ],
+  "furnitureTypes": [
+    {
+      "code": "sofa",
+      "name": "沙发",
+      "category": "furniture",
+      "defaultWidthCm": 180,
+      "defaultDepthCm": 80,
+      "defaultHeightCm": 85,
+      "deviceTypeCode": null,
+      "iconKey": "sofa",
+      "imagePath": "/assets/sofa.svg",
+      "attributeDefinitions": [
+        {
+          "key": "material",
+          "label": "材质",
+          "dataType": "enum",
+          "writable": true,
+          "defaultValue": "fabric",
+          "options": [
+            "fabric",
+            "wood",
+            "leather"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "bed",
+      "name": "床",
+      "category": "furniture",
+      "defaultWidthCm": 180,
+      "defaultDepthCm": 200,
+      "defaultHeightCm": 50,
+      "deviceTypeCode": null,
+      "iconKey": "bed",
+      "imagePath": "/assets/bed.svg",
+      "attributeDefinitions": []
+    },
+    {
+      "code": "ceiling_light",
+      "name": "吸顶灯",
+      "category": "lighting",
+      "defaultWidthCm": 30,
+      "defaultDepthCm": 30,
+      "defaultHeightCm": 10,
+      "deviceTypeCode": "light",
+      "iconKey": "light",
+      "imagePath": "/assets/light.svg",
+      "attributeDefinitions": []
+    },
+    {
+      "code": "wall_ac",
+      "name": "壁挂空调",
+      "category": "appliance",
+      "defaultWidthCm": 90,
+      "defaultDepthCm": 25,
+      "defaultHeightCm": 30,
+      "deviceTypeCode": "air_conditioner",
+      "iconKey": "ac",
+      "imagePath": "/assets/ac.svg",
+      "attributeDefinitions": []
+    },
+    {
+      "code": "curtain_panel",
+      "name": "窗帘",
+      "category": "appliance",
+      "defaultWidthCm": 160,
+      "defaultDepthCm": 20,
+      "defaultHeightCm": 220,
+      "deviceTypeCode": "curtain",
+      "iconKey": "curtain",
+      "imagePath": "/assets/curtain.svg",
+      "attributeDefinitions": []
+    },
+    {
+      "code": "temperature_sensor",
+      "name": "温度传感器",
+      "category": "sensor",
+      "defaultWidthCm": 20,
+      "defaultDepthCm": 20,
+      "defaultHeightCm": 10,
+      "deviceTypeCode": "temperature_sensor",
+      "iconKey": "temperature",
+      "imagePath": "/assets/temperature.svg",
+      "attributeDefinitions": []
+    },
+    {
+      "code": "humidity_sensor",
+      "name": "湿度传感器",
+      "category": "sensor",
+      "defaultWidthCm": 20,
+      "defaultDepthCm": 20,
+      "defaultHeightCm": 10,
+      "deviceTypeCode": "humidity_sensor",
+      "iconKey": "humidity",
+      "imagePath": "/assets/humidity.svg",
+      "attributeDefinitions": []
+    },
+    {
+      "code": "illuminance_sensor",
+      "name": "光照传感器",
+      "category": "sensor",
+      "defaultWidthCm": 20,
+      "defaultDepthCm": 20,
+      "defaultHeightCm": 10,
+      "deviceTypeCode": "illuminance_sensor",
+      "iconKey": "illuminance",
+      "imagePath": "/assets/illuminance.svg",
+      "attributeDefinitions": []
+    },
+    {
+      "code": "presence_sensor",
+      "name": "人体传感器",
+      "category": "sensor",
+      "defaultWidthCm": 20,
+      "defaultDepthCm": 20,
+      "defaultHeightCm": 10,
+      "deviceTypeCode": "presence_sensor",
+      "iconKey": "presence",
+      "imagePath": "/assets/presence.svg",
+      "attributeDefinitions": []
+    }
+  ]
+}

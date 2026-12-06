@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-12-05T18:49:13.049993+00:00",
+  "filesChecked": 143,
+  "localMarkdownLinksChecked": 121,
+  "sensitiveValuesFound": false,
+  "configurationRefusals": [
+    {
+      "arguments": [
+        "scripts/validate_env.py",
+        ".env.example"
+      ],
+      "exitCode": 1,
+      "refused": true
+    },
+    {
+      "arguments": [
+        "scripts/validate_env.py",
+        ".env",
+        "--test"
+      ],
+      "exitCode": 1,
+      "refused": true
+    },
+    {
+      "arguments": [
+        "scripts/validate_env.py",
+        ".missing-stage2-env"
+      ],
+      "exitCode": 1,
+      "refused": true
+    },
+    {
+      "arguments": [
+        "scripts/configure.py"
+      ],
+      "exitCode": 1,
+      "refused": true
+    }
+  ],
+  "httpsConfigurationGuards": true,
+  "ignoredLocalPaths": 5,
+  "taskStates": {
+    "T00": "已验收",
+    "T01": "已验收",
+    "T02": "进行中",
+    "T03": "待开始",
+    "T04": "待开始",
+    "T05": "待开始",
+    "T06": "待开始",
+    "T07": "待开始",
+    "T08": "待开始",
+    "T09": "待开始",
+    "T10": "待开始",
+    "T11": "待开始",
+    "T12": "待开始",
+    "T13": "待开始",
+    "T14": "待开始",
+    "T15": "待开始",
+    "T16": "待开始",
+    "T17": "待开始"
+  },
+  "errors": [],
+  "exitCode": 0
+}

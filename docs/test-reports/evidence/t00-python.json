@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-05T18:07:47.220235+00:00",
+  "python": "3.12.5",
+  "executable": "D:\\homeai\\tools\\t00\\.venv\\Scripts\\python.exe",
+  "packages": {
+    "fastapi": "0.165.2",
+    "SQLAlchemy": "2.1.10",
+    "pydantic": "2.14.4",
+    "uvicorn": "0.55.0",
+    "PyMySQL": "1.2.4",
+    "alembic": "1.20.1",
+    "httpx2": "2.18.0",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6"
+  },
+  "asgiValidStatus": 200,
+  "asgiInvalidStatus": 422,
+  "asgiUnknownFieldStatus": 422,
+  "mysqlDialectDDLCompiled": true,
+  "mysqlDriverImported": true,
+  "databaseConnected": false,
+  "businessFunctionVerified": false
+}

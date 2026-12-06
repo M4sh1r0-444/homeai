@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/></head><body><div id="diagram"></div><script type="module">
+import mermaid from 'mermaid';
+mermaid.initialize({startOnLoad: false, theme: 'neutral', securityLevel: 'strict', fontFamily: 'Microsoft YaHei, sans-serif', flowchart: {htmlLabels: false}});
+window.renderDiagram = async (source, id) => { const {svg} = await mermaid.render(id, source); document.getElementById('diagram').innerHTML = svg; return svg; };
+</script></body></html>

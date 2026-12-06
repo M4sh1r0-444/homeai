@@ -1,0 +1,38 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test tests/spaces.spec.js tests/control.spec.js --project=chrome-1366
+
+
+Running 4 tests using 1 worker
+
+(node:8336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.8s)
+  ok 2 [chrome-1366] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.2s)
+  ok 3 [chrome-1366] › tests\spaces.spec.js:4:1 › T06 布放、保存、移动刷新和服务器冲突保留草稿 (4.7s)
+  x  4 [chrome-1366] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 (30.0s)
+
+
+  1) [chrome-1366] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 ────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: '重试', exact: true })
+
+
+      43 |   await page.unroute('**/api/floorplans/home');
+      44 |   await page.getByLabel('物品名称', {exact: true}).fill(name);
+    > 45 |   await page.getByRole('button', {name: '重试', exact: true}).click();
+         |                                                             ^
+      46 |   await expect(page.getByTestId('save-status')).toHaveText('已保存');
+      47 | });
+      48 |
+        at D:\homeai\frontend\tests\spaces.spec.js:45:61
+
+    Error Context: test-results\spaces-T06-保存网络失败保留草稿，可重试-chrome-1366\error-context.md
+
+  1 failed
+    [chrome-1366] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 ─────────────────────────────────
+  3 passed (40.2s)

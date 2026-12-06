@@ -1,0 +1,17 @@
+{
+  "database": "homeai_app",
+  "beforeSchema": "0002_home",
+  "afterSchema": "0004_import",
+  "preserved": {
+    "users": true,
+    "sessions": true,
+    "floorplan": true,
+    "furniture": true,
+    "rooms": true,
+    "confirmed_device_data": true,
+    "state_history": true,
+    "commands": true,
+    "receipts": true,
+    "physical_state": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "database": "homeai_app",
+  "protected": {
+    "users": {
+      "count": 2,
+      "sha256": "f6a2f97f9601095fb36041c8517a286736ee46ac7c007e2c8073c346f814ec66"
+    },
+    "sessions": {
+      "count": 3,
+      "sha256": "ca11b4ee3798d63bf81a34be6727f3c2a17fd238055f144f7083f93502ab40dd"
+    },
+    "floorplan": {
+      "count": 1,
+      "sha256": "c2eb1a54c6da392c6d5a835abc54e86fa72ae2c22216c5d2b0805828542a9496"
+    },
+    "furniture": {
+      "count": 1,
+      "sha256": "98bc63b80b9228ea33defed714249229b00e76f02a79b38a0debf5ebe2d87031"
+    },
+    "rooms": {
+      "count": 1,
+      "sha256": "a34324b0760bda28ec22d89ac5f07edd85bfcc13b9efe5c7bfc9903a44a478b3"
+    },
+    "confirmed_device_data": {
+      "count": 1,
+      "sha256": "3c6e43269a1b33a8a2a75a2a927c661ef103025fcf077c51bf7f9e09a5225ef2"
+    },
+    "state_history": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "receipts": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "physical_state": {
+      "count": 1,
+      "sha256": "96d6c670378472c376a96ba5782f3fa54777f6e3719fcefca7d770011757ff58"
+    }
+  },
+  "schema": "0002_home"
+}

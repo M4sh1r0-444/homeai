@@ -1,0 +1,25 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test
+
+
+Running 8 tests using 1 worker
+
+(node:41444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chrome-1366] › tests\auth.spec.js:3:1 › 真实登录、刷新恢复、退出、失效 cookie 与错误口令 (1.2s)
+  ok 2 [chrome-1366] › tests\auth.spec.js:29:1 › 成员身份、真实越权与 CSRF 拒绝 (551ms)
+(node:43756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [chrome-1920] › tests\auth.spec.js:3:1 › 真实登录、刷新恢复、退出、失效 cookie 与错误口令 (1.2s)
+  ok 4 [chrome-1920] › tests\auth.spec.js:29:1 › 成员身份、真实越权与 CSRF 拒绝 (568ms)
+(node:40240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 5 [msedge-1366] › tests\auth.spec.js:3:1 › 真实登录、刷新恢复、退出、失效 cookie 与错误口令 (1.4s)
+  ok 6 [msedge-1366] › tests\auth.spec.js:29:1 › 成员身份、真实越权与 CSRF 拒绝 (523ms)
+(node:56660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 7 [msedge-1920] › tests\auth.spec.js:3:1 › 真实登录、刷新恢复、退出、失效 cookie 与错误口令 (1.3s)
+  ok 8 [msedge-1920] › tests\auth.spec.js:29:1 › 成员身份、真实越权与 CSRF 拒绝 (507ms)
+
+  8 passed (14.1s)

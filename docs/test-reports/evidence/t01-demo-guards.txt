@@ -1,0 +1,4 @@
+PowerShell demo full exit=2
+Bash demo full exit=2
+PowerShell demo blank exit=2
+Bash demo blank exit=2

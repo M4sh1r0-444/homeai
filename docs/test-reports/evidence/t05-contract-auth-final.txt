@@ -1,0 +1,6 @@
+ Container homeai-stage2-test-backend-run-fb14d0cc0e4d Creating 
+ Container homeai-stage2-test-backend-run-fb14d0cc0e4d Created 
+All checks passed!
+Exported HTTP and WS contracts; no database connection.
+..................                                                       [100%]
+18 passed in 4.95s

@@ -1,0 +1,89 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test tests/catalog.spec.js tests/control.spec.js --project=chrome-1366
+
+
+Running 4 tests using 1 worker
+
+(node:8640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chrome-1366] › tests\catalog.spec.js:4:1 › T07 管理界面注册加湿器、通用图布放和动态能力真实控制 (30.1s)
+(node:38284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chrome-1366] › tests\catalog.spec.js:37:1 › T07 每类本地示意图可访问 (1.1s)
+  x  3 [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (30.1s)
+(node:39192) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 [chrome-1366] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.5s)
+
+
+  1) [chrome-1366] › tests\catalog.spec.js:4:1 › T07 管理界面注册加湿器、通用图布放和动态能力真实控制 ──────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> C:\Program Files\Google\Chrome\Application\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\21279\AppData\Local\Temp\playwright_chromiumdev_profile-bd0odj --remote-debugging-pipe --no-startup-window
+    <launched> pid=10576
+    [pid=10576] <gracefully close start>
+    Call log:
+      - waiting for getByRole('button', { name: '选择加湿器1796539833471模板', exact: true })
+        - locator resolved to <g tabindex="0" role="button" aria-label="选择加湿器1796539833471模板" transform="translate(300 250) rotate(0)">…</g>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <text y="37" text-anchor="middle">客厅灯</text> from <g tabindex="0" role="button" aria-label="选择客厅灯" transform="translate(300 250) rotate(0)">…</g> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <text y="37" text-anchor="middle">客厅灯</text> from <g tabindex="0" role="button" aria-label="选择客厅灯" transform="translate(300 250) rotate(0)">…</g> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        50 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <text y="37" text-anchor="middle">客厅灯</text> from <g tabindex="0" role="button" aria-label="选择客厅灯" transform="translate(300 250) rotate(0)">…</g> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      27 |   await expect(page.getByTestId('command-feedback').first()).toContainText('执行成功');
+      28 |   await page.reload();await expect(page.getByTestId('connection')).toHaveText('实时连接');
+    > 29 |   await page.getByRole('button',{name:`选择${name}模板`,exact:true}).click();
+         |                                                                  ^
+      30 |   await expect(page.getByText('确认值：55%',{exact:true})).toBeVisible();
+      31 |   const headers=await headersFor(page), current=await (await page.request.get('/api/floorplans/home')).json();
+      32 |   const {id,version,updatedAt,...document}=current; void id;void updatedAt;
+        at D:\homeai\frontend\tests\catalog.spec.js:29:66
+
+    Error Context: test-results\catalog-T07-管理界面注册加湿器、通用图布放和动态能力真实控制-chrome-1366\error-context.md
+
+  2) [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 ─────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForResponse: Test timeout of 30000ms exceeded.
+
+       7 |   const before = await page.getByTestId('panel-power').textContent();
+       8 |   const target = before === '开启' ? '关闭' : '开启';
+    >  9 |   const accepted = page.waitForResponse(response => response.url().endsWith(`/api/devices/${light}/commands`) && response.request().method() === 'POST');
+         |                         ^
+      10 |   await page.getByRole('button', {name: `开关：${target}`, exact: true}).click();
+      11 |   expect((await accepted).status()).toBe(202);
+      12 |   // Observe all three projections together, immediately after real HTTP acceptance.
+        at D:\homeai\frontend\tests\control.spec.js:9:25
+
+    Error Context: test-results\control-真实页面单灯闭环：pending、ACK三处更新、刷新保留-chrome-1366\error-context.md
+
+  2 failed
+    [chrome-1366] › tests\catalog.spec.js:4:1 › T07 管理界面注册加湿器、通用图布放和动态能力真实控制 ───────────────────────
+    [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 ──────────────────────
+  2 passed (1.2m)

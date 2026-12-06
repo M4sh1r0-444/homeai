@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-05T18:11:33.185295+00:00",
+  "localMarkdownLinksChecked": 37,
+  "taskStates": {
+    "T00": "已验收",
+    "T01": "待开始",
+    "T02": "待开始",
+    "T03": "待开始",
+    "T04": "待开始",
+    "T05": "待开始",
+    "T06": "待开始",
+    "T07": "待开始",
+    "T08": "待开始",
+    "T09": "待开始",
+    "T10": "待开始",
+    "T11": "待开始",
+    "T12": "待开始",
+    "T13": "待开始",
+    "T14": "待开始",
+    "T15": "待开始",
+    "T16": "待开始",
+    "T17": "待开始"
+  },
+  "nodeDirectDependencyMetadata": {
+    "react": {
+      "version": "19.3.1",
+      "license": "MIT"
+    },
+    "react-dom": {
+      "version": "19.3.1",
+      "license": "MIT"
+    },
+    "zustand": {
+      "version": "5.1.0",
+      "license": "MIT"
+    },
+    "@playwright/test": {
+      "version": "1.65.2",
+      "license": "Apache-2.0"
+    },
+    "@vitejs/plugin-react": {
+      "version": "6.3.1",
+      "license": "MIT"
+    },
+    "vite": {
+      "version": "8.4.1",
+      "license": "MIT"
+    }
+  },
+  "pythonLockedDistributionCount": 29,
+  "stage01EntriesAbsent": true,
+  "evidenceConsistent": true
+}

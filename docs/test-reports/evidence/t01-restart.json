@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-12-05T18:39:03.085696+00:00",
+  "project": "homeai-stage2",
+  "database": "homeai_app",
+  "before": {
+    "sha256": "7f344a38d33518d17855c96f65320aa954ea0985dd8204e547e5aed37aac46dd",
+    "rows": {
+      "users": 2,
+      "sessions": 3,
+      "login_rates": 2,
+      "audit_logs": 5,
+      "alembic_version": 1
+    },
+    "mysql": "8.0.44"
+  },
+  "afterRestart": {
+    "sha256": "7f344a38d33518d17855c96f65320aa954ea0985dd8204e547e5aed37aac46dd",
+    "rows": {
+      "users": 2,
+      "sessions": 3,
+      "login_rates": 2,
+      "audit_logs": 5,
+      "alembic_version": 1
+    },
+    "mysql": "8.0.44"
+  },
+  "afterSecondStart": {
+    "sha256": "7f344a38d33518d17855c96f65320aa954ea0985dd8204e547e5aed37aac46dd",
+    "rows": {
+      "users": 2,
+      "sessions": 3,
+      "login_rates": 2,
+      "audit_logs": 5,
+      "alembic_version": 1
+    },
+    "mysql": "8.0.44"
+  },
+  "sessionSurvived": true,
+  "exitCode": 0
+}

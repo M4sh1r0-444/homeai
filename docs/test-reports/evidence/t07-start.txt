@@ -1,0 +1,158 @@
+ Image homeai-stage2-test-frontend Building 
+ Image homeai-stage2-test-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 953B 0.0s done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 775B 0.0s done
+#2 DONE 0.0s
+
+#3 [frontend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 428B done
+#3 DONE 0.1s
+
+#4 [frontend internal] load metadata for docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+#4 DONE 0.1s
+
+#5 [frontend internal] load metadata for docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85
+#5 DONE 0.1s
+
+#6 [backend internal] load metadata for docker.io/library/python:3.12.5-slim@sha256:c24c34b502635f1f7c4e99dc09a2cbd85d480b7dcfd077198c6b5af138906390
+#6 DONE 0.2s
+
+#7 [backend internal] load .dockerignore
+#7 transferring context: 90B done
+#7 DONE 0.0s
+
+#8 [frontend internal] load .dockerignore
+#8 transferring context: 89B done
+#8 DONE 0.1s
+
+#9 [backend internal] load build context
+#9 DONE 0.0s
+
+#10 [frontend internal] load build context
+#10 DONE 0.0s
+
+#11 [frontend stage-1 1/3] FROM docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+#11 resolve docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+#11 ...
+
+#12 [frontend build 1/6] FROM docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85
+#12 resolve docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85 0.1s done
+#12 DONE 0.1s
+
+#13 [backend 1/6] FROM docker.io/library/python:3.12.5-slim@sha256:c24c34b502635f1f7c4e99dc09a2cbd85d480b7dcfd077198c6b5af138906390
+#13 resolve docker.io/library/python:3.12.5-slim@sha256:c24c34b502635f1f7c4e99dc09a2cbd85d480b7dcfd077198c6b5af138906390 0.1s done
+#13 DONE 0.1s
+
+#11 [frontend stage-1 1/3] FROM docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+#11 resolve docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 0.1s done
+#11 DONE 0.1s
+
+#9 [backend internal] load build context
+#9 transferring context: 64.78kB 0.0s done
+#9 DONE 0.0s
+
+#14 [backend 3/6] COPY requirements.lock .
+#14 CACHED
+
+#15 [backend 2/6] WORKDIR /app
+#15 CACHED
+
+#16 [backend 4/6] RUN pip install --no-cache-dir --require-hashes -r requirements.lock && pip check
+#16 CACHED
+
+#10 [frontend internal] load build context
+#10 transferring context: 35.91kB 0.1s done
+#10 DONE 0.1s
+
+#17 [backend 5/6] COPY . .
+#17 DONE 0.1s
+
+#18 [frontend build 2/6] WORKDIR /app
+#18 CACHED
+
+#19 [frontend build 3/6] COPY package*.json ./
+#19 CACHED
+
+#20 [frontend build 4/6] RUN npm ci
+#20 CACHED
+
+#21 [frontend build 5/6] COPY . .
+#21 DONE 0.1s
+
+#22 [backend 6/6] RUN groupadd --gid 10001 homeai && useradd --uid 10001 --gid homeai --no-create-home homeai
+#22 DONE 0.5s
+
+#23 [frontend build 6/6] RUN npm run lint && npm run build
+#23 0.422 
+#23 0.422 > homeai-frontend@0.1.0 lint
+#23 0.422 > eslint .
+#23 0.422 
+#23 ...
+
+#24 [backend] exporting to image
+#24 exporting layers 0.3s done
+#24 exporting manifest sha256:ba9f3ec6814ddfe61001d46b10171eee9da29425c2f3f2b20dad89bb23ae8684 0.0s done
+#24 exporting config sha256:5ba54aaafebe1934528b84be38b3bea5d5ca65650c9e6ff1dda5147c096d069f 0.0s done
+#24 exporting attestation manifest sha256:00545f89b3cd6378e49803ff775205d6db6a817092008f4c9d07d03dd82c67b7 0.0s done
+#24 exporting manifest list sha256:db7f5d50f1bf3a03add3dce83a439ca8f81edd00568e41e4ab324a381bd74279 0.0s done
+#24 naming to docker.io/library/homeai-stage2-test-backend:latest done
+#24 unpacking to docker.io/library/homeai-stage2-test-backend:latest 0.1s done
+#24 DONE 0.6s
+
+#25 [backend] resolving provenance for metadata file
+#25 DONE 0.0s
+
+#23 [frontend build 6/6] RUN npm run lint && npm run build
+#23 1.538 
+#23 1.538 > homeai-frontend@0.1.0 build
+#23 1.538 > vite build
+#23 1.538 
+#23 1.831 vite v8.4.1 building client environment for production...
+#23 1.846 transforming...
+#23 1.907 ✓ 38 modules transformed.
+#23 1.968 rendering chunks...
+#23 2.011 computing gzip size...
+#23 2.016 dist/index.html                   0.36 kB │ gzip:  0.28 kB
+#23 2.016 dist/assets/index-x9e-Fs6j.css    5.94 kB │ gzip:  2.04 kB
+#23 2.016 dist/assets/index-D1FluLM7.js   254.19 kB │ gzip: 80.08 kB
+#23 2.016 
+#23 2.017 ✓ built in 184ms
+#23 DONE 2.1s
+
+#26 [frontend stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#26 CACHED
+
+#27 [frontend stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#27 DONE 0.1s
+
+#28 [frontend] exporting to image
+#28 exporting layers 0.2s done
+#28 exporting manifest sha256:3d4382e5b21c60783bd3d8224c6cd43412f879c8be97cd9e08ce7db5dceac0b8 0.0s done
+#28 exporting config sha256:71516c29a71e4a9f884b907c66582b1b0f00773d8b226e73ae0984097bbbbd76 0.0s done
+#28 exporting attestation manifest sha256:938852aa1cae3b7f9ee42c7b301618d7fdd0fca76670b5a2876704e41a95d464
+#28 exporting attestation manifest sha256:938852aa1cae3b7f9ee42c7b301618d7fdd0fca76670b5a2876704e41a95d464 0.0s done
+#28 exporting manifest list sha256:8ffcba87d6cf57032963a723b876c0da425be6d430065d13341e3474312e8ca0 0.0s done
+#28 naming to docker.io/library/homeai-stage2-test-frontend:latest done
+#28 unpacking to docker.io/library/homeai-stage2-test-frontend:latest 0.1s done
+#28 DONE 0.5s
+
+#29 [frontend] resolving provenance for metadata file
+#29 DONE 0.0s
+ Image homeai-stage2-test-backend Built 
+ Image homeai-stage2-test-frontend Built 
+ Container homeai-stage2-test-mysql-1 Running 
+ Container homeai-stage2-test-backend-1 Recreate 
+ Container homeai-stage2-test-backend-1 Recreated 
+ Container homeai-stage2-test-frontend-1 Recreate 
+ Container homeai-stage2-test-frontend-1 Recreated 
+ Container homeai-stage2-test-mysql-1 Waiting 
+ Container homeai-stage2-test-mysql-1 Healthy 
+ Container homeai-stage2-test-backend-1 Starting 
+ Container homeai-stage2-test-backend-1 Started 
+ Container homeai-stage2-test-backend-1 Waiting 
+ Container homeai-stage2-test-backend-1 Error dependency backend failed to start
+dependency failed to start: container homeai-stage2-test-backend-1 exited (0)

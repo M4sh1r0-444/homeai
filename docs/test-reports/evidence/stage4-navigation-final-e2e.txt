@@ -1,0 +1,21 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test tests/layout.spec.js
+
+
+Running 4 tests using 1 worker
+
+(node:38172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chrome-1366] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.5s)
+(node:39316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chrome-1920] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.5s)
+(node:39620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [msedge-1366] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.5s)
+(node:39292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 [msedge-1920] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.5s)
+
+  4 passed (12.9s)

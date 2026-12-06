@@ -1,0 +1,23 @@
+erDiagram
+    users ||--o{ sessions : authenticates
+    users ||--o{ audit_logs : performs
+    categories ||--o{ furniture_types : classifies
+    device_types ||--|{ capabilities : declares
+    device_types ||--o{ furniture_types : supports
+    floorplan_documents ||--o{ rooms : projects
+    floorplan_documents ||--o{ furniture : projects
+    furniture_types ||--o{ furniture : instantiates
+    rooms o|--o{ furniture : contains
+    furniture ||--o| devices : binds
+    device_types ||--o{ devices : instantiates
+    devices ||--o{ command_logs : receives
+    devices ||--o{ device_state_logs : records
+    scenes ||--o{ scene_executions : snapshots
+    scene_executions ||--|{ scheduled_actions : schedules
+    devices ||--o| device_leases : leases
+    devices ||--o{ device_fences : guards
+    rooms ||--o| automation_bindings : configures
+    devices ||--o| thermal_runtime : restores
+    devices ||--o{ thermal_controllers : controls
+    devices ||--o{ env_readings : observes
+    command_logs ||--o{ decision_logs : explains

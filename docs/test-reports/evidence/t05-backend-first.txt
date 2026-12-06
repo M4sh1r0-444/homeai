@@ -1,0 +1,36 @@
+ Container homeai-stage2-test-backend-run-a0b01ace7e83 Creating 
+ Container homeai-stage2-test-backend-run-a0b01ace7e83 Created 
+Found 2 errors (2 fixed, 0 remaining).
+Layer check passed (AST only; responsibility review still required).
+.................F.                                                      [100%]
+=================================== FAILURES ===================================
+__________ test_admission_transaction_failure_rolls_back_all_effects ___________
+
+full_context = namespace(client=<starlette.testclient.TestClient object at 0x7d5d2ed023f0>, app=<fastapi.applications.FastAPI object ...object at 0x7d5d2f05e810>, strategy=<app.services.strategy.manual.ManualStrategy object at 0x7d5d2f05fbf0>, demo=True))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d5d2ebab800>
+
+    def test_admission_transaction_failure_rolls_back_all_effects(full_context, monkeypatch):
+        ctx, request_id = full_context, str(uuid4())
+        before = ctx.client.get("/api/devices/" + LIGHT_ID).json()
+        original = SqlHomeRepository.add_command
+        def fail_after_writes(self, *args):
+            original(self, *args)
+            raise RuntimeError("injected transaction failure")
+        monkeypatch.setattr(SqlHomeRepository, "add_command", fail_after_writes)
+        response = ctx.client.post(f"/api/devices/{LIGHT_ID}/commands", json={"requestId": request_id, "capability": "power", "value": True})
+        assert response.status_code == 500
+>       assert ctx.client.get("/api/devices/" + LIGHT_ID).json() == before
+E       AssertionError: assert {'id': '88888...': '客厅灯', ...} == {'id': '88888...': '客厅灯', ...}
+E         
+E         Omitting 12 identical items, use -vv to show
+E         Differing items:
+E         {'lastSeenAt': '2026-12-05T19:50:26.730157Z'} != {'lastSeenAt': '2026-12-05T19:50:26.687254Z'}
+E         Use -v to get more diff
+
+tests/test_control.py:101: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    homeai:application.py:78 Internal request failure requestId=2139da08-3bd7-44c4-90e1-af87ac4cadda
+=========================== short test summary info ============================
+FAILED tests/test_control.py::test_admission_transaction_failure_rolls_back_all_effects
+1 failed, 18 passed in 24.90s
+

@@ -1,0 +1,6 @@
+ Container homeai-stage2-test-backend-run-3c1287030508 Creating 
+ Container homeai-stage2-test-backend-run-3c1287030508 Created 
+All checks passed!
+Layer check passed (AST only; responsibility review still required).
+..........                                                               [100%]
+10 passed in 21.70s

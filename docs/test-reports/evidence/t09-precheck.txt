@@ -1,0 +1,6 @@
+ Container homeai-stage2-test-backend-run-e2d8d41afe41 Creating 
+ Container homeai-stage2-test-backend-run-e2d8d41afe41 Created 
+Found 3 errors (3 fixed, 0 remaining).
+Layer check passed (AST only; responsibility review still required).
+Migration complete (no data reset).
+Exported HTTP and WS contracts; no database connection.

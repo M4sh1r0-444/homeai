@@ -1,0 +1,15 @@
+flowchart TB
+    UI[展示层 React / deviceStore] --> API[展示层入口 api HTTP / WS / auth]
+    API --> STRATEGY[策略层 strategy 意图 / 温控 / 仲裁]
+    STRATEGY --> CONTROL[控制层 control 调度 / 重试 / 回写]
+    CONTROL --> DEVICE[设备层 device Gateway / 仿真]
+    API --> CATALOG[管理用例 catalog / FloorplanService]
+    API -.只读协议.-> PORT[Repository 协议 data/ports]
+    STRATEGY -.受限写及只读协议.-> PORT
+    CONTROL -.命令和状态事务协议.-> PORT
+    CATALOG -.管理事务协议.-> PORT
+    PORT -.实现.-> DATA[数据层 data Repository / ORM / MySQL]
+    CONTROL -.提交后发布.-> BUS[core 事件总线]
+    BUS -.订阅.-> API
+    ASSEMBLY[core/composition 唯一装配] -.注入.-> API
+    ASSEMBLY -.注入实现.-> PORT

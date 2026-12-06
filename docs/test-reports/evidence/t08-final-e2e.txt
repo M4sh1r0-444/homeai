@@ -1,0 +1,16 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test tests/editor.spec.js tests/spaces.spec.js --project=chrome-1366
+
+
+Running 5 tests using 1 worker
+
+(node:27584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chrome-1366] › tests\editor.spec.js:6:1 › T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID (12.7s)
+  ok 2 [chrome-1366] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 (966ms)
+  ok 3 [chrome-1366] › tests\spaces.spec.js:4:1 › T06 布放、保存、移动刷新和服务器冲突保留草稿 (4.7s)
+  ok 4 [chrome-1366] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 (3.0s)
+  ok 5 [chrome-1366] › tests\spaces.spec.js:50:1 › T06 两个真实标签页：旧版本409且本地草稿保留 (3.4s)
+
+  5 passed (27.2s)

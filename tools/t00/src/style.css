@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #203c4d; background: #f2f6f8; font-family: "Microsoft YaHei", sans-serif; }
+main { max-width: 1366px; margin: auto; padding: 24px 32px; }
+header p { margin: 0 0 8px; font-size: 14px; color: #527080; }
+h1 { margin: 0 0 12px; font-size: 26px; }
+section { display: flex; gap: 24px; margin-top: 18px; }
+svg { height: 550px; width: 760px; background: white; border: 1px solid #9cb2bf; touch-action: none; user-select: none; }
+aside { width: 270px; line-height: 1.7; font-size: 14px; }
+h2 { margin-top: 0; font-size: 18px; }

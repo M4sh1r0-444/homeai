@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-12-05T18:38:40.821Z",
+  "browser": "158.0.8127.88",
+  "results": [
+    {
+      "file": "T02-auth-deploy.mmd",
+      "parsed": true,
+      "rendered": true
+    },
+    {
+      "file": "T02-command-sequence.mmd",
+      "parsed": true,
+      "rendered": true
+    },
+    {
+      "file": "T02-device-state.mmd",
+      "parsed": true,
+      "rendered": true
+    },
+    {
+      "file": "T02-domain.mmd",
+      "parsed": true,
+      "rendered": true
+    },
+    {
+      "file": "T02-er.mmd",
+      "parsed": true,
+      "rendered": true
+    },
+    {
+      "file": "T02-layers.mmd",
+      "parsed": true,
+      "rendered": true
+    },
+    {
+      "file": "T02-scene-sequence.mmd",
+      "parsed": true,
+      "rendered": true
+    },
+    {
+      "file": "T02-use-cases.mmd",
+      "parsed": true,
+      "rendered": true
+    }
+  ]
+}

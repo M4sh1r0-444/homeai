@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-05T18:07:45.450898+00:00",
+  "repository": "https://github.com/lohith9/Home_View",
+  "commit": "392bb92cbb5cf13a673795193aadb5e9c62b5bfe",
+  "observedMainCommit": "392bb92cbb5cf13a673795193aadb5e9c62b5bfe",
+  "fixedSource": "https://github.com/lohith9/Home_View/tree/392bb92cbb5cf13a673795193aadb5e9c62b5bfe",
+  "archiveUrl": "https://codeload.github.com/lohith9/Home_View/zip/392bb92cbb5cf13a673795193aadb5e9c62b5bfe",
+  "archiveSha256": "b62e9af31418ca10df38aa12f0fd2b7542203311fc2ef79224884bbb289782b1",
+  "trackedFileCount": 45,
+  "licenseNoticePaths": [],
+  "frontendPackageLicense": null,
+  "readmeLicenseKeywordPresent": false,
+  "rootPaths": [
+    ".github/",
+    ".gitignore",
+    "ARCHITECTURE.md",
+    "README.md",
+    "SECURITY.md",
+    "docs/",
+    "frontend/"
+  ],
+  "adoption": "rejected_without_license_evidence",
+  "archiveRetained": false
+}

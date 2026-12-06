@@ -1,0 +1,40 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test tests/catalog.spec.js tests/control.spec.js --project=chrome-1366
+
+
+Running 4 tests using 1 worker
+
+(node:38904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chrome-1366] › tests\catalog.spec.js:4:1 › T07 管理界面注册加湿器、通用图布放和动态能力真实控制 (30.1s)
+(node:39312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chrome-1366] › tests\catalog.spec.js:37:1 › T07 每类本地示意图可访问 (1.1s)
+  ok 3 [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.1s)
+  ok 4 [chrome-1366] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.1s)
+
+
+  1) [chrome-1366] › tests\catalog.spec.js:4:1 › T07 管理界面注册加湿器、通用图布放和动态能力真实控制 ──────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByLabel('类型编码', { exact: true })
+
+
+       5 |   await login(page); await page.getByRole('link', {name:'类型管理',exact:true}).click();
+       6 |   const code=`humidifier_${Date.now()}`, name=`加湿器${Date.now()}`;
+    >  7 |   await page.getByLabel('类型编码',{exact:true}).fill(code);
+         |                                              ^
+       8 |   await page.getByLabel('类型名称',{exact:true}).fill(name);
+       9 |   await page.getByRole('button',{name:'添加字段',exact:true}).click();
+      10 |   await page.getByLabel('字段1键',{exact:true}).fill('power'); await page.getByLabel('字段1标签',{exact:true}).fill('开关');
+        at D:\homeai\frontend\tests\catalog.spec.js:7:46
+
+    Error Context: test-results\catalog-T07-管理界面注册加湿器、通用图布放和动态能力真实控制-chrome-1366\error-context.md
+
+  1 failed
+    [chrome-1366] › tests\catalog.spec.js:4:1 › T07 管理界面注册加湿器、通用图布放和动态能力真实控制 ───────────────────────
+  3 passed (38.7s)

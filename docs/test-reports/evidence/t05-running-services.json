@@ -1,0 +1,48 @@
+{
+  "independentTest": [
+    {
+      "Name": "homeai-stage2-test-backend-1",
+      "Service": "backend",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "homeai-stage2-test-backend"
+    },
+    {
+      "Name": "homeai-stage2-test-frontend-1",
+      "Service": "frontend",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "sha256:a87761b483d8a8639f99b385586ded7ca72aa48b03b463555f0aad5a95f7ca8a"
+    },
+    {
+      "Name": "homeai-stage2-test-mysql-1",
+      "Service": "mysql",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "mysql:8.0.44@sha256:9c3380eac945af0736031b200027f581925927c81e010056214a4bd6b6693714"
+    }
+  ],
+  "application": [
+    {
+      "Name": "homeai-stage2-backend-1",
+      "Service": "backend",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "homeai-stage2-backend"
+    },
+    {
+      "Name": "homeai-stage2-frontend-1",
+      "Service": "frontend",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "homeai-stage2-frontend"
+    },
+    {
+      "Name": "homeai-stage2-mysql-1",
+      "Service": "mysql",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "mysql:8.0.44@sha256:9c3380eac945af0736031b200027f581925927c81e010056214a4bd6b6693714"
+    }
+  ]
+}

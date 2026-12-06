@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-06T07:24:52.103301Z",
+  "document": {
+    "widthCm": 600.0,
+    "heightCm": 500.0,
+    "rooms": [
+      {
+        "xCm": 300.0,
+        "yCm": 250.0,
+        "id": "33333333-3333-4333-8333-333333333333",
+        "name": "客厅",
+        "widthCm": 600.0,
+        "depthCm": 500.0
+      }
+    ],
+    "walls": [],
+    "objects": [
+      {
+        "id": "55555555-5555-4555-8555-555555555555",
+        "typeCode": "ceiling_light",
+        "name": "客厅灯",
+        "xCm": 300.0,
+        "yCm": 260.0,
+        "widthCm": 30.0,
+        "depthCm": 30.0,
+        "heightCm": 10.0,
+        "rotationDeg": 0.0,
+        "attributes": {}
+      }
+    ],
+    "furnitureTypes": [
+      {
+        "code": "ceiling_light",
+        "name": "吸顶灯",
+        "category": "lighting",
+        "defaultWidthCm": 30.0,
+        "defaultDepthCm": 30.0,
+        "defaultHeightCm": 10.0,
+        "iconKey": "light",
+        "imagePath": "/assets/light.svg",
+        "attributeDefinitions": [],
+        "deviceTypeCode": "light"
+      }
+    ],
+    "deviceTypes": [
+      {
+        "code": "light",
+        "name": "灯",
+        "iconKey": "light",
+        "capabilities": [
+          {
+            "key": "brightness",
+            "label": "亮度",
+            "dataType": "number",
+            "writable": true,
+            "defaultValue": 100,
+            "min": 0.0,
+            "max": 100.0,
+            "step": 1.0,
+            "unit": "%",
+            "options": null
+          },
+          {
+            "key": "color_temp",
+            "label": "色温",
+            "dataType": "number",
+            "writable": true,
+            "defaultValue": 4000,
+            "min": 2700.0,
+            "max": 6500.0,
+            "step": 100.0,
+            "unit": "K",
+            "options": null
+          },
+          {
+            "key": "power",
+            "label": "开关",
+            "dataType": "boolean",
+            "writable": true,
+            "defaultValue": false,
+            "min": null,
+            "max": null,
+            "step": null,
+            "unit": null,
+            "options": null
+          }
+        ]
+      }
+    ]
+  }
+}

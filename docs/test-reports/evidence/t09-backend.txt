@@ -1,0 +1,35 @@
+ Container homeai-stage2-test-backend-run-a57aa9d81992 Creating 
+ Container homeai-stage2-test-backend-run-a57aa9d81992 Created 
+Found 1 error (1 fixed, 0 remaining).
+Layer check passed (AST only; responsibility review still required).
+Exported HTTP and WS contracts; no database connection.
+F.............                                                           [100%]
+=================================== FAILURES ===================================
+____________ test_preview_no_business_write_and_commit_idempotency _____________
+
+[test fixture representation redacted]
+
+    def test_preview_no_business_write_and_commit_idempotency(full_context):
+        c = full_context.client
+        payload = payload_for(c, True)
+        before = c.get('/api/floorplans/home').json()
+        before_counts = counts(full_context)
+        result = preview(c, payload)
+        assert result['valid'] and result['preview']['objects'] == 1
+        assert c.get('/api/floorplans/home').json() == before
+        assert counts(full_context) == before_counts
+        with full_context.uow() as repo:
+            stored = repo.import_token(digest(result['importToken']))
+>           assert stored and stored.payload == payload and stored.request_id is None
+E           AssertionError: assert (StoredImport(token_hash='d5bc59887e6e465f96412f59ff56ea0619648bc9f7cbc146550ec4737b7c7744', user_id='3f42907d-97b6-4a4...pires_at=datetime.datetime(2026, 12, 6, 7, 17, 21, 913303, tzinfo=datetime.timezone.utc), request_id=None, result=None) and {'document': ...maVersion': 1} == {'schemaVersi...ls': [], ...}}
+E             
+E             Omitting 2 identical items, use -vv to show
+E             Differing items:
+E             {'document': {'rooms': [], 'walls': [], 'objects': [{'id': '5b28656d-8c1a-45a5-b996-afbf1be4af24', 'xCm': 80.0, 'yCm': 160.0, 'name': '导入测试物品', ...}], 'widthCm': 600.0, ...}} != {'document': {'widthCm': 600.0, 'heightCm': 500.0, 'rooms': [], 'walls': [], ...}}
+E             Use -v to get more diff)
+
+tests/test_imports.py:74: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_imports.py::test_preview_no_business_write_and_commit_idempotency
+1 failed, 13 passed in 8.21s
+

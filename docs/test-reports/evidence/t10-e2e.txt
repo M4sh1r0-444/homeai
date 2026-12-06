@@ -1,0 +1,45 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test tests/history.spec.js tests/control.spec.js --project=chrome-1366
+
+
+Running 4 tests using 1 worker
+
+(node:36504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.3s)
+(node:21440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chrome-1366] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.6s)
+  ok 3 [chrome-1366] › tests\history.spec.js:14:1 › T10 真数值历史、布尔事件、三处一致及归档后历史 (2.9s)
+  ok 4 [chrome-1366] › tests\history.spec.js:36:1 › T10 枚举事件、加载/错误重试/空历史与离线控件 (1.9s)
+
+
+  1) [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 ─────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        "关闭",
+    -   "关闭",
+    +   "关闭亮度：37%色温：4500K开关：关闭",
+        "关闭",
+      ]
+
+      12 |   // Observe all three projections together, immediately after real HTTP acceptance.
+      13 |   const atAcceptance = await page.evaluate(() => ({values: ['floor-power', 'list-power', 'panel-power'].map(id => document.querySelector(`[data-testid="${id}"]`).textContent), pending: !!document.querySelector('[data-testid="pending-power"]')}));
+    > 14 |   expect(atAcceptance.values).toEqual([before, before, before]);
+         |                               ^
+      15 |   expect(atAcceptance.pending).toBe(true);
+      16 |   for (const id of ['floor-power', 'list-power', 'panel-power']) await expect(page.getByTestId(id)).toHaveText(target);
+      17 |   await expect(page.getByTestId('pending-power')).toHaveCount(0);
+        at D:\homeai\frontend\tests\control.spec.js:14:31
+
+    Error Context: test-results\control-真实页面单灯闭环：pending、ACK三处更新、刷新保留-chrome-1366\error-context.md
+
+  1 failed
+    [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 ──────────────────────
+  3 passed (12.2s)

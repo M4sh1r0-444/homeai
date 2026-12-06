@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+actor "家庭成员" as Member
+actor "家庭管理员" as Admin
+Admin --|> Member
+rectangle "单家庭智能家居系统（设计范围，T01仅认证已实现）" {
+  usecase "查询/定位物品\n<<Must F1>>" as F1Read
+  usecase "管理物品与JSON导入导出\n<<Must F1>>" as F1Write
+  usecase "浏览类型\n<<Must F2>>" as F2Read
+  usecase "管理类型与能力\n<<Must F2>>" as F2Write
+  usecase "查看平面图\n<<Must F3>>" as F3Read
+  usecase "绘制、布放与保存\n<<Must F3>>" as F3Write
+  usecase "设备控制及历史\n<<Must F4>>" as F4
+  usecase "触发场景\n<<Must F5>>" as F5
+  usecase "编辑条件、动作与延时\n<<Must F5>>" as F5Write
+  usecase "查看环境解释、恢复自动\n<<Should E1>>" as E1
+  usecase "配置阈值与模拟器\n<<Should E1>>" as E1Write
+  usecase "自然语言控制\n<<Should E3>>" as E3
+}
+Member -- F1Read
+Member -- F2Read
+Member -- F3Read
+Member -- F4
+Member -- F5
+Member -- E1
+Member -- E3
+Admin -- F1Write
+Admin -- F2Write
+Admin -- F3Write
+Admin -- F5Write
+Admin -- E1Write
+@enduml

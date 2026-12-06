@@ -1,0 +1,5 @@
+ Container homeai-stage2-test-backend-run-eaf150d8e4c3 Creating 
+ Container homeai-stage2-test-backend-run-eaf150d8e4c3 Created 
+All checks passed!
+Layer check passed (AST only; responsibility review still required).
+HTTP/WS contracts match source.

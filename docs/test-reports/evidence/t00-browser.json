@@ -1,0 +1,65 @@
+{
+  "checkedAt": "2026-12-05T18:01:39.896Z",
+  "results": [
+    {
+      "channel": "chrome",
+      "browserVersion": "158.0.8127.88",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "headless": true,
+      "objectCount": 50,
+      "genericNewTypeRendered": true,
+      "selectionAndCmDragPassed": true,
+      "rotationDeg": 90,
+      "overlayLeavesDocumentUnchanged": true,
+      "dragDurationSeconds": 10.4,
+      "fpsPerSecond": [
+        201.76,
+        198.96,
+        199.04,
+        144.68,
+        197.37,
+        200.4,
+        198.84,
+        200.06,
+        200,
+        198.15
+      ],
+      "minimumFps": 144.68,
+      "pageErrors": [],
+      "scope": "isolated SVG feasibility probe; not N01/T16 product acceptance"
+    },
+    {
+      "channel": "msedge",
+      "browserVersion": "158.0.4370.45",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "headless": true,
+      "objectCount": 50,
+      "genericNewTypeRendered": true,
+      "selectionAndCmDragPassed": true,
+      "rotationDeg": 90,
+      "overlayLeavesDocumentUnchanged": true,
+      "dragDurationSeconds": 10.4,
+      "fpsPerSecond": [
+        200.42,
+        199.82,
+        199.96,
+        200.02,
+        200.22,
+        200,
+        199.84,
+        200,
+        200.14,
+        200
+      ],
+      "minimumFps": 199.82,
+      "pageErrors": [],
+      "scope": "isolated SVG feasibility probe; not N01/T16 product acceptance"
+    }
+  ]
+}

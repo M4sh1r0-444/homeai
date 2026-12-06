@@ -1,0 +1,12 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test tests/imports.spec.js --project=chrome-1366
+
+
+Running 1 test using 1 worker
+
+(node:13064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chrome-1366] › tests\imports.spec.js:4:1 › T09 JSON校验失败无写入、预览不提交、确认导入与导出 (1.7s)
+
+  1 passed (3.7s)

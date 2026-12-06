@@ -1,0 +1,7 @@
+flowchart LR
+    Browser[浏览器 localhost:8080] --> Nginx[前端容器 Nginx 静态页面 /api与/ws代理]
+    Nginx --> Backend[后端容器 单Uvicorn worker]
+    Backend --> MySQL[MySQL 8 容器]
+    MySQL --> Volume[项目专属 mysql_data 卷]
+    Backend -.启动依次执行.-> Migration[Alembic upgrade head / 缺失账号初始化]
+    Test[独立 homeai-stage2-test / 8081] -.隔离项目网络与卷.-> TestDB[homeai_test MySQL]

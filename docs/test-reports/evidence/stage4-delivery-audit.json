@@ -1,0 +1,30 @@
+{
+  "checkedTextFiles": 351,
+  "sensitiveValueMatches": [],
+  "brokenLinks": [],
+  "tasks": {
+    "T00": "已验收",
+    "T01": "已验收",
+    "T02": "已验收",
+    "T03": "已验收",
+    "T04": "已验收",
+    "T05": "已验收",
+    "T06": "已验收",
+    "T07": "已验收",
+    "T08": "已验收",
+    "T09": "已验收",
+    "T10": "已验收",
+    "T11": "待开始",
+    "T12": "待开始",
+    "T13": "待开始",
+    "T14": "待开始",
+    "T15": "待开始",
+    "T16": "待开始",
+    "T17": "待开始"
+  },
+  "allFiveReviewsMarkedSimulation": true,
+  "noPhaseFiveStarted": true,
+  "sourceFiles": 226,
+  "sourceManifest": "docs/test-reports/evidence/stage4-source.sha256",
+  "sourceManifestSha256": "e2c7783fbadeb2880de9787498d3ed903d458c4e55ed2c7a47fad2480581cef7"
+}

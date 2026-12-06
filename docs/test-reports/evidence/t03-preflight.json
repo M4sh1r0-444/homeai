@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "scope": "第三阶段前置核查；未实施T03/T04/T05，不构成功能验收",
+  "pythonExecutable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+  "formalApprovalVerified": false,
+  "formalApprovalBasis": "docs/reviews/T02-架构评审材料.md 的正式记录仍未取得通过结论；未将模拟互评当作正式结论",
+  "checks": [
+    {
+      "command": "python -X utf8 backend/scripts/check_layers.py",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "output": "Layer check passed (AST only; responsibility review still required).\r\n"
+    },
+    {
+      "command": "python -X utf8 scripts/validate_env.py .env.test --test",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "output": "配置校验通过；目标项目=homeai-stage2-test，数据库=homeai_test\r\n"
+    },
+    {
+      "command": "python -X utf8 scripts/validate_env.py .env --test",
+      "expectedExitCode": 1,
+      "actualExitCode": 1,
+      "output": "测试必须显式使用 APP_ENV=test、*_test 数据库和 *-test Compose 项目\r\n"
+    }
+  ],
+  "databaseConnected": false,
+  "databaseWritesPerformed": false,
+  "fullTestSuiteRun": false,
+  "deviceE2ERun": false,
+  "historicalEvidence": "T01/T02报告和旧证据仅引用，未重新运行或覆写旧证据",
+  "blockedTasks": [
+    "T03",
+    "T04",
+    "T05"
+  ],
+  "taskStates": {
+    "T00": "已验收",
+    "T01": "已验收",
+    "T02": "进行中",
+    "T03": "阻塞",
+    "T04": "阻塞",
+    "T05": "阻塞",
+    "T06": "待开始",
+    "T07": "待开始",
+    "T08": "待开始",
+    "T09": "待开始",
+    "T10": "待开始",
+    "T11": "待开始",
+    "T12": "待开始",
+    "T13": "待开始",
+    "T14": "待开始",
+    "T15": "待开始",
+    "T16": "待开始",
+    "T17": "待开始"
+  },
+  "localMarkdownFilesChecked": 24,
+  "localMarkdownLinksChecked": 148,
+  "taskStateGuardScenarios": [
+    {
+      "scenario": "current_blocked",
+      "expectedAccepted": true,
+      "actualAccepted": true
+    },
+    {
+      "scenario": "T03_started_before_T02_accepted",
+      "expectedAccepted": false,
+      "actualAccepted": false
+    },
+    {
+      "scenario": "T04_accepted_before_T02_accepted",
+      "expectedAccepted": false,
+      "actualAccepted": false
+    },
+    {
+      "scenario": "unknown_status",
+      "expectedAccepted": false,
+      "actualAccepted": false
+    },
+    {
+      "scenario": "missing_task",
+      "expectedAccepted": false,
+      "actualAccepted": false
+    },
+    {
+      "scenario": "T02_accepted_allows_T03",
+      "expectedAccepted": true,
+      "actualAccepted": true
+    }
+  ],
+  "deliveryAuditSyntaxValid": true,
+  "sensitiveValuesFoundInChangedFiles": false,
+  "missingImplementationArtifacts": {
+    "docs/contracts/openapi.json": true,
+    "docs/contracts/events.schema.json": true,
+    "frontend/src/stores/deviceStore.js": true
+  },
+  "strategyControlDeviceSourceFiles": {
+    "strategy": [
+      "backend/app/services/strategy/__init__.py"
+    ],
+    "control": [
+      "backend/app/services/control/__init__.py"
+    ],
+    "device": [
+      "backend/app/services/device/__init__.py"
+    ]
+  },
+  "migrationFiles": [
+    "backend/app/data/migrations/versions/0001_auth.py"
+  ],
+  "reviewFilesAtCheck": [
+    "docs/reviews/T00-技术与来源决策.md",
+    "docs/reviews/T01-组员互评.md",
+    "docs/reviews/T02-架构评审材料.md",
+    "docs/reviews/T02-组员互评.md",
+    "docs/reviews/T03-组员互评.md",
+    "docs/reviews/T04-组员互评.md",
+    "docs/reviews/T05-组员互评.md"
+  ],
+  "sourceFingerprints": {
+    "2026智能家居系统-课程设计指导书-学生用.docx": "5a50e95c5b1690d577a902cd9d700a9eb831125e3d1fc0d9dbadb2da02881872",
+    "AGENTS.md": "a1140db4cfb3ca40d924e996ac865fffe216791d2b39be2176df0e1ed159a362",
+    "backend/app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/app/api/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/app/api/application.py": "165ca448fbbf02794893033f6e64f37a8eb16a47c6e562b657f2a8dc7dbfca4a",
+    "backend/app/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/app/core/composition.py": "6950a115a17463fcfd03b0a5f6da1607c3fdd47966fac29cceed431051f6a515",
+    "backend/app/core/config.py": "87784b7038fa53d65bd709031e1f5ae4eca3ff9e7cf449640817efe46e5194b7",
+    "backend/app/core/errors.py": "2ca45d15b512c0fc9164b23ce84749e92a1cf73bd86f8fe4464f2ec5e17910d3",
+    "backend/app/core/ports/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/app/core/security.py": "b5d7de0ea4c6b3555abec0762147388f0728ebc6a9ddd5b89399538ad5392410",
+    "backend/app/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/app/data/auth.py": "6e01b65da1618f1a3a2a78aa9d4f664497c38f7397bd2bff095aed88e4070874",
+    "backend/app/data/database.py": "1839098380fdc90fff92c003d3b805988ca6fa42ed87bfd94e589637d7b5bd8a",
+    "backend/app/data/migrations/env.py": "66748a6f14396719843ef4ca97dad8bf1ec9fff6fffbd760d5b4486094aef0ef",
+    "backend/app/data/migrations/versions/0001_auth.py": "3b9d7febc267d8a09a3d54437ec07950c9cae81bc1a09b841b4946e6db3aa6e8",
+    "backend/app/data/orm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/app/data/orm/auth.py": "1a3046d4621eea73416de274c44ff89a097629927fc1e9b086193477513e5572",
+    "backend/app/data/ports/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/app/data/ports/auth.py": "633ae70ef3b2310805f260d6d877ef8ff9398b3a493b2ca7b7d8cec9d4733c0c",
+    "backend/app/main.py": "a28815552c76274e784ed31e7b5c773e2ca052fffceae8fcba36181730777d71",
+    "backend/app/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/app/models/auth.py": "4d359cb1102196d12e8c93cc00de2270213ccd856e48a1eb39bae6f24f543ffa",
+    "backend/app/services/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/app/services/catalog/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/app/services/catalog/auth.py": "ef91ea2d2f685bb15c9c6a81c07a2a09afacb482cab9b8d3e4a768c33cb2730d",
+    "backend/app/services/control/__init__.py": "8b67cbaa4cea9b964a294eb2f866f0d211b7b228a4d4b00759578517ae45890d",
+    "backend/app/services/device/__init__.py": "cf209d98e115d21a8fbc3ac69469fdac99075274211647d91313d90f0bea5c6f",
+    "backend/app/services/strategy/__init__.py": "921c4188ce103a17af2ba6f9b44a39b42b67b5f5f2a8a92088449289bb3b35b3",
+    "backend/tests/test_auth.py": "3faf6e502f28b88682a946bfdf8caebd89bfb07cf3243adb74b5ab310cf16ab6",
+    "docs/00-课程设计完成方案.md": "9eecf625307d4e8b1e6893e62e9eb9ef3f1be7accab6c1ad92e2005843030728",
+    "docs/01-产品与交互规格.md": "9c784e3d1529949f196c435640bceef8e71027b7bfa3d174e215873aa0ac6460",
+    "docs/02-接口与数据契约.md": "55fb1009a5eb7bb06fd04130ca926cf970dbc78f1ce1f7b4e301d3be43f6ca8a",
+    "docs/03-业务规则与状态机.md": "f7bcbae6dded0d3ffe1c1ed2e0a604cf7f54ea58165ae0692c0dfff35523351b",
+    "docs/04-任务与验收清单.md": "a6d2368584502d88f1958186581cb627d564a92525f3d5d00583e7b4046c856b",
+    "docs/reviews/T01-组员互评.md": "6dc8711a32e96e58a91baae9326cfa3a74295fc28717994c340b071a3af54312",
+    "docs/reviews/T02-架构评审材料.md": "e1afe595134d2c3f63d1b6e7f0f03eaf002c3b32a394d357fb7dfe045f9cde38",
+    "docs/reviews/T02-组员互评.md": "292dbdc1d8b52773a59fc58a0e263457a47a63100bc3fcf2d911d33276a265f8",
+    "docs/reviews/T03-组员互评.md": "78d355ce17544aea03ba49a2fc97f2a5179f3043833be961240719ed499d2ab0",
+    "docs/reviews/T04-组员互评.md": "16e5b4b781b42a7cadfa50839ae3d9d3a6c8bd7933ad0c3807ef59b01709550c",
+    "docs/reviews/T05-组员互评.md": "afc89d7148d944bce467a289288ace7f06c99f3d6c8afdf5ad154279a247de84",
+    "docs/test-reports/T01.md": "fa7f19b91f2f56872a28025b46b8fef32154ae6141b21e074424628769a21ad8",
+    "docs/test-reports/T02.md": "38a5d6d89c0746278a9146e71ef13c93c014d0174ffcb7917569ead454bf4024",
+    "docs/test-reports/T03.md": "482c8ea20c2a3035ab63eeec7c3ebdc930929fdf693aa49a51a09d6ef86108de",
+    "docs/test-reports/T04.md": "30716c1e89100dba7a2f9037eb0c29e91989e85db70f21e4850fe87cab8e0d7d",
+    "docs/test-reports/T05.md": "a2ac6391801ce43b544889093f567df0cfebf2ac6d0d5aa7701920383a368881",
+    "frontend/src/api/client.js": "9c2728e90d363861cf9f8d8c59f389c6f1ddae5148952a15fc110be6ae156b3c",
+    "frontend/src/components/StatusNote.jsx": "fb67584d47e51d13dfe774fadd3316cf5ed3ecff552fc6b5a8e90952f2ae0a50",
+    "frontend/src/main.jsx": "16fefbf568bb159e137948e1d6220de5f7e222d0bbb5c51bf5d219df24203be1",
+    "frontend/src/pages/Home.jsx": "4e173ba9897ac68d0aed74b71e07b9aaaa44b002114b5bfc321f3fadec86cb24",
+    "frontend/src/pages/Login.jsx": "02b9c64a97970017b9533d8614c36245c2492a561059bacb9e082f0216749675",
+    "frontend/src/stores/authStore.js": "6c427beaaaabae7f03df2acf5e5964b4850803c33f9a846baea2fd091608feae",
+    "README.md": "eaa5578b3441e6364053e5e6598cbf7e0adb93b8fd4b450123e3ea2000eb1881",
+    "scripts/validate_env.py": "d839011f5b8dd11fcbbfe8459b33d417045075653ad1edfd1feaa9c7a9e72f61",
+    "scripts/verify_delivery.py": "0fabaefdf61f75495cd94bb0fbdc474aa5e463dbd6febc7f4363222b76aa9c0e"
+  },
+  "errors": [],
+  "verificationExitCode": 0
+}

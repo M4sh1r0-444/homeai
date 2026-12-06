@@ -1,0 +1,149 @@
+{
+  "checkedAt": "2026-12-05T18:00:45.3520792Z",
+  "system": {
+    "os": "Microsoft Windows NT 10.0.26200.0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "osDetails": {
+      "Caption": "Microsoft Windows 11 家庭版 中文版",
+      "Version": "10.0.26200",
+      "OSArchitecture": "64 位"
+    },
+    "cpu": "Intel(R) Core(TM) i7-14650HX",
+    "memoryBytes": 25534783488,
+    "services": [
+      {
+        "status": "Stopped",
+        "name": "com.docker.service"
+      },
+      {
+        "status": "Running",
+        "name": "MySQL80"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "node",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "--version"
+      ],
+      "exitCode": 0,
+      "output": "v22.23.2"
+    },
+    {
+      "name": "npm",
+      "executable": "C:\\Program Files\\nodejs\\npm.cmd",
+      "arguments": [
+        "--version"
+      ],
+      "exitCode": 0,
+      "output": "10.9.8"
+    },
+    {
+      "name": "defaultPython",
+      "executable": "C:\\Program Files\\LibreOffice\\program\\python.exe",
+      "arguments": [
+        "--version"
+      ],
+      "exitCode": 0,
+      "output": "Python 3.13.15"
+    },
+    {
+      "name": "projectPython",
+      "executable": "C:\\Users\\21279\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "arguments": [
+        "--version"
+      ],
+      "exitCode": 0,
+      "output": "Python 3.12.5"
+    },
+    {
+      "name": "dockerClient",
+      "executable": "D:\\DockerDesktop\\resources\\bin\\docker.exe",
+      "arguments": [
+        "--version"
+      ],
+      "exitCode": 0,
+      "output": "Docker version 29.8.0, build 88096ef"
+    },
+    {
+      "name": "compose",
+      "executable": "D:\\DockerDesktop\\resources\\bin\\docker.exe",
+      "arguments": [
+        "compose",
+        "version"
+      ],
+      "exitCode": 0,
+      "output": "Docker Compose version v5.5.1"
+    },
+    {
+      "name": "dockerEngine",
+      "executable": "D:\\DockerDesktop\\resources\\bin\\docker.exe",
+      "arguments": [
+        "info",
+        "--format",
+        "{{json .ServerVersion}}"
+      ],
+      "exitCode": 1,
+      "output": "\"\"\nfailed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified."
+    },
+    {
+      "name": "mysqlClient",
+      "executable": "D:\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe",
+      "arguments": [
+        "--version"
+      ],
+      "exitCode": 0,
+      "output": "D:\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe  Ver 8.0.44 for Win64 on x86_64 (MySQL Community Server - GPL)"
+    },
+    {
+      "name": "git",
+      "executable": "D:\\Git\\cmd\\git.exe",
+      "arguments": [
+        "--version"
+      ],
+      "exitCode": 0,
+      "output": "git version 2.52.0.windows.1"
+    },
+    {
+      "name": "gitWorkspace",
+      "executable": "D:\\Git\\cmd\\git.exe",
+      "arguments": [
+        "-C",
+        "D:\\homeai",
+        "rev-parse",
+        "--is-inside-work-tree"
+      ],
+      "exitCode": 128,
+      "output": "fatal: not a git repository (or any of the parent directories): .git"
+    }
+  ],
+  "browsers": [
+    {
+      "version": "158.0.8127.88",
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+    },
+    {
+      "version": "158.0.4370.45",
+      "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    }
+  ],
+  "futureT01Entries": {
+    "docker-compose.yml": false,
+    "start.ps1": false,
+    "start.sh": false,
+    "scripts/check.ps1": false,
+    "scripts/check.sh": false,
+    "backend/scripts/check_layers.py": false,
+    "frontend/package.json": false,
+    "backend/app": false
+  },
+  "databaseEnvironmentKeysPresent": {
+    "DATABASE_URL": false,
+    "TEST_DATABASE_URL": false,
+    "MYSQL_HOST": false,
+    "MYSQL_DATABASE": false
+  },
+  "authenticatedDatabaseConnectionAttempted": false
+}

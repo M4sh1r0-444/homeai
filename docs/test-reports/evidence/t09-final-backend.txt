@@ -1,0 +1,7 @@
+ Container homeai-stage2-test-backend-run-8f4a0014f8e6 Creating 
+ Container homeai-stage2-test-backend-run-8f4a0014f8e6 Created 
+Found 1 error (1 fixed, 0 remaining).
+Layer check passed (AST only; responsibility review still required).
+Exported HTTP and WS contracts; no database connection.
+..............                                                           [100%]
+14 passed in 7.84s

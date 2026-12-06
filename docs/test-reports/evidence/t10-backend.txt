@@ -1,0 +1,39 @@
+ Container homeai-stage2-test-backend-run-882974a44276 Creating 
+ Container homeai-stage2-test-backend-run-882974a44276 Created 
+All checks passed!
+Layer check passed (AST only; responsibility review still required).
+Exported HTTP and WS contracts; no database connection.
+.....F..................                                                 [100%]
+=================================== FAILURES ===================================
+___________ test_offline_rejection_expiry_and_demo_admin_permission ____________
+
+[test fixture representation redacted]
+
+    def test_offline_rejection_expiry_and_demo_admin_permission(full_context, monkeypatch):
+        ctx = full_context
+        original_reports = ctx.runtime.control.gateway.states
+        monkeypatch.setattr(ctx.runtime.control.gateway, 'states', lambda: [])
+        with Session(ctx.engine) as db, db.begin():
+            db.get(DeviceRow, LIGHT_ID).last_seen_at = datetime.now(UTC).replace(tzinfo=None) - timedelta(seconds=7)
+>       wait_for(lambda: not ctx.client.get('/api/devices/' + LIGHT_ID).json()['online'], 4)
+
+tests/test_reliability.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+predicate = <function test_offline_rejection_expiry_and_demo_admin_permission.<locals>.<lambda> at 0x708f75ecaf20>
+seconds = 4
+
+    def wait_for(predicate, seconds=4):
+        deadline = time.monotonic() + seconds
+        while time.monotonic() < deadline:
+            if predicate():
+                return
+            time.sleep(.03)
+>       pytest.fail("状态未在预算内满足")
+E       Failed: 状态未在预算内满足
+
+tests/test_reliability.py:37: Failed
+=========================== short test summary info ============================
+FAILED tests/test_reliability.py::test_offline_rejection_expiry_and_demo_admin_permission
+1 failed, 23 passed in 33.97s
+

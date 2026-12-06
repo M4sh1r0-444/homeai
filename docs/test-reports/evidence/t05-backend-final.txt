@@ -1,0 +1,7 @@
+ Container homeai-stage2-test-backend-run-2499fa1c7799 Creating 
+ Container homeai-stage2-test-backend-run-2499fa1c7799 Created 
+Found 3 errors (3 fixed, 0 remaining).
+Layer check passed (AST only; responsibility review still required).
+Exported HTTP and WS contracts; no database connection.
+.....................................................                    [100%]
+53 passed in 34.70s

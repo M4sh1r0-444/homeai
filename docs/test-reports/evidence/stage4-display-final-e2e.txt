@@ -1,0 +1,37 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test tests/history.spec.js tests/control.spec.js tests/layout.spec.js
+
+
+Running 20 tests using 1 worker
+
+(node:38432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.8s)
+  ok  2 [chrome-1366] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.2s)
+  ok  3 [chrome-1366] › tests\history.spec.js:14:1 › T10 真数值历史、布尔事件、三处一致及归档后历史 (3.6s)
+  ok  4 [chrome-1366] › tests\history.spec.js:36:1 › T10 枚举事件、加载/错误重试/空历史与离线控件 (2.0s)
+  ok  5 [chrome-1366] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.3s)
+(node:39320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [chrome-1920] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.8s)
+  ok  7 [chrome-1920] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.2s)
+  ok  8 [chrome-1920] › tests\history.spec.js:14:1 › T10 真数值历史、布尔事件、三处一致及归档后历史 (3.4s)
+  ok  9 [chrome-1920] › tests\history.spec.js:36:1 › T10 枚举事件、加载/错误重试/空历史与离线控件 (2.0s)
+  ok 10 [chrome-1920] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.3s)
+(node:6388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 11 [msedge-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.8s)
+  ok 12 [msedge-1366] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.2s)
+  ok 13 [msedge-1366] › tests\history.spec.js:14:1 › T10 真数值历史、布尔事件、三处一致及归档后历史 (3.5s)
+  ok 14 [msedge-1366] › tests\history.spec.js:36:1 › T10 枚举事件、加载/错误重试/空历史与离线控件 (2.1s)
+  ok 15 [msedge-1366] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.4s)
+(node:20648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 16 [msedge-1920] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (2.0s)
+  ok 17 [msedge-1920] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.2s)
+  ok 18 [msedge-1920] › tests\history.spec.js:14:1 › T10 真数值历史、布尔事件、三处一致及归档后历史 (3.6s)
+  ok 19 [msedge-1920] › tests\history.spec.js:36:1 › T10 枚举事件、加载/错误重试/空历史与离线控件 (2.1s)
+  ok 20 [msedge-1920] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.4s)
+
+  20 passed (47.5s)

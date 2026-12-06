@@ -1,0 +1,110 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test tests/catalog.spec.js tests/control.spec.js --project=chrome-1366
+
+
+Running 4 tests using 1 worker
+
+(node:14028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chrome-1366] › tests\catalog.spec.js:4:1 › T07 管理界面注册加湿器、通用图布放和动态能力真实控制 (350ms)
+(node:33996) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chrome-1366] › tests\catalog.spec.js:37:1 › T07 每类本地示意图可访问 (394ms)
+(node:14528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (413ms)
+(node:14740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 [chrome-1366] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (422ms)
+
+
+  1) [chrome-1366] › tests\catalog.spec.js:4:1 › T07 管理界面注册加湿器、通用图布放和动态能力真实控制 ──────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8081/home
+    Call log:
+      - navigating to "http://localhost:8081/home", waiting until "load"
+
+
+       at helpers.js:5
+
+      3 | export const light = '88888888-8888-4888-8888-888888888888';
+      4 | export async function login(page, member = false) {
+    > 5 |   await page.goto('/home');
+        |              ^
+      6 |   await page.getByLabel('账号', {exact: true}).fill(process.env[member ? 'BOOTSTRAP_MEMBER_USERNAME' : 'BOOTSTRAP_ADMIN_USERNAME']);
+      7 |   await page.getByLabel('密码', {exact: true}).fill(process.env[member ? 'BOOTSTRAP_MEMBER_PASSWORD' : 'BOOTSTRAP_ADMIN_PASSWORD']);
+      8 |   await page.getByRole('button', {name: '登录', exact: true}).click();
+        at login (D:\homeai\frontend\tests\helpers.js:5:14)
+        at D:\homeai\frontend\tests\catalog.spec.js:5:9
+
+    Error Context: test-results\catalog-T07-管理界面注册加湿器、通用图布放和动态能力真实控制-chrome-1366\error-context.md
+
+  2) [chrome-1366] › tests\catalog.spec.js:37:1 › T07 每类本地示意图可访问 ───────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8081/home
+    Call log:
+      - navigating to "http://localhost:8081/home", waiting until "load"
+
+
+       at helpers.js:5
+
+      3 | export const light = '88888888-8888-4888-8888-888888888888';
+      4 | export async function login(page, member = false) {
+    > 5 |   await page.goto('/home');
+        |              ^
+      6 |   await page.getByLabel('账号', {exact: true}).fill(process.env[member ? 'BOOTSTRAP_MEMBER_USERNAME' : 'BOOTSTRAP_ADMIN_USERNAME']);
+      7 |   await page.getByLabel('密码', {exact: true}).fill(process.env[member ? 'BOOTSTRAP_MEMBER_PASSWORD' : 'BOOTSTRAP_ADMIN_PASSWORD']);
+      8 |   await page.getByRole('button', {name: '登录', exact: true}).click();
+        at login (D:\homeai\frontend\tests\helpers.js:5:14)
+        at D:\homeai\frontend\tests\catalog.spec.js:38:9
+
+    Error Context: test-results\catalog-T07-每类本地示意图可访问-chrome-1366\error-context.md
+
+  3) [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 ─────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8081/home
+    Call log:
+      - navigating to "http://localhost:8081/home", waiting until "load"
+
+
+       at helpers.js:5
+
+      3 | export const light = '88888888-8888-4888-8888-888888888888';
+      4 | export async function login(page, member = false) {
+    > 5 |   await page.goto('/home');
+        |              ^
+      6 |   await page.getByLabel('账号', {exact: true}).fill(process.env[member ? 'BOOTSTRAP_MEMBER_USERNAME' : 'BOOTSTRAP_ADMIN_USERNAME']);
+      7 |   await page.getByLabel('密码', {exact: true}).fill(process.env[member ? 'BOOTSTRAP_MEMBER_PASSWORD' : 'BOOTSTRAP_ADMIN_PASSWORD']);
+      8 |   await page.getByRole('button', {name: '登录', exact: true}).click();
+        at login (D:\homeai\frontend\tests\helpers.js:5:14)
+        at D:\homeai\frontend\tests\control.spec.js:6:9
+
+    Error Context: test-results\control-真实页面单灯闭环：pending、ACK三处更新、刷新保留-chrome-1366\error-context.md
+
+  4) [chrome-1366] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 ─────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8081/home
+    Call log:
+      - navigating to "http://localhost:8081/home", waiting until "load"
+
+
+       at helpers.js:5
+
+      3 | export const light = '88888888-8888-4888-8888-888888888888';
+      4 | export async function login(page, member = false) {
+    > 5 |   await page.goto('/home');
+        |              ^
+      6 |   await page.getByLabel('账号', {exact: true}).fill(process.env[member ? 'BOOTSTRAP_MEMBER_USERNAME' : 'BOOTSTRAP_ADMIN_USERNAME']);
+      7 |   await page.getByLabel('密码', {exact: true}).fill(process.env[member ? 'BOOTSTRAP_MEMBER_PASSWORD' : 'BOOTSTRAP_ADMIN_PASSWORD']);
+      8 |   await page.getByRole('button', {name: '登录', exact: true}).click();
+        at login (D:\homeai\frontend\tests\helpers.js:5:14)
+        at D:\homeai\frontend\tests\control.spec.js:28:9
+
+    Error Context: test-results\control-真实HTTP：同号重放、不同值冲突、成员可控制且不能管理-chrome-1366\error-context.md
+
+  4 failed
+    [chrome-1366] › tests\catalog.spec.js:4:1 › T07 管理界面注册加湿器、通用图布放和动态能力真实控制 ───────────────────────
+    [chrome-1366] › tests\catalog.spec.js:37:1 › T07 每类本地示意图可访问 ────────────────────────────────────
+    [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 ──────────────────────
+    [chrome-1366] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 ──────────────────────
