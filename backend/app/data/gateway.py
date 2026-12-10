@@ -50,3 +50,15 @@ class SqlGatewayJournal:
                 return [(row.device_id, row.state, row.revision) for row in db.scalars(select(VirtualDeviceRow))]
         except SQLAlchemyError:
             raise DependencyError("虚拟设备状态暂不可用") from None
+
+    def observe(self, device_id, values):
+        try:
+            with Session(self.engine) as db, db.begin():
+                row = db.get(VirtualDeviceRow, device_id, with_for_update=True)
+                if not row:
+                    raise DependencyError("虚拟传感器不存在")
+                row.state = {**row.state, **values}
+                row.revision += 1
+                return row.state, row.revision
+        except SQLAlchemyError:
+            raise DependencyError("虚拟传感器上报暂不可用") from None

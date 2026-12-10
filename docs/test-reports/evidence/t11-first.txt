@@ -1,0 +1,47 @@
+ Container homeai-stage2-test-backend-run-d95f087372a6 Creating 
+ Container homeai-stage2-test-backend-run-d95f087372a6 Created 
+E731 Do not assign a `lambda` expression, use a `def`
+ --> app/services/strategy/thermal.py:6:5
+  |
+5 | def legal_target(raw, low, high, capability):
+6 |     d = lambda value: Decimal(str(value))
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |     lower, upper = max(d(low), d(capability.min)), min(d(high), d(capability.max))
+8 |     origin, step = d(capability.min), d(capability.step)
+  |
+help: Rewrite `d` as a `def`
+  |
+5 | def legal_target(raw, low, high, capability):
+  -     d = lambda value: Decimal(str(value))
+6 +     def d(value):
+7 +         return Decimal(str(value))
+8 |     lower, upper = max(d(low), d(capability.min)), min(d(high), d(capability.max))
+  |
+note: This is an unsafe fix and may change runtime behavior
+
+E731 Do not assign a `lambda` expression, use a `def`
+  --> app/services/strategy/thermal.py:42:5
+   |
+40 |                 result["actions"] = [(power_key, False)]
+41 |         return result
+42 |     d = lambda v: Decimal(str(v))
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+43 |     if effective == "summer":
+44 |         raw = d(c["summerBase"]) + d(c["outdoorCoefficient"]) * (d(tout) - d(c["summerOutdoorRef"])) - d(c["indoorCoefficient"]) * max…
+   |
+help: Rewrite `d` as a `def`
+   |
+41 |         return result
+   -     d = lambda v: Decimal(str(v))
+42 +     def d(v):
+43 +         return Decimal(str(v))
+44 |     if effective == "summer":
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 6 errors (4 fixed, 2 remaining).
+2 unsafe fixes available with `--fix --unsafe-fixes`.
+Layer check passed (AST only; responsibility review still required).
+Migration complete (no data reset).
+...............                                                          [100%]
+15 passed in 0.63s

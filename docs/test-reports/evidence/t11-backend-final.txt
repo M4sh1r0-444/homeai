@@ -1,0 +1,15 @@
+ Container homeai-stage2-test-backend-run-36003950795d Creating 
+ Container homeai-stage2-test-backend-run-36003950795d Created 
+.F.................                                                      [100%]
+=================================== FAILURES ===================================
+__________ test_thermal_real_commands_ack_runtime_and_reconstruction ___________
+tests/test_environment.py:113: in test_thermal_real_commands_ack_runtime_and_reconstruction
+    assert repo.decisions(ctx.info["hvacId"])[-1]["reason"] == "invalid_readings"
+E   AssertionError: assert 'stop_threshold' == 'invalid_readings'
+E     
+E     - invalid_readings
+E     + stop_threshold
+=========================== short test summary info ============================
+FAILED tests/test_environment.py::test_thermal_real_commands_ack_runtime_and_reconstruction
+1 failed, 18 passed in 77.25s (0:01:17)
+

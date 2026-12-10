@@ -1,0 +1,529 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test
+
+
+Running 92 tests using 1 worker
+
+(node:4436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chrome-1366] › tests\auth.spec.js:3:1 › 真实登录、刷新恢复、退出、失效 cookie 与错误口令 (1.5s)
+  ok  2 [chrome-1366] › tests\auth.spec.js:29:1 › 成员身份、真实越权与 CSRF 拒绝 (637ms)
+  ok  3 [chrome-1366] › tests\catalog.spec.js:4:1 › T07 管理界面注册加湿器、通用图布放和动态能力真实控制 (3.6s)
+  ok  4 [chrome-1366] › tests\catalog.spec.js:39:1 › T07 每类本地示意图可访问 (768ms)
+  ok  5 [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.3s)
+  ok  6 [chrome-1366] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.1s)
+  ok  7 [chrome-1366] › tests\editor.spec.js:6:1 › T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID (12.1s)
+  x   8 [chrome-1366] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 (30.1s)
+(node:22368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 [chrome-1366] › tests\environment.spec.js:4:1 › 环境仿真、暂停、倍速、无效读数与恢复 (7.3s)
+  ok 10 [chrome-1366] › tests\history.spec.js:14:1 › T10 真数值历史、布尔事件、三处一致及归档后历史 (4.1s)
+  ok 11 [chrome-1366] › tests\history.spec.js:36:1 › T10 枚举事件、加载/错误重试/空历史与离线控件 (2.2s)
+  ok 12 [chrome-1366] › tests\imports.spec.js:4:1 › T09 JSON校验失败无写入、预览不提交、确认导入与导出 (2.0s)
+  ok 13 [chrome-1366] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.2s)
+  ok 14 [chrome-1366] › tests\reliability.spec.js:5:1 › 离线禁用、失败不变确认值、慢响应timeout后迟到确认 (2.7s)
+  ok 15 [chrome-1366] › tests\reliability.spec.js:25:1 › 真实WS重复乱序事件与旧快照不回退设备或命令 (1.1s)
+  ok 16 [chrome-1366] › tests\reliability.spec.js:54:1 › 两次断WS后真实轮询并在恢复后快照对齐 (7.9s)
+  ok 17 [chrome-1366] › tests\reliability.spec.js:90:1 › 命令详情不可达不无限spinner，也不把物理目标当作命令成功 (9.2s)
+  ok 18 [chrome-1366] › tests\reliability.spec.js:113:1 › 成员没有故障入口，401后停止重连并回登录 (2.0s)
+  ok 19 [chrome-1366] › tests\reliability.spec.js:122:1 › 刷新恢复自己的未完成requestId，不重新下发 (1.8s)
+  ok 20 [chrome-1366] › tests\scenes.spec.js:20:1 › 三个场景、离家阻止、界面新增观影模式、离页恢复与取消 (15.9s)
+  ok 21 [chrome-1366] › tests\spaces.spec.js:4:1 › T06 布放、保存、移动刷新和服务器冲突保留草稿 (4.8s)
+  x  22 [chrome-1366] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 (30.1s)
+(node:24472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 23 [chrome-1366] › tests\spaces.spec.js:50:1 › T06 两个真实标签页：旧版本409且本地草稿保留 (3.7s)
+(node:37292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 24 [chrome-1920] › tests\auth.spec.js:3:1 › 真实登录、刷新恢复、退出、失效 cookie 与错误口令 (1.4s)
+  ok 25 [chrome-1920] › tests\auth.spec.js:29:1 › 成员身份、真实越权与 CSRF 拒绝 (653ms)
+  ok 26 [chrome-1920] › tests\catalog.spec.js:4:1 › T07 管理界面注册加湿器、通用图布放和动态能力真实控制 (4.0s)
+  ok 27 [chrome-1920] › tests\catalog.spec.js:39:1 › T07 每类本地示意图可访问 (815ms)
+  ok 28 [chrome-1920] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.4s)
+  ok 29 [chrome-1920] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.1s)
+  ok 30 [chrome-1920] › tests\editor.spec.js:6:1 › T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID (12.1s)
+  x  31 [chrome-1920] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 (30.1s)
+(node:39120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 32 [chrome-1920] › tests\environment.spec.js:4:1 › 环境仿真、暂停、倍速、无效读数与恢复 (6.5s)
+  ok 33 [chrome-1920] › tests\history.spec.js:14:1 › T10 真数值历史、布尔事件、三处一致及归档后历史 (4.1s)
+  ok 34 [chrome-1920] › tests\history.spec.js:36:1 › T10 枚举事件、加载/错误重试/空历史与离线控件 (2.2s)
+  ok 35 [chrome-1920] › tests\imports.spec.js:4:1 › T09 JSON校验失败无写入、预览不提交、确认导入与导出 (2.1s)
+  ok 36 [chrome-1920] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.1s)
+  ok 37 [chrome-1920] › tests\reliability.spec.js:5:1 › 离线禁用、失败不变确认值、慢响应timeout后迟到确认 (2.7s)
+  ok 38 [chrome-1920] › tests\reliability.spec.js:25:1 › 真实WS重复乱序事件与旧快照不回退设备或命令 (1.1s)
+  ok 39 [chrome-1920] › tests\reliability.spec.js:54:1 › 两次断WS后真实轮询并在恢复后快照对齐 (16.3s)
+  ok 40 [chrome-1920] › tests\reliability.spec.js:90:1 › 命令详情不可达不无限spinner，也不把物理目标当作命令成功 (9.1s)
+  ok 41 [chrome-1920] › tests\reliability.spec.js:113:1 › 成员没有故障入口，401后停止重连并回登录 (1.5s)
+  ok 42 [chrome-1920] › tests\reliability.spec.js:122:1 › 刷新恢复自己的未完成requestId，不重新下发 (1.8s)
+  ok 43 [chrome-1920] › tests\scenes.spec.js:20:1 › 三个场景、离家阻止、界面新增观影模式、离页恢复与取消 (16.0s)
+  ok 44 [chrome-1920] › tests\spaces.spec.js:4:1 › T06 布放、保存、移动刷新和服务器冲突保留草稿 (4.7s)
+  x  45 [chrome-1920] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 (30.1s)
+(node:37312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 46 [chrome-1920] › tests\spaces.spec.js:50:1 › T06 两个真实标签页：旧版本409且本地草稿保留 (3.9s)
+(node:26072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 47 [msedge-1366] › tests\auth.spec.js:3:1 › 真实登录、刷新恢复、退出、失效 cookie 与错误口令 (1.5s)
+  ok 48 [msedge-1366] › tests\auth.spec.js:29:1 › 成员身份、真实越权与 CSRF 拒绝 (590ms)
+  ok 49 [msedge-1366] › tests\catalog.spec.js:4:1 › T07 管理界面注册加湿器、通用图布放和动态能力真实控制 (3.7s)
+  ok 50 [msedge-1366] › tests\catalog.spec.js:39:1 › T07 每类本地示意图可访问 (712ms)
+  ok 51 [msedge-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.4s)
+  ok 52 [msedge-1366] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.1s)
+  ok 53 [msedge-1366] › tests\editor.spec.js:6:1 › T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID (12.2s)
+  x  54 [msedge-1366] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 (30.1s)
+(node:23976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  55 [msedge-1366] › tests\environment.spec.js:4:1 › 环境仿真、暂停、倍速、无效读数与恢复 (7.1s)
+(node:29904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 56 [msedge-1366] › tests\history.spec.js:14:1 › T10 真数值历史、布尔事件、三处一致及归档后历史 (4.9s)
+  ok 57 [msedge-1366] › tests\history.spec.js:36:1 › T10 枚举事件、加载/错误重试/空历史与离线控件 (2.6s)
+  ok 58 [msedge-1366] › tests\imports.spec.js:4:1 › T09 JSON校验失败无写入、预览不提交、确认导入与导出 (2.4s)
+  ok 59 [msedge-1366] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.2s)
+  ok 60 [msedge-1366] › tests\reliability.spec.js:5:1 › 离线禁用、失败不变确认值、慢响应timeout后迟到确认 (3.4s)
+  ok 61 [msedge-1366] › tests\reliability.spec.js:25:1 › 真实WS重复乱序事件与旧快照不回退设备或命令 (1.0s)
+  ok 62 [msedge-1366] › tests\reliability.spec.js:54:1 › 两次断WS后真实轮询并在恢复后快照对齐 (8.4s)
+  ok 63 [msedge-1366] › tests\reliability.spec.js:90:1 › 命令详情不可达不无限spinner，也不把物理目标当作命令成功 (9.2s)
+  ok 64 [msedge-1366] › tests\reliability.spec.js:113:1 › 成员没有故障入口，401后停止重连并回登录 (1.6s)
+  ok 65 [msedge-1366] › tests\reliability.spec.js:122:1 › 刷新恢复自己的未完成requestId，不重新下发 (1.8s)
+  ok 66 [msedge-1366] › tests\scenes.spec.js:20:1 › 三个场景、离家阻止、界面新增观影模式、离页恢复与取消 (14.2s)
+  ok 67 [msedge-1366] › tests\spaces.spec.js:4:1 › T06 布放、保存、移动刷新和服务器冲突保留草稿 (4.7s)
+  x  68 [msedge-1366] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 (30.1s)
+(node:32412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 69 [msedge-1366] › tests\spaces.spec.js:50:1 › T06 两个真实标签页：旧版本409且本地草稿保留 (3.9s)
+(node:5112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 70 [msedge-1920] › tests\auth.spec.js:3:1 › 真实登录、刷新恢复、退出、失效 cookie 与错误口令 (1.7s)
+  ok 71 [msedge-1920] › tests\auth.spec.js:29:1 › 成员身份、真实越权与 CSRF 拒绝 (616ms)
+  ok 72 [msedge-1920] › tests\catalog.spec.js:4:1 › T07 管理界面注册加湿器、通用图布放和动态能力真实控制 (3.6s)
+  ok 73 [msedge-1920] › tests\catalog.spec.js:39:1 › T07 每类本地示意图可访问 (709ms)
+  ok 74 [msedge-1920] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.5s)
+  ok 75 [msedge-1920] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.1s)
+  ok 76 [msedge-1920] › tests\editor.spec.js:6:1 › T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID (12.2s)
+  x  77 [msedge-1920] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 (30.1s)
+(node:37520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 78 [msedge-1920] › tests\environment.spec.js:4:1 › 环境仿真、暂停、倍速、无效读数与恢复 (6.6s)
+  ok 79 [msedge-1920] › tests\history.spec.js:14:1 › T10 真数值历史、布尔事件、三处一致及归档后历史 (5.1s)
+  ok 80 [msedge-1920] › tests\history.spec.js:36:1 › T10 枚举事件、加载/错误重试/空历史与离线控件 (2.9s)
+  ok 81 [msedge-1920] › tests\imports.spec.js:4:1 › T09 JSON校验失败无写入、预览不提交、确认导入与导出 (2.3s)
+  ok 82 [msedge-1920] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.2s)
+  ok 83 [msedge-1920] › tests\reliability.spec.js:5:1 › 离线禁用、失败不变确认值、慢响应timeout后迟到确认 (3.3s)
+  ok 84 [msedge-1920] › tests\reliability.spec.js:25:1 › 真实WS重复乱序事件与旧快照不回退设备或命令 (1.1s)
+  ok 85 [msedge-1920] › tests\reliability.spec.js:54:1 › 两次断WS后真实轮询并在恢复后快照对齐 (8.5s)
+  ok 86 [msedge-1920] › tests\reliability.spec.js:90:1 › 命令详情不可达不无限spinner，也不把物理目标当作命令成功 (9.2s)
+  ok 87 [msedge-1920] › tests\reliability.spec.js:113:1 › 成员没有故障入口，401后停止重连并回登录 (1.5s)
+  ok 88 [msedge-1920] › tests\reliability.spec.js:122:1 › 刷新恢复自己的未完成requestId，不重新下发 (1.8s)
+  ok 89 [msedge-1920] › tests\scenes.spec.js:20:1 › 三个场景、离家阻止、界面新增观影模式、离页恢复与取消 (16.4s)
+  ok 90 [msedge-1920] › tests\spaces.spec.js:4:1 › T06 布放、保存、移动刷新和服务器冲突保留草稿 (4.9s)
+  x  91 [msedge-1920] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 (30.1s)
+(node:4760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 92 [msedge-1920] › tests\spaces.spec.js:50:1 › T06 两个真实标签页：旧版本409且本地草稿保留 (3.9s)
+
+
+  1) [chrome-1366] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 ───────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> C:\Program Files\Google\Chrome\Application\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\21279\AppData\Local\Temp\playwright_chromiumdev_profile-P4b1Z8 --remote-debugging-pipe --no-startup-window
+    <launched> pid=4220
+    [pid=4220] <gracefully close start>
+    Call log:
+      - waiting for getByRole('button', { name: '选择客厅灯', exact: true })
+        - locator resolved to <g tabindex="0" role="button" aria-label="选择客厅灯" transform="translate(300 260) rotate(0)" data-object-id="55555555-5555-4555-8555-555555555555">…</g>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        57 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      37 |   const row=page.getByRole('row').filter({hasText:'客厅灯'});await expect(row).toHaveCount(1);
+      38 |   await row.getByRole('button',{name:'在图中定位'}).click();await expect(page.getByLabel('物品名称',{exact:true})).toHaveValue('客厅灯');
+    > 39 |   await page.getByRole('button',{name:'选择客厅灯',exact:true}).click();await expect(page.locator('#items tr[data-selected=true]')).toContainText('客厅灯');
+         |                                                            ^
+      40 |   let writes=0;await page.route('**/api/floorplans/home',route=>{if(route.request().method()==='GET')route.abort();else{writes++;route.continue();}});
+      41 |   await page.reload();await expect(page.getByTestId('save-status')).toHaveText('读取失败');expect(writes).toBe(0);
+      42 | });
+        at D:\homeai\frontend\tests\editor.spec.js:39:60
+
+    Error Context: test-results\editor-T08-搜索交集、列表与图双向定位、加载失败不写空文档-chrome-1366\error-context.md
+
+  2) [chrome-1366] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 ────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> C:\Program Files\Google\Chrome\Application\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\21279\AppData\Local\Temp\playwright_chromiumdev_profile-wR5t5z --remote-debugging-pipe --no-startup-window
+    <launched> pid=13700
+    [pid=13700] <gracefully close start>
+    Call log:
+      - waiting for getByRole('button', { name: '选择客厅灯', exact: true })
+        - locator resolved to <g tabindex="0" role="button" aria-label="选择客厅灯" transform="translate(300 260) rotate(0)" data-object-id="55555555-5555-4555-8555-555555555555">…</g>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        57 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      35 |   await login(page);
+      36 |   await expect(page.getByTestId('save-status')).toHaveText('已保存');
+    > 37 |   await page.getByRole('button', {name: '选择客厅灯', exact: true}).click();
+         |                                                                ^
+      38 |   const name = await page.getByLabel('物品名称', {exact: true}).inputValue();
+      39 |   await page.route('**/api/floorplans/home', route => route.request().method() === 'PUT' ? route.abort() : route.continue());
+      40 |   await page.getByLabel('物品名称', {exact: true}).fill(`${name}草稿`);
+        at D:\homeai\frontend\tests\spaces.spec.js:37:64
+
+    Error Context: test-results\spaces-T06-保存网络失败保留草稿，可重试-chrome-1366\error-context.md
+
+  3) [chrome-1920] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 ───────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> C:\Program Files\Google\Chrome\Application\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\21279\AppData\Local\Temp\playwright_chromiumdev_profile-u8orcx --remote-debugging-pipe --no-startup-window
+    <launched> pid=17748
+    [pid=17748] <gracefully close start>
+    Call log:
+      - waiting for getByRole('button', { name: '选择客厅灯', exact: true })
+        - locator resolved to <g tabindex="0" role="button" aria-label="选择客厅灯" transform="translate(300 260) rotate(0)" data-object-id="55555555-5555-4555-8555-555555555555">…</g>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        57 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      37 |   const row=page.getByRole('row').filter({hasText:'客厅灯'});await expect(row).toHaveCount(1);
+      38 |   await row.getByRole('button',{name:'在图中定位'}).click();await expect(page.getByLabel('物品名称',{exact:true})).toHaveValue('客厅灯');
+    > 39 |   await page.getByRole('button',{name:'选择客厅灯',exact:true}).click();await expect(page.locator('#items tr[data-selected=true]')).toContainText('客厅灯');
+         |                                                            ^
+      40 |   let writes=0;await page.route('**/api/floorplans/home',route=>{if(route.request().method()==='GET')route.abort();else{writes++;route.continue();}});
+      41 |   await page.reload();await expect(page.getByTestId('save-status')).toHaveText('读取失败');expect(writes).toBe(0);
+      42 | });
+        at D:\homeai\frontend\tests\editor.spec.js:39:60
+
+    Error Context: test-results\editor-T08-搜索交集、列表与图双向定位、加载失败不写空文档-chrome-1920\error-context.md
+
+  4) [chrome-1920] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 ────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> C:\Program Files\Google\Chrome\Application\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\21279\AppData\Local\Temp\playwright_chromiumdev_profile-3DnmdP --remote-debugging-pipe --no-startup-window
+    <launched> pid=4368
+    [pid=4368] <gracefully close start>
+    Call log:
+      - waiting for getByRole('button', { name: '选择客厅灯', exact: true })
+        - locator resolved to <g tabindex="0" role="button" aria-label="选择客厅灯" transform="translate(300 260) rotate(0)" data-object-id="55555555-5555-4555-8555-555555555555">…</g>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        57 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      35 |   await login(page);
+      36 |   await expect(page.getByTestId('save-status')).toHaveText('已保存');
+    > 37 |   await page.getByRole('button', {name: '选择客厅灯', exact: true}).click();
+         |                                                                ^
+      38 |   const name = await page.getByLabel('物品名称', {exact: true}).inputValue();
+      39 |   await page.route('**/api/floorplans/home', route => route.request().method() === 'PUT' ? route.abort() : route.continue());
+      40 |   await page.getByLabel('物品名称', {exact: true}).fill(`${name}草稿`);
+        at D:\homeai\frontend\tests\spaces.spec.js:37:64
+
+    Error Context: test-results\spaces-T06-保存网络失败保留草稿，可重试-chrome-1920\error-context.md
+
+  5) [msedge-1366] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 ───────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: test-results\editor-T08-搜索交集、列表与图双向定位、加载失败不写空文档-msedge-1366\error-context.md
+
+  6) [msedge-1366] › tests\environment.spec.js:4:1 › 环境仿真、暂停、倍速、无效读数与恢复 ────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "2026/7/1 14:02:00"
+    Received: "2026/7/1 14:03:00"
+
+      27 |   const stamp=await page.getByTestId('simulation-time').textContent();
+      28 |   await page.waitForTimeout(1800);
+    > 29 |   expect(await page.getByTestId('simulation-time').textContent()).toBe(stamp);
+         |                                                                   ^
+      30 | });
+      31 |
+        at D:\homeai\frontend\tests\environment.spec.js:29:67
+
+    Error Context: test-results\environment-环境仿真、暂停、倍速、无效读数与恢复-msedge-1366\error-context.md
+
+  7) [msedge-1366] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 ────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\21279\AppData\Local\Temp\playwright_chromiumdev_profile-kzAecL --remote-debugging-pipe --no-startup-window
+    <launched> pid=36984
+    [pid=36984][err] [36984:14068:1210/154336.042:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=36984][err] [36984:12396:1210/154340.836:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=36984][err] [36984:12396:1210/154343.524:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=36984][err] [36984:12396:1210/154345.943:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=36984][err] [36984:12396:1210/154347.187:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=36984][err] [36984:12396:1210/154350.606:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=36984][err] [36984:12396:1210/154351.630:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=36984][err] [36984:12396:1210/154400.059:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=36984][err] [36984:12396:1210/154409.222:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=36984][err] [36984:12396:1210/154410.823:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=36984][err] [36984:12396:1210/154412.651:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=36984][err] [36984:12396:1210/154426.897:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=36984][err] [36984:12396:1210/154431.644:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=36984] <gracefully close start>
+    Call log:
+      - waiting for getByRole('button', { name: '选择客厅灯', exact: true })
+        - locator resolved to <g tabindex="0" role="button" aria-label="选择客厅灯" transform="translate(300 260) rotate(0)" data-object-id="55555555-5555-4555-8555-555555555555">…</g>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        57 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      35 |   await login(page);
+      36 |   await expect(page.getByTestId('save-status')).toHaveText('已保存');
+    > 37 |   await page.getByRole('button', {name: '选择客厅灯', exact: true}).click();
+         |                                                                ^
+      38 |   const name = await page.getByLabel('物品名称', {exact: true}).inputValue();
+      39 |   await page.route('**/api/floorplans/home', route => route.request().method() === 'PUT' ? route.abort() : route.continue());
+      40 |   await page.getByLabel('物品名称', {exact: true}).fill(`${name}草稿`);
+        at D:\homeai\frontend\tests\spaces.spec.js:37:64
+
+    Error Context: test-results\spaces-T06-保存网络失败保留草稿，可重试-msedge-1366\error-context.md
+
+  8) [msedge-1920] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 ───────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: '选择客厅灯', exact: true })
+        - locator resolved to <g tabindex="0" role="button" aria-label="选择客厅灯" transform="translate(300 260) rotate(0)" data-object-id="55555555-5555-4555-8555-555555555555">…</g>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        56 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+
+
+      37 |   const row=page.getByRole('row').filter({hasText:'客厅灯'});await expect(row).toHaveCount(1);
+      38 |   await row.getByRole('button',{name:'在图中定位'}).click();await expect(page.getByLabel('物品名称',{exact:true})).toHaveValue('客厅灯');
+    > 39 |   await page.getByRole('button',{name:'选择客厅灯',exact:true}).click();await expect(page.locator('#items tr[data-selected=true]')).toContainText('客厅灯');
+         |                                                            ^
+      40 |   let writes=0;await page.route('**/api/floorplans/home',route=>{if(route.request().method()==='GET')route.abort();else{writes++;route.continue();}});
+      41 |   await page.reload();await expect(page.getByTestId('save-status')).toHaveText('读取失败');expect(writes).toBe(0);
+      42 | });
+        at D:\homeai\frontend\tests\editor.spec.js:39:60
+
+    Error Context: test-results\editor-T08-搜索交集、列表与图双向定位、加载失败不写空文档-msedge-1920\error-context.md
+
+  9) [msedge-1920] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 ────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\21279\AppData\Local\Temp\playwright_chromiumdev_profile-DUY3J1 --remote-debugging-pipe --no-startup-window
+    <launched> pid=23112
+    [pid=23112][err] [23112:35288:1210/154601.734:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=23112][err] [23112:38200:1210/154608.230:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=23112][err] [23112:38200:1210/154613.367:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=23112][err] [23112:38200:1210/154616.280:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=23112][err] [23112:38200:1210/154618.603:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=23112][err] [23112:38200:1210/154619.852:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=23112][err] [23112:38200:1210/154623.188:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=23112][err] [23112:38200:1210/154624.327:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=23112][err] [23112:38200:1210/154632.863:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=23112][err] [23112:38200:1210/154642.028:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=23112][err] [23112:38200:1210/154643.546:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=23112][err] [23112:38200:1210/154645.409:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=23112][err] [23112:38200:1210/154701.829:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=23112][err] [23112:38200:1210/154706.786:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+    [pid=23112] <gracefully close start>
+    Call log:
+      - waiting for getByRole('button', { name: '选择客厅灯', exact: true })
+        - locator resolved to <g tabindex="0" role="button" aria-label="选择客厅灯" transform="translate(300 260) rotate(0)" data-object-id="55555555-5555-4555-8555-555555555555">…</g>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        57 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <rect x="-45" y="-15" width="90" height="80" fill="transparent"></rect> from <g tabindex="0" role="button" aria-label="选择第五阶段演示·人体传感器" transform="translate(320 270) rotate(0)" data-object-id="394676d1-8f62-432e-a3dd-5cffeac93db7">…</g> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      35 |   await login(page);
+      36 |   await expect(page.getByTestId('save-status')).toHaveText('已保存');
+    > 37 |   await page.getByRole('button', {name: '选择客厅灯', exact: true}).click();
+         |                                                                ^
+      38 |   const name = await page.getByLabel('物品名称', {exact: true}).inputValue();
+      39 |   await page.route('**/api/floorplans/home', route => route.request().method() === 'PUT' ? route.abort() : route.continue());
+      40 |   await page.getByLabel('物品名称', {exact: true}).fill(`${name}草稿`);
+        at D:\homeai\frontend\tests\spaces.spec.js:37:64
+
+    Error Context: test-results\spaces-T06-保存网络失败保留草稿，可重试-msedge-1920\error-context.md
+
+  9 failed
+    [chrome-1366] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 ────────────────────────
+    [chrome-1366] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 ─────────────────────────────────
+    [chrome-1920] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 ────────────────────────
+    [chrome-1920] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 ─────────────────────────────────
+    [msedge-1366] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 ────────────────────────
+    [msedge-1366] › tests\environment.spec.js:4:1 › 环境仿真、暂停、倍速、无效读数与恢复 ─────────────────────────────
+    [msedge-1366] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 ─────────────────────────────────
+    [msedge-1920] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 ────────────────────────
+    [msedge-1920] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 ─────────────────────────────────
+  83 passed (10.4m)

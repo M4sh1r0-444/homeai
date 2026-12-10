@@ -1,0 +1,7 @@
+ Container homeai-stage2-test-backend-run-d7bdc5e814b1 Creating 
+ Container homeai-stage2-test-backend-run-d7bdc5e814b1 Created 
+1 file reformatted
+All checks passed!
+Layer check passed (AST only; responsibility review still required).
+.....................                                                    [100%]
+21 passed in 59.93s

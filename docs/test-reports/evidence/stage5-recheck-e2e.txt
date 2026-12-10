@@ -1,0 +1,53 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test tests/editor.spec.js tests/spaces.spec.js tests/environment.spec.js tests/control.spec.js tests/layout.spec.js
+
+
+Running 36 tests using 1 worker
+
+(node:37744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chrome-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (2.1s)
+  ok  2 [chrome-1366] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.1s)
+  ok  3 [chrome-1366] › tests\editor.spec.js:6:1 › T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID (12.2s)
+  ok  4 [chrome-1366] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 (935ms)
+  ok  5 [chrome-1366] › tests\environment.spec.js:4:1 › 环境仿真、暂停、倍速、无效读数与恢复 (7.3s)
+  ok  6 [chrome-1366] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.1s)
+  ok  7 [chrome-1366] › tests\spaces.spec.js:4:1 › T06 布放、保存、移动刷新和服务器冲突保留草稿 (4.8s)
+  ok  8 [chrome-1366] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 (3.0s)
+  ok  9 [chrome-1366] › tests\spaces.spec.js:50:1 › T06 两个真实标签页：旧版本409且本地草稿保留 (3.4s)
+(node:17388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 10 [chrome-1920] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (1.8s)
+  ok 11 [chrome-1920] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.1s)
+  ok 12 [chrome-1920] › tests\editor.spec.js:6:1 › T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID (12.2s)
+  ok 13 [chrome-1920] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 (881ms)
+  ok 14 [chrome-1920] › tests\environment.spec.js:4:1 › 环境仿真、暂停、倍速、无效读数与恢复 (6.2s)
+  ok 15 [chrome-1920] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.0s)
+  ok 16 [chrome-1920] › tests\spaces.spec.js:4:1 › T06 布放、保存、移动刷新和服务器冲突保留草稿 (4.6s)
+  ok 17 [chrome-1920] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 (3.1s)
+  ok 18 [chrome-1920] › tests\spaces.spec.js:50:1 › T06 两个真实标签页：旧版本409且本地草稿保留 (3.5s)
+(node:33636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 19 [msedge-1366] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (2.0s)
+  ok 20 [msedge-1366] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.1s)
+  ok 21 [msedge-1366] › tests\editor.spec.js:6:1 › T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID (12.2s)
+  ok 22 [msedge-1366] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 (924ms)
+  ok 23 [msedge-1366] › tests\environment.spec.js:4:1 › 环境仿真、暂停、倍速、无效读数与恢复 (6.2s)
+  ok 24 [msedge-1366] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.1s)
+  ok 25 [msedge-1366] › tests\spaces.spec.js:4:1 › T06 布放、保存、移动刷新和服务器冲突保留草稿 (4.8s)
+  ok 26 [msedge-1366] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 (3.7s)
+  ok 27 [msedge-1366] › tests\spaces.spec.js:50:1 › T06 两个真实标签页：旧版本409且本地草稿保留 (3.3s)
+(node:30968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 28 [msedge-1920] › tests\control.spec.js:5:1 › 真实页面单灯闭环：pending、ACK三处更新、刷新保留 (2.0s)
+  ok 29 [msedge-1920] › tests\control.spec.js:27:1 › 真实HTTP：同号重放、不同值冲突、成员可控制且不能管理 (1.1s)
+  ok 30 [msedge-1920] › tests\editor.spec.js:6:1 › T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID (12.3s)
+  ok 31 [msedge-1920] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 (846ms)
+  ok 32 [msedge-1920] › tests\environment.spec.js:4:1 › 环境仿真、暂停、倍速、无效读数与恢复 (10.5s)
+  ok 33 [msedge-1920] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.1s)
+  ok 34 [msedge-1920] › tests\spaces.spec.js:4:1 › T06 布放、保存、移动刷新和服务器冲突保留草稿 (4.8s)
+  ok 35 [msedge-1920] › tests\spaces.spec.js:34:1 › T06 保存网络失败保留草稿，可重试 (3.6s)
+  ok 36 [msedge-1920] › tests\spaces.spec.js:50:1 › T06 两个真实标签页：旧版本409且本地草稿保留 (3.4s)
+
+  36 passed (2.6m)

@@ -1,0 +1,6 @@
+ Container homeai-stage2-test-backend-run-a215767b90e7 Creating 
+ Container homeai-stage2-test-backend-run-a215767b90e7 Created 
+All checks passed!
+Exported HTTP and WS contracts; no database connection.
+..........                                                               [100%]
+10 passed, 1 deselected in 30.75s

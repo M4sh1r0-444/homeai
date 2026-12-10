@@ -1,0 +1,5 @@
+ Container homeai-stage2-test-backend-run-481e5253b1e4 Creating 
+ Container homeai-stage2-test-backend-run-481e5253b1e4 Created 
+Migration complete (no data reset).
+..................                                                       [100%]
+18 passed in 12.11s

@@ -6,6 +6,7 @@ from app.core.errors import AppError, DependencyError
 from app.core.ports.gateway import DeviceGateway
 from app.data.ports.home import HomeUnitOfWork
 from app.models.runtime import Update
+from app.services.control.groups import advance_groups, enqueue
 
 TERMINAL = {"success", "failed", "timeout", "skipped", "cancelled"}
 
@@ -23,6 +24,23 @@ class CommandController:
     def transact(self, method, *args):
         with self.uow() as repo:
             return getattr(repo, method)(*args)
+
+    enqueue_group = staticmethod(enqueue)
+
+    def _groups(self):
+        with self.uow() as repo:
+            repo.document("simulator", lock=True)
+            return advance_groups(repo, datetime.now(UTC))
+
+    def _due(self):
+        with self.uow() as repo:
+            return [item["id"] for item in repo.schedules(["pending"])
+                    if datetime.fromisoformat(item["dueAt"]) <= datetime.now(UTC)]
+
+    async def report_sensor(self, device_id, values):
+        state, revision = await asyncio.to_thread(self.gateway.observe, device_id, values)
+        device = await asyncio.to_thread(self.transact, "align", device_id, state, revision, datetime.now(UTC))
+        self.bus.publish("device.updated", device)
 
     async def start(self):
         self.loop = asyncio.get_running_loop()
@@ -71,6 +89,11 @@ class CommandController:
         last_heartbeat = 0
         while self.running:
             try:
+                for action_id in await asyncio.to_thread(self._due):
+                    self.bus.publish_internal("action.due", action_id)
+                for command in await asyncio.to_thread(self._groups):
+                    self.bus.publish("command.updated", command)
+                    self._ensure_worker(str(command.deviceId))
                 pending = await asyncio.to_thread(self.transact, "unfinished")
                 for stored in pending:
                     self._ensure_worker(str(stored.command.deviceId))
@@ -139,11 +162,13 @@ class CommandController:
     def _apply_ack(self, result):
         now = datetime.now(UTC)
         with self.uow() as repo:
-            repo.device(result.device_id, lock=True)
+            before = repo.device(result.device_id, lock=True)
             stored = repo.command(result.request_id, lock=True)
             if not stored or str(stored.command.deviceId) != result.device_id:
                 raise AppError(404, "NOT_FOUND", "设备回执没有对应命令")
             device = repo.align(result.device_id, result.state, result.revision, now) if result.status == "success" else None
+            if device:
+                self._thermal_runtime(repo, before, device, stored.command.source)
             if stored.command.status in TERMINAL:
                 if stored.command.status == "timeout":
                     repo.event_once(result.request_id, "late_ack", now)
@@ -151,6 +176,25 @@ class CommandController:
             else:
                 command = repo.finish(result.request_id, result.status, result.error_code, now)
             return Update(device=device, command=command)
+
+    @staticmethod
+    def _thermal_runtime(repo, before, device, source):
+        bindings = repo.document("bindings")
+        binding = next((b["hvac"] for b in (bindings or {}).get("rooms", [])
+                        if b.get("hvac") and b["hvac"]["deviceId"] == str(device.id)), None)
+        if not binding:
+            return
+        key = "thermal-runtime:" + str(device.id)
+        runtime = repo.document(key) or {"lastSwitchSimSeconds": None, "automatic": False}
+        power_key, mode_key = binding["powerKey"], binding["modeKey"]
+        prior_power=runtime.get("confirmedPower",before.state.get(power_key))
+        prior_mode=runtime.get("confirmedMode",before.state.get(mode_key))
+        if prior_power != device.state.get(power_key) or (
+                device.state.get(power_key) and prior_mode != device.state.get(mode_key)):
+            runtime["lastSwitchSimSeconds"] = datetime.fromisoformat(repo.require_document("simulator")["simulationTime"]).timestamp()
+            runtime["automatic"] = source in {"auto", "scene"}
+        runtime.update(confirmedPower=device.state.get(power_key), confirmedMode=device.state.get(mode_key))
+        repo.put_document(key, runtime)
 
     async def _late(self, task):
         try:
@@ -210,6 +254,13 @@ class CommandController:
             now = datetime.now(UTC)
             if stored.command.status in TERMINAL:
                 return Update(command=stored.command)
+            if stored.command.status=="pending":
+                authority=repo.document("command-authority:"+request_id)
+                if authority:
+                    lease=repo.lease_info(str(device.id))
+                    if (not lease or lease["ownerId"]!=authority["ownerId"] or
+                            (authority["expiresAt"] and datetime.fromisoformat(authority["expiresAt"])<=now)):
+                        return Update(command=repo.finish(request_id,"skipped","SUPERSEDED",now))
             if (stored.command.status == "pending" and
                     repo.current_fence(str(device.id), stored.command.capability) != stored.fence):
                 return Update(command=repo.finish(request_id, "skipped", "SUPERSEDED", now))

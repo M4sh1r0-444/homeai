@@ -72,6 +72,9 @@ class ManualStrategy:
                     raise AppError(422, "VALIDATION_ERROR", "能力不可写或值的类型、范围、步长无效",
                                    {"fields": [{"path": "value", "message": "请按设备能力提交合法设值"}]}) from None
                 now = datetime.now(UTC)
+                lease=repo.lease_info(device_id)
+                if lease and lease["source"]=="scene":
+                    repo.advance_fences(device_id,[cap.key for cap in caps if cap.writable])
                 command = repo.add_command(device, request, user_id, digest, now, now + timedelta(seconds=1800))
                 device = repo.device(device_id)
         # Both publication and scheduling occur after commit; restart scanner covers this gap.
@@ -92,3 +95,18 @@ class ManualStrategy:
         self.bus.publish("device.updated", device)
         self.control.notify(device_id)
         return FaultState(kind=kind, expiresAt=until, device=device)
+
+    def resume(self, device_id, request_id, user_id):
+        with self.uow() as repo:
+            repo.document("simulator",lock=True)
+            previous=repo.document("resume:"+request_id)
+            if previous and (previous["deviceId"]!=device_id or previous["userId"]!=user_id):
+                raise AppError(409,"IDEMPOTENCY_CONFLICT","恢复自动请求号内容不同")
+            device=repo.device(device_id,lock=True)
+            if not previous:
+                repo.advance_fences(device_id,[cap.key for cap in repo.device_type(str(device.deviceTypeId)).capabilities if cap.writable])
+                repo.write_lease(device_id,None,None,None)
+                repo.put_document("resume:"+request_id,{"deviceId":device_id,"userId":user_id})
+            device=repo.device(device_id)
+        self.bus.publish("device.updated",device)
+        return {"device":device}

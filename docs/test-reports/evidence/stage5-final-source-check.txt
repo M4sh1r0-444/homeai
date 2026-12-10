@@ -1,0 +1,6 @@
+ Container homeai-stage2-test-backend-run-1b7a14381c97 Creating 
+ Container homeai-stage2-test-backend-run-1b7a14381c97 Created 
+Exported HTTP and WS contracts; no database connection.
+HTTP/WS contracts match source.
+All checks passed!
+Layer check passed (AST only; responsibility review still required).

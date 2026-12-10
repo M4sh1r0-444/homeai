@@ -2,7 +2,9 @@
 
 正式验收使用 MySQL 8.0.44。唯一建表入口为 `backend/app/data/migrations/versions/` 的Alembic版本，通过 `python -m scripts.migrate` 执行upgrade head；重复运行不删除、不重建已有表。0001_auth为认证；0002_home执行同目录冻结SQL，不从未来ORM动态生成旧迁移。
 
-当前共25张表（含alembic版本）：认证、类别/类型/能力、空间文档/房间/家具投影、设备确认状态、命令/尝试事件/状态历史、接管/fence、虚拟硬件状态/唯一回执、导入预览元数据，以及场景/执行/计划/决策基线。场景相关表不代表场景业务已经实现。外键、唯一约束及查询索引见冻结SQL。0003_catalog.py/.json为只补缺失配置的冻结本地类型库；0004_import.py增加import_tokens，不重建旧表。
+当前共27张表（含alembic版本）：认证、类别/类型/能力、空间文档/房间/家具投影、设备确认状态、命令/尝试事件/状态历史、接管/fence、虚拟硬件状态/唯一回执、导入预览、场景/执行/计划/决策，以及环境历史与运行文档。0003_catalog.py/.json只补缺失类型；0004_import.py增加import_tokens；0005_environment.py/.json增量增加env_readings和automation_documents，不重建旧表。
+
+T11/T12已实现环境/温控和场景业务。automation_documents按命名空间持久化simulator/settings/bindings/thermal-runtime/controller/group/command-authority及接受序号，数据层只保存，不解释策略。环境历史有房间外键和房间/指标/真实时刻索引；既有scheduled_actions使用status/due_at索引。执行快照与定义分开，软归档场景保留历史外键；接受、接管、fence与持久计划同事务。ACK运行态与确认设备/命令结果同事务，提交后才广播。
 
 空间唯一写边界为FloorplanService：JSON、投影、房间归属、自动设备创建/归档同事务，按home行锁比较版本。删除的投影/房间行保留为历史引用墓碑，活动投影由当前文档ID集合确定；已删除物品ID不能复用。设备状态不进入空间文档。管理类型与空间保存共用空间锁，防止引用竞争。
 

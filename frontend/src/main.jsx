@@ -6,6 +6,7 @@ import { Home } from './pages/Home';
 import './style.css';
 import './control.css';
 import './faults.css';
+import './automation.css';
 
 function App() {
   const {user, loading, restore, expiresAt, clear} = useAuth();

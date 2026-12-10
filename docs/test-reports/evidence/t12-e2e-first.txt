@@ -1,0 +1,34 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test tests/scenes.spec.js tests/environment.spec.js --project=chrome-1366
+
+
+Running 2 tests using 1 worker
+
+(node:32496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chrome-1366] › tests\environment.spec.js:4:1 › 环境仿真、暂停、倍速、无效读数与恢复 (6.4s)
+  x  2 [chrome-1366] › tests\scenes.spec.js:20:1 › 三个场景、离家阻止、界面新增观影模式、离页恢复与取消 (6.4s)
+
+
+  1) [chrome-1366] › tests\scenes.spec.js:20:1 › 三个场景、离家阻止、界面新增观影模式、离页恢复与取消 ────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 20
+    Received: 31
+
+      47 |   await page.getByRole('link',{name:'环境与温控',exact:true}).click();
+      48 |   await expect.poll(async()=>{const e=await(await page.request.get('/api/scene-executions/'+execution)).json();return e.status;}).toBe('success');
+    > 49 |   expect((await(await page.request.get('/api/devices/'+light.id)).json()).state.brightness).toBe(20);
+         |                                                                                             ^
+      50 |   await page.getByRole('link',{name:'场景与执行',exact:true}).click();
+      51 |   await page.getByLabel('执行记录',{exact:true}).selectOption(execution);
+      52 |   await expect(page.getByTestId('execution-status')).toHaveText('成功');
+        at D:\homeai\frontend\tests\scenes.spec.js:49:93
+
+    Error Context: test-results\scenes-三个场景、离家阻止、界面新增观影模式、离页恢复与取消-chrome-1366\error-context.md
+
+  1 failed
+    [chrome-1366] › tests\scenes.spec.js:20:1 › 三个场景、离家阻止、界面新增观影模式、离页恢复与取消 ─────────────────────────
+  1 passed (15.2s)

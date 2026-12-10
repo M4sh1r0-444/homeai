@@ -1,0 +1,5 @@
+ Container homeai-stage2-test-backend-run-fee0900a6544 Creating 
+ Container homeai-stage2-test-backend-run-fee0900a6544 Created 
+1 file reformatted
+All checks passed!
+Synthetic stage5 fixture ready: {'hvacId': '401b7456-013d-411d-9ee5-14ca3a56cf97', 'roomId': '33333333-3333-4333-8333-333333333333', 'lightId': 'f2463e90-6b2d-4807-88ca-13495fb83582', 'curtainId': '83fdda4d-9c5c-415c-99b1-5207b92dc51f', 'objectIds': ['a75ff85c-a12d-464d-8117-62827b27da70', 'd101736d-0b7b-429a-a3d5-195c1fe1b1fa', 'e027d1f5-25b4-4851-bba2-8d2b6dbf7c07', '4c6e103b-709f-4818-928e-2c9a96e0b1d4', '7058f3cc-bdf9-406b-b8fb-062f59bde596', 'cb7b69e3-28b6-4074-a2dd-032f77a5ce90', '394676d1-8f62-432e-a3dd-5cffeac93db7'], 'sensorIds': ['95937848-d7ba-4365-b418-7cd5798f0f37', '2ebb6f3b-d7a6-4da4-ab8e-9c7cd944de77', '7556180c-b667-45d2-8f2b-cdaffe454a15', 'c1c9b0c9-ba5f-4385-aa45-ea39d7899d27'], 'version': 1}

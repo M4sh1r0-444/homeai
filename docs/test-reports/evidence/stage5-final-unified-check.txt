@@ -1,0 +1,175 @@
+配置校验通过；目标项目=homeai-stage2-test，数据库=homeai_test
+ Container homeai-stage2-test-frontend-1 Stopping 
+ Container homeai-stage2-test-frontend-1 Stopped 
+ Container homeai-stage2-test-backend-1 Stopping 
+ Container homeai-stage2-test-backend-1 Stopped 
+ Container homeai-stage2-test-mysql-1 Running 
+ Container homeai-stage2-test-mysql-1 Waiting 
+ Container homeai-stage2-test-mysql-1 Healthy 
+ Image homeai-stage2-test-frontend Building 
+ Image homeai-stage2-test-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 953B 0.0s done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 775B done
+#2 DONE 0.0s
+
+#3 [frontend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 428B done
+#3 DONE 0.1s
+
+#4 [backend internal] load metadata for docker.io/library/python:3.12.5-slim@sha256:c24c34b502635f1f7c4e99dc09a2cbd85d480b7dcfd077198c6b5af138906390
+#4 DONE 0.1s
+
+#5 [frontend internal] load metadata for docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85
+#5 DONE 0.1s
+
+#6 [frontend internal] load metadata for docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+#6 DONE 0.1s
+
+#7 [backend internal] load .dockerignore
+#7 transferring context: 90B done
+#7 DONE 0.0s
+
+#8 [frontend internal] load .dockerignore
+#8 transferring context: 89B done
+#8 DONE 0.0s
+
+#9 [backend internal] load build context
+#9 DONE 0.0s
+
+#10 [frontend internal] load build context
+#10 DONE 0.0s
+
+#11 [backend 1/6] FROM docker.io/library/python:3.12.5-slim@sha256:c24c34b502635f1f7c4e99dc09a2cbd85d480b7dcfd077198c6b5af138906390
+#11 resolve docker.io/library/python:3.12.5-slim@sha256:c24c34b502635f1f7c4e99dc09a2cbd85d480b7dcfd077198c6b5af138906390 0.1s done
+#11 DONE 0.1s
+
+#12 [frontend build 1/6] FROM docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85
+#12 resolve docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85
+#12 resolve docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85 0.1s done
+#12 DONE 0.1s
+
+#13 [frontend stage-1 1/3] FROM docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+#13 resolve docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 0.1s done
+#13 DONE 0.1s
+
+#10 [frontend internal] load build context
+#10 transferring context: 26.41kB 0.0s done
+#10 DONE 0.1s
+
+#9 [backend internal] load build context
+#9 transferring context: 102.79kB 0.0s done
+#9 DONE 0.1s
+
+#14 [frontend build 2/6] WORKDIR /app
+#14 CACHED
+
+#15 [frontend build 3/6] COPY package*.json ./
+#15 CACHED
+
+#16 [frontend build 4/6] RUN npm ci
+#16 CACHED
+
+#17 [backend 2/6] WORKDIR /app
+#17 CACHED
+
+#18 [backend 3/6] COPY requirements.lock .
+#18 CACHED
+
+#19 [backend 4/6] RUN pip install --no-cache-dir --require-hashes -r requirements.lock && pip check
+#19 CACHED
+
+#20 [backend 5/6] COPY . .
+#20 DONE 0.1s
+
+#21 [frontend build 5/6] COPY . .
+#21 DONE 0.1s
+
+#22 [frontend build 6/6] RUN npm run lint && npm run build
+#22 0.514 
+#22 0.514 > homeai-frontend@0.1.0 lint
+#22 0.514 > eslint .
+#22 0.514 
+#22 ...
+
+#23 [backend 6/6] RUN groupadd --gid 10001 homeai && useradd --uid 10001 --gid homeai --no-create-home homeai
+#23 DONE 0.6s
+
+#24 [backend] exporting to image
+#24 exporting layers 0.3s done
+#24 exporting manifest sha256:f8ec6ab1d69736ad75c15005124b93e11f65f8ca1fdb27cc5dc362e8c895d159 0.0s done
+#24 exporting config sha256:8a5b0d5ad3fca3b147cc2c6529065313c34ea111839d5db8c46db80f753c361a 0.0s done
+#24 exporting attestation manifest sha256:5344fe78e65a1136cccdf91bd1d83db7b3ce678141a170408cbba59d32a8b781
+#24 exporting attestation manifest sha256:5344fe78e65a1136cccdf91bd1d83db7b3ce678141a170408cbba59d32a8b781 0.0s done
+#24 exporting manifest list sha256:cf89f4bec376fb257b9238a7f01043134fac332b301609270105c20f2ab50a85 0.0s done
+#24 naming to docker.io/library/homeai-stage2-test-backend:latest done
+#24 unpacking to docker.io/library/homeai-stage2-test-backend:latest 0.1s done
+#24 DONE 0.6s
+
+#22 [frontend build 6/6] RUN npm run lint && npm run build
+#22 ...
+
+#25 [backend] resolving provenance for metadata file
+#25 DONE 0.0s
+
+#22 [frontend build 6/6] RUN npm run lint && npm run build
+#22 1.891 
+#22 1.891 > homeai-frontend@0.1.0 build
+#22 1.891 > vite build
+#22 1.891 
+#22 2.185 vite v8.4.1 building client environment for production...
+#22 2.204 transforming...
+#22 2.295 ✓ 52 modules transformed.
+#22 2.365 rendering chunks...
+#22 2.421 computing gzip size...
+#22 2.428 dist/index.html                   0.36 kB │ gzip:  0.28 kB
+#22 2.428 dist/assets/index-BAi8lpc_.css    9.37 kB │ gzip:  2.89 kB
+#22 2.428 dist/assets/index-CV58EdW3.js   305.91 kB │ gzip: 93.56 kB
+#22 2.428 
+#22 2.429 ✓ built in 241ms
+#22 DONE 2.5s
+
+#26 [frontend stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#26 CACHED
+
+#27 [frontend stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#27 DONE 0.1s
+
+#28 [frontend] exporting to image
+#28 exporting layers 0.3s done
+#28 exporting manifest sha256:3134f3b4ba94a9e2eb888e2c8c73302e9eecd38de51faf0b77e3d7b4ead4b0ed 0.0s done
+#28 exporting config sha256:69b5dabb46ac3a5a16c811aaa2a7e568f5ad71ea1b56314e84250b71715c65a0 0.0s done
+#28 exporting attestation manifest sha256:9fbd5197d2b31a7d4563c8d8ed0463579ab890eaad73b8a2875586e84e288120
+#28 exporting attestation manifest sha256:9fbd5197d2b31a7d4563c8d8ed0463579ab890eaad73b8a2875586e84e288120 0.0s done
+#28 exporting manifest list sha256:ddd7b27bdf4db326b969c5e001158ac2d514886231e5c877475b0ad015bff4ed 0.0s done
+#28 naming to docker.io/library/homeai-stage2-test-frontend:latest done
+#28 unpacking to docker.io/library/homeai-stage2-test-frontend:latest 0.1s done
+#28 DONE 0.6s
+
+#29 [frontend] resolving provenance for metadata file
+#29 DONE 0.0s
+ Image homeai-stage2-test-frontend Built 
+ Image homeai-stage2-test-backend Built 
+ Container homeai-stage2-test-backend-run-a76997c1bcb3 Creating 
+ Container homeai-stage2-test-backend-run-a76997c1bcb3 Created 
+All checks passed!
+Layer check passed (AST only; responsibility review still required).
+HTTP/WS contracts match source.
+Migration complete (no data reset).
+..................................F..................................... [ 69%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+__________ test_thermal_real_commands_ack_runtime_and_reconstruction ___________
+tests/test_environment.py:96: in test_thermal_real_commands_ack_runtime_and_reconstruction
+    group=wait_group(ctx)
+          ^^^^^^^^^^^^^^^
+tests/test_environment.py:58: in wait_group
+    pytest.fail("温控动作组没有终结")
+E   Failed: 温控动作组没有终结
+=========================== short test summary info ============================
+FAILED tests/test_environment.py::test_thermal_real_commands_ack_runtime_and_reconstruction
+1 failed, 103 passed in 192.91s (0:03:12)
+

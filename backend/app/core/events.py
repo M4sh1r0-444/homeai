@@ -8,6 +8,7 @@ class EventBus:
         self.capacity = capacity
         self.loop = None
         self.subscribers = set()
+        self.internal = {}
 
     def start(self):
         self.loop = asyncio.get_running_loop()
@@ -19,6 +20,22 @@ class EventBus:
 
     def unsubscribe(self, queue):
         self.subscribers.discard(queue)
+
+    def subscribe_internal(self, kind):
+        queue = asyncio.Queue(maxsize=128)
+        self.internal.setdefault(kind,set()).add(queue)
+        return queue
+
+    def unsubscribe_internal(self, kind, queue):
+        self.internal.get(kind,set()).discard(queue)
+
+    def publish_internal(self, kind, data):
+        def deliver():
+            for queue in self.internal.get(kind,set()):
+                if not queue.full():
+                    queue.put_nowait(data)
+        if self.loop and not self.loop.is_closed():
+            self.loop.call_soon_threadsafe(deliver)
 
     def publish(self, kind, data):
         if not self.loop or self.loop.is_closed():

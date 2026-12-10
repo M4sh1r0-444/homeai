@@ -8,6 +8,7 @@ from pydantic import Field, TypeAdapter, create_model
 from app.models import home as h
 from app.models import planned as p
 from app.models.auth import AuthResponse, LoginRequest
+from app.models.automation import ReadingInjection, SimulationProfile
 
 # (method, path, request, response, success code, task, permission)
 OPERATIONS = []
@@ -48,7 +49,7 @@ operation("GET", "/state", None, h.StateSnapshot, task="T04")
 operation("POST", "/devices/{id}/commands", h.CommandRequest, h.Command, 202, "T04")
 operation("GET", "/commands/{requestId}", None, h.Command, task="T04")
 operation("GET", "/commands", None, h.Page[h.Command], task="T05")
-operation("POST", "/devices/{id}/resume-auto", h.RequestId, p.ResumeResult, task="T13")
+operation("POST", "/devices/{id}/resume-auto", h.RequestId, p.ResumeResult, task="T12")
 operation("GET", "/devices/{id}/state-logs", None, h.Page[h.StateLog], task="T10")
 operation("GET", "/scenes", None, h.Page[p.Scene], task="T12")
 operation("POST", "/scenes", p.SceneInput, p.Scene, 201, "T12", "admin")
@@ -60,13 +61,15 @@ operation("GET", "/scene-executions/{id}", None, p.Execution, task="T12")
 operation("POST", "/scene-executions/{id}/cancel", h.RequestId, p.Execution, task="T12")
 operation("GET", "/settings/strategy", None, p.StrategySettings, task="T13")
 operation("PUT", "/settings/strategy", p.SettingsWrite, p.StrategySettings, task="T13", permission="admin")
-operation("GET", "/decision-logs", None, h.Page[p.Decision], task="T13")
+operation("GET", "/decision-logs", None, h.Page[p.Decision], task="T11")
 operation("GET", "/automation-bindings", None, p.Bindings, task="T13")
 operation("PUT", "/automation-bindings", p.BindingsWrite, p.Bindings, task="T13", permission="admin")
 operation("GET", "/env/latest", None, p.Environment, task="T11")
 operation("GET", "/env/readings", None, h.Page[p.Reading], task="T11")
 operation("GET", "/simulator", None, p.Simulator, task="T11", permission="admin")
 operation("PUT", "/simulator", p.SimulatorWrite, p.Simulator, task="T11", permission="admin")
+operation("POST", "/simulator/profile", SimulationProfile, p.Simulator, task="T11", permission="admin")
+operation("POST", "/simulator/rooms/{id}/reading", ReadingInjection, p.Environment, task="T11", permission="admin")
 operation("POST", "/simulator/devices/{id}/fault", h.FaultRequest, h.FaultState, task="T05", permission="admin")
 operation("POST", "/nl/parse", p.NLParse, p.NLPreview, task="T14")
 operation("POST", "/nl/execute", p.NLExecute, p.NLAccepted, 202, "T14")

@@ -2,6 +2,7 @@ from contextlib import AbstractContextManager
 from datetime import datetime
 from typing import Protocol
 
+from app.data.ports.automation import AutomationRepository
 from app.models.home import (
     CategoryInput,
     Command,
@@ -17,7 +18,7 @@ from app.models.home import (
 from app.models.runtime import StoredCommand, StoredImport
 
 
-class HomeRepository(Protocol):
+class HomeRepository(AutomationRepository, Protocol):
     def device(self, device_id: str, lock: bool = False) -> Device: ...
     def devices(self, include_archived: bool = False) -> list[Device]: ...
     def device_type(self, type_id: str) -> DeviceType: ...

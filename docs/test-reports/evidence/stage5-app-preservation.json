@@ -1,0 +1,6 @@
+{
+  "afterSchema": "0005_environment",
+  "protectedGroups": 10,
+  "beforeSchema": "0004_import",
+  "allProtectedDataPreserved": true
+}

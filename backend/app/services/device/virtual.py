@@ -23,3 +23,6 @@ class VirtualGateway:
 
     def states(self):
         return self.journal.states()
+
+    def observe(self, device_id, values):
+        return self.journal.observe(device_id, values)

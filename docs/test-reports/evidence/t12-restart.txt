@@ -1,0 +1,13 @@
+SIGKILL applied; holding the isolated backend down for 75 real seconds.
+{
+  "project": "homeai-stage2-test",
+  "database": "homeai_test",
+  "signal": "SIGKILL",
+  "downtimeSeconds": 75,
+  "sessionPreserved": true,
+  "pausedTimeAndRandomStatePreserved": true,
+  "thermalRuntimePreserved": true,
+  "controllerPreserved": true,
+  "sameRequestReplayNoEffect": true,
+  "exitCode": 0
+}

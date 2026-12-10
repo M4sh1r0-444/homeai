@@ -8,6 +8,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError, DependencyError
+from app.data.automation import AutomationRepository
 from app.data.catalog import CatalogRepository
 from app.data.imports import ImportRepository
 from app.data.orm.auth import AuditLog
@@ -28,6 +29,7 @@ from app.data.orm.home import (
     StateLogRow,
     VirtualDeviceRow,
 )
+from app.data.scenes import SceneRepository
 from app.data.spaces import SpaceRepository
 from app.models.home import (
     Command,
@@ -60,7 +62,7 @@ def command_dto(row):
                    finishedAt=utc(row.finished_at), errorCode=row.error_code)
 
 
-class SqlHomeRepository(SpaceRepository, CatalogRepository, ImportRepository):
+class SqlHomeRepository(SpaceRepository, CatalogRepository, ImportRepository, AutomationRepository, SceneRepository):
     def __init__(self, db):
         self.db = db
 

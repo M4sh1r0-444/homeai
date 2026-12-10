@@ -1,0 +1,8 @@
+ Container homeai-stage2-test-backend-run-ce7f35792155 Creating 
+ Container homeai-stage2-test-backend-run-ce7f35792155 Created 
+Found 1 error (1 fixed, 0 remaining).
+Layer check passed (AST only; responsibility review still required).
+HTTP/WS contracts match source.
+........................................................................ [ 69%]
+................................                                         [100%]
+104 passed in 209.83s (0:03:29)

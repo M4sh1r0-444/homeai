@@ -1,0 +1,7 @@
+ Container homeai-stage2-test-backend-run-5101b394aecc Creating 
+ Container homeai-stage2-test-backend-run-5101b394aecc Created 
+2 files reformatted
+All checks passed!
+Exported HTTP and WS contracts; no database connection.
+.............                                                            [100%]
+13 passed in 41.05s

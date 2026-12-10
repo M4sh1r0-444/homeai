@@ -88,6 +88,7 @@ class SpaceRepository:
             for action in self.db.scalars(select(ScheduledRow).where(ScheduledRow.status == "pending")):
                 if action.plan.get("deviceId") == key:
                     action.status = "cancelled"
+                    action.plan = {**action.plan, "reason": "device_archived"}
             for scene in self.db.scalars(select(SceneRow)):
                 if any(action.get("deviceId") == key for action in scene.definition.get("actions", [])):
                     scene.definition = {**scene.definition, "invalidDeviceIds": sorted(set(scene.definition.get("invalidDeviceIds", []) + [key]))}

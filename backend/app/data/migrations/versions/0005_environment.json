@@ -1,0 +1,5 @@
+{
+  "settings": {"values": {"summerMonths":[6,7,8,9],"winterMonths":[11,12,1,2,3],"outdoorSummer":26,"outdoorWinter":10,"transitionLow":18,"transitionHigh":26,"summerBase":26,"winterBase":20,"summerOutdoorRef":30,"summerIndoorRef":28,"winterOutdoorRef":5,"winterIndoorRef":20,"humidityRef":60,"humidityCoefficient":0.5,"outdoorCoefficient":0.1,"indoorCoefficient":0.05,"hysteresisC":1,"minimumCycleSimSeconds":180,"manualLeaseSeconds":1800,"sceneLeaseSeconds":1800,"sleepLeaseSeconds":28800,"lightOnLux":150,"lightOffLux":250,"dehumidifyOn":70,"dehumidifyOff":65,"absenceSimSeconds":300,"rulePriorities":{"safety":100,"comfort":60,"energy":40,"convenience":20}},"updatedAt":"2026-12-10T00:00:00Z"},
+  "simulator": {"paused":true,"speed":1,"seed":20261210,"simulationTime":"2026-07-01T06:00:00+00:00","randomState":null,"rooms":{},"outdoorTemperature":34,"injections":{},"userId":null},
+  "bindings": {"rooms":[]}
+}

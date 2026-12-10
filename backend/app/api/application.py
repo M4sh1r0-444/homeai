@@ -11,7 +11,9 @@ from starlette.exceptions import HTTPException
 from app.api.catalog import install_catalog
 from app.api.contracts import install_openapi
 from app.api.devices import install_devices
+from app.api.environment import install_environment
 from app.api.imports import install_imports
+from app.api.scenes import install_scenes
 from app.api.spaces import install_spaces
 from app.core.errors import AppError, DependencyError
 from app.models.auth import AuthResponse, LoginRequest
@@ -28,10 +30,14 @@ def create_app(settings, auth, ready, runtime=None):
         if runtime:
             runtime.bus.start()
             await runtime.control.start()
+            await runtime.environment.start()
+            await runtime.scenes.start()
         try:
             yield
         finally:
             if runtime:
+                await runtime.scenes.stop()
+                await runtime.environment.stop()
                 await runtime.control.stop()
 
     app = FastAPI(title="HomeAI", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
@@ -148,6 +154,8 @@ def create_app(settings, auth, ready, runtime=None):
     install_imports(app, runtime)
     install_spaces(app, runtime)
     install_catalog(app, runtime)
+    install_environment(app, runtime)
+    install_scenes(app, runtime)
 
     @app.api_route("/api/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"], include_in_schema=False)
     def future(path: str):

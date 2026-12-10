@@ -1,0 +1,976 @@
+{
+  "initialCases": 92,
+  "initialPassed": 83,
+  "initialFailed": 9,
+  "recheckedCases": 36,
+  "recheckedPassed": 36,
+  "distinctAcceptedCases": 92,
+  "outstandingFailures": [],
+  "note": "Initial complete run plus targeted reruns after synthetic layout and pause-ack test fixes; not a single all-green full run.",
+  "cases": [
+    {
+      "file": "auth.spec.js",
+      "title": "真实登录、刷新恢复、退出、失效 cookie 与错误口令",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.8127.88"
+        }
+      ]
+    },
+    {
+      "file": "auth.spec.js",
+      "title": "真实登录、刷新恢复、退出、失效 cookie 与错误口令",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.8127.88"
+        }
+      ]
+    },
+    {
+      "file": "auth.spec.js",
+      "title": "真实登录、刷新恢复、退出、失效 cookie 与错误口令",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.4370.61"
+        }
+      ]
+    },
+    {
+      "file": "auth.spec.js",
+      "title": "真实登录、刷新恢复、退出、失效 cookie 与错误口令",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.4370.61"
+        }
+      ]
+    },
+    {
+      "file": "auth.spec.js",
+      "title": "成员身份、真实越权与 CSRF 拒绝",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "auth.spec.js",
+      "title": "成员身份、真实越权与 CSRF 拒绝",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "auth.spec.js",
+      "title": "成员身份、真实越权与 CSRF 拒绝",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "auth.spec.js",
+      "title": "成员身份、真实越权与 CSRF 拒绝",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "catalog.spec.js",
+      "title": "T07 管理界面注册加湿器、通用图布放和动态能力真实控制",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "catalog.spec.js",
+      "title": "T07 管理界面注册加湿器、通用图布放和动态能力真实控制",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "catalog.spec.js",
+      "title": "T07 管理界面注册加湿器、通用图布放和动态能力真实控制",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "catalog.spec.js",
+      "title": "T07 管理界面注册加湿器、通用图布放和动态能力真实控制",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "catalog.spec.js",
+      "title": "T07 每类本地示意图可访问",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "catalog.spec.js",
+      "title": "T07 每类本地示意图可访问",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "catalog.spec.js",
+      "title": "T07 每类本地示意图可访问",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "catalog.spec.js",
+      "title": "T07 每类本地示意图可访问",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "control.spec.js",
+      "title": "真实页面单灯闭环：pending、ACK三处更新、刷新保留",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.8127.88"
+        }
+      ]
+    },
+    {
+      "file": "control.spec.js",
+      "title": "真实页面单灯闭环：pending、ACK三处更新、刷新保留",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.8127.88"
+        }
+      ]
+    },
+    {
+      "file": "control.spec.js",
+      "title": "真实页面单灯闭环：pending、ACK三处更新、刷新保留",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.4370.61"
+        }
+      ]
+    },
+    {
+      "file": "control.spec.js",
+      "title": "真实页面单灯闭环：pending、ACK三处更新、刷新保留",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.4370.61"
+        }
+      ]
+    },
+    {
+      "file": "control.spec.js",
+      "title": "真实HTTP：同号重放、不同值冲突、成员可控制且不能管理",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "control.spec.js",
+      "title": "真实HTTP：同号重放、不同值冲突、成员可控制且不能管理",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "control.spec.js",
+      "title": "真实HTTP：同号重放、不同值冲突、成员可控制且不能管理",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "control.spec.js",
+      "title": "真实HTTP：同号重放、不同值冲突、成员可控制且不能管理",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "editor.spec.js",
+      "title": "T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "editor.spec.js",
+      "title": "T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "editor.spec.js",
+      "title": "T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "editor.spec.js",
+      "title": "T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "editor.spec.js",
+      "title": "T08 搜索交集、列表与图双向定位、加载失败不写空文档",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "editor.spec.js",
+      "title": "T08 搜索交集、列表与图双向定位、加载失败不写空文档",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "editor.spec.js",
+      "title": "T08 搜索交集、列表与图双向定位、加载失败不写空文档",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "editor.spec.js",
+      "title": "T08 搜索交集、列表与图双向定位、加载失败不写空文档",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "environment.spec.js",
+      "title": "环境仿真、暂停、倍速、无效读数与恢复",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.8127.88"
+        }
+      ]
+    },
+    {
+      "file": "environment.spec.js",
+      "title": "环境仿真、暂停、倍速、无效读数与恢复",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.8127.88"
+        }
+      ]
+    },
+    {
+      "file": "environment.spec.js",
+      "title": "环境仿真、暂停、倍速、无效读数与恢复",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.4370.61"
+        }
+      ]
+    },
+    {
+      "file": "environment.spec.js",
+      "title": "环境仿真、暂停、倍速、无效读数与恢复",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.4370.61"
+        }
+      ]
+    },
+    {
+      "file": "history.spec.js",
+      "title": "T10 真数值历史、布尔事件、三处一致及归档后历史",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.8127.88"
+        }
+      ]
+    },
+    {
+      "file": "history.spec.js",
+      "title": "T10 真数值历史、布尔事件、三处一致及归档后历史",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.8127.88"
+        }
+      ]
+    },
+    {
+      "file": "history.spec.js",
+      "title": "T10 真数值历史、布尔事件、三处一致及归档后历史",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.4370.61"
+        }
+      ]
+    },
+    {
+      "file": "history.spec.js",
+      "title": "T10 真数值历史、布尔事件、三处一致及归档后历史",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.4370.61"
+        }
+      ]
+    },
+    {
+      "file": "history.spec.js",
+      "title": "T10 枚举事件、加载/错误重试/空历史与离线控件",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "history.spec.js",
+      "title": "T10 枚举事件、加载/错误重试/空历史与离线控件",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "history.spec.js",
+      "title": "T10 枚举事件、加载/错误重试/空历史与离线控件",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "history.spec.js",
+      "title": "T10 枚举事件、加载/错误重试/空历史与离线控件",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "imports.spec.js",
+      "title": "T09 JSON校验失败无写入、预览不提交、确认导入与导出",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "imports.spec.js",
+      "title": "T09 JSON校验失败无写入、预览不提交、确认导入与导出",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "imports.spec.js",
+      "title": "T09 JSON校验失败无写入、预览不提交、确认导入与导出",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "imports.spec.js",
+      "title": "T09 JSON校验失败无写入、预览不提交、确认导入与导出",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "layout.spec.js",
+      "title": "T10 桌面主要入口、关键控件无遮挡与历史三点击路径",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.8127.88"
+        },
+        {
+          "type": "clickPath",
+          "description": "已登录首页→查看历史=1次；→物品管理=1次；→类型管理=1次；类型库布放=1次（不含文字输入、风险确认）"
+        }
+      ]
+    },
+    {
+      "file": "layout.spec.js",
+      "title": "T10 桌面主要入口、关键控件无遮挡与历史三点击路径",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.8127.88"
+        },
+        {
+          "type": "clickPath",
+          "description": "已登录首页→查看历史=1次；→物品管理=1次；→类型管理=1次；类型库布放=1次（不含文字输入、风险确认）"
+        }
+      ]
+    },
+    {
+      "file": "layout.spec.js",
+      "title": "T10 桌面主要入口、关键控件无遮挡与历史三点击路径",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.4370.61"
+        },
+        {
+          "type": "clickPath",
+          "description": "已登录首页→查看历史=1次；→物品管理=1次；→类型管理=1次；类型库布放=1次（不含文字输入、风险确认）"
+        }
+      ]
+    },
+    {
+      "file": "layout.spec.js",
+      "title": "T10 桌面主要入口、关键控件无遮挡与历史三点击路径",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.4370.61"
+        },
+        {
+          "type": "clickPath",
+          "description": "已登录首页→查看历史=1次；→物品管理=1次；→类型管理=1次；类型库布放=1次（不含文字输入、风险确认）"
+        }
+      ]
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "离线禁用、失败不变确认值、慢响应timeout后迟到确认",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "离线禁用、失败不变确认值、慢响应timeout后迟到确认",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "离线禁用、失败不变确认值、慢响应timeout后迟到确认",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "离线禁用、失败不变确认值、慢响应timeout后迟到确认",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "真实WS重复乱序事件与旧快照不回退设备或命令",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "真实WS重复乱序事件与旧快照不回退设备或命令",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "真实WS重复乱序事件与旧快照不回退设备或命令",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "真实WS重复乱序事件与旧快照不回退设备或命令",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "两次断WS后真实轮询并在恢复后快照对齐",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "两次断WS后真实轮询并在恢复后快照对齐",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "两次断WS后真实轮询并在恢复后快照对齐",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "两次断WS后真实轮询并在恢复后快照对齐",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "命令详情不可达不无限spinner，也不把物理目标当作命令成功",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "命令详情不可达不无限spinner，也不把物理目标当作命令成功",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "命令详情不可达不无限spinner，也不把物理目标当作命令成功",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "命令详情不可达不无限spinner，也不把物理目标当作命令成功",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "成员没有故障入口，401后停止重连并回登录",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "成员没有故障入口，401后停止重连并回登录",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "成员没有故障入口，401后停止重连并回登录",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "成员没有故障入口，401后停止重连并回登录",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "刷新恢复自己的未完成requestId，不重新下发",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "刷新恢复自己的未完成requestId，不重新下发",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "刷新恢复自己的未完成requestId，不重新下发",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "reliability.spec.js",
+      "title": "刷新恢复自己的未完成requestId，不重新下发",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "scenes.spec.js",
+      "title": "三个场景、离家阻止、界面新增观影模式、离页恢复与取消",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.8127.88"
+        }
+      ]
+    },
+    {
+      "file": "scenes.spec.js",
+      "title": "三个场景、离家阻止、界面新增观影模式、离页恢复与取消",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.8127.88"
+        }
+      ]
+    },
+    {
+      "file": "scenes.spec.js",
+      "title": "三个场景、离家阻止、界面新增观影模式、离页恢复与取消",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.4370.61"
+        }
+      ]
+    },
+    {
+      "file": "scenes.spec.js",
+      "title": "三个场景、离家阻止、界面新增观影模式、离页恢复与取消",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-layout-before-playwright.json",
+      "annotations": [
+        {
+          "type": "browserVersion",
+          "description": "158.0.4370.61"
+        }
+      ]
+    },
+    {
+      "file": "spaces.spec.js",
+      "title": "T06 布放、保存、移动刷新和服务器冲突保留草稿",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "spaces.spec.js",
+      "title": "T06 布放、保存、移动刷新和服务器冲突保留草稿",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "spaces.spec.js",
+      "title": "T06 布放、保存、移动刷新和服务器冲突保留草稿",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "spaces.spec.js",
+      "title": "T06 布放、保存、移动刷新和服务器冲突保留草稿",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "spaces.spec.js",
+      "title": "T06 保存网络失败保留草稿，可重试",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "spaces.spec.js",
+      "title": "T06 保存网络失败保留草稿，可重试",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "spaces.spec.js",
+      "title": "T06 保存网络失败保留草稿，可重试",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "spaces.spec.js",
+      "title": "T06 保存网络失败保留草稿，可重试",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "spaces.spec.js",
+      "title": "T06 两个真实标签页：旧版本409且本地草稿保留",
+      "project": "chrome-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "spaces.spec.js",
+      "title": "T06 两个真实标签页：旧版本409且本地草稿保留",
+      "project": "chrome-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "spaces.spec.js",
+      "title": "T06 两个真实标签页：旧版本409且本地草稿保留",
+      "project": "msedge-1366",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    },
+    {
+      "file": "spaces.spec.js",
+      "title": "T06 两个真实标签页：旧版本409且本地草稿保留",
+      "project": "msedge-1920",
+      "status": "passed",
+      "classification": "expected",
+      "source": "stage5-recheck-playwright.json",
+      "annotations": []
+    }
+  ]
+}

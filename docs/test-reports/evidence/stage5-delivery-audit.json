@@ -1,0 +1,19 @@
+{
+  "changedFileCount": 153,
+  "sourceHashCount": 67,
+  "configuredSecretsAbsent": true,
+  "secretAffectedFiles": [],
+  "brokenLinks": [],
+  "taskStatus": {
+    "T11": "已验收",
+    "T12": "已验收",
+    "T13": "待开始"
+  },
+  "simulatedReviews": {
+    "T11": true,
+    "T12": true
+  },
+  "httpOperations": 60,
+  "implementedOperations": 53,
+  "passed": true
+}

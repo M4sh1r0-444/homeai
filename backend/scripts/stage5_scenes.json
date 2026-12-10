@@ -1,0 +1,5 @@
+[
+ {"name":"回家","mode":"home","leaseSeconds":1800,"actions":[{"role":"lights","capability":"power","value":true},{"role":"curtain","capability":"position","value":100},{"role":"hvac","strategyRef":"thermal_comfort"}]},
+ {"name":"离家","mode":"away","leaseSeconds":1800,"actions":[{"role":"lights","capability":"power","value":false},{"role":"hvac","capability":"power","value":false}]},
+ {"name":"睡眠","mode":"sleep","leaseSeconds":28800,"actions":[{"role":"lights","capability":"power","value":false},{"role":"hvac","strategyRef":"thermal_comfort"}]}
+]

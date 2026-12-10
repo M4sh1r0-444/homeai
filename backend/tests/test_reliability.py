@@ -194,7 +194,7 @@ def test_crash_after_commit_before_publish_rebuilt_app_snapshot_repairs(full_con
     original = ctx.runtime.bus.publish
     dropped = []
     def crash_before_publish(kind, data):
-        if kind == "device.updated" and hasattr(data, "state") and data.state["power"] == target:
+        if kind == "device.updated" and hasattr(data, "state") and str(data.id) == LIGHT_ID and data.state["power"] == target:
             dropped.append(kind)
             raise asyncio.CancelledError()
         original(kind, data)
@@ -209,7 +209,7 @@ def test_crash_after_commit_before_publish_rebuilt_app_snapshot_repairs(full_con
         client.headers.update({"Origin": ctx.settings.origin, "X-CSRF-Token": ctx.session["csrfToken"]})
         with client.websocket_connect("/ws/state", headers={"Origin": ctx.settings.origin}) as ws:
             snapshot = ws.receive_json()
-            assert snapshot["data"]["devices"][0]["state"]["power"] == target
+        assert next(d for d in snapshot["data"]["devices"] if d["id"] == LIGHT_ID)["state"]["power"] == target
         body = {"requestId": request_id, "capability": "power", "value": target}
         replay = client.post(f"/api/devices/{LIGHT_ID}/commands", json=body)
         assert replay.status_code == 202 and replay.json()["status"] == "success"

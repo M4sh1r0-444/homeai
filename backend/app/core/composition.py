@@ -13,8 +13,11 @@ from app.services.catalog.floorplan import FloorplanService
 from app.services.catalog.imports import ImportService
 from app.services.catalog.types import TypeService
 from app.services.control.commands import CommandController
+from app.services.device.environment import integrate
 from app.services.device.virtual import VirtualGateway
+from app.services.strategy.environment import EnvironmentStrategy
 from app.services.strategy.manual import ManualStrategy
+from app.services.strategy.scenes import SceneStrategy
 
 
 def build():
@@ -28,6 +31,8 @@ def build():
                               catalog=TypeService(uow, bus),
                               demo=os.environ.get("DEMO_MODE") == "true" and settings.app_env != "production")
     runtime.imports = ImportService(uow, runtime.floorplan, bus)
+    runtime.environment = EnvironmentStrategy(uow, control, bus, integrate)
+    runtime.scenes = SceneStrategy(uow, control, runtime.environment, bus)
     app = create_app(settings, AuthService(unit_of_work(engine)), lambda: readiness(engine) and control.ready, runtime)
     app.state.engine = engine
     app.state.runtime = runtime

@@ -1,0 +1,288 @@
+{
+  "kind": "local_application_synthetic_demo",
+  "origin": "http://localhost:8080",
+  "browserVersion": "158.0.8127.88",
+  "scenes": [
+    {
+      "name": "回家",
+      "execution": {
+        "id": "59f9a70e-2ca1-48ee-aab9-035b7c1528f8",
+        "requestId": "230defc2-e622-405b-b1b7-13f6dc2e7d17",
+        "sceneId": "b36c2e9a-89e9-4e75-bf8b-25572cb1c8d9",
+        "sceneVersion": 1,
+        "configVersion": 1,
+        "status": "success",
+        "version": 7,
+        "createdAt": "2026-12-10T07:46:22.677325Z",
+        "finishedAt": "2026-12-10T07:46:23.614939Z",
+        "actions": [
+          {
+            "actionId": "a1",
+            "dueAt": "2026-12-10T07:46:22.677325Z",
+            "status": "success",
+            "commandRequestIds": [
+              "1d4ab48c-ede5-4fd4-bfd8-8df128ec96cc"
+            ],
+            "reason": "literal",
+            "deviceId": "2d8f4d1d-bb73-4be9-b485-dba5223d9f29",
+            "capability": "power",
+            "value": true,
+            "strategyRef": null,
+            "configVersion": 1
+          },
+          {
+            "actionId": "a2",
+            "dueAt": "2026-12-10T07:46:22.677325Z",
+            "status": "success",
+            "commandRequestIds": [
+              "00a72201-0c73-4ea7-8bfd-fa1d48b955c3"
+            ],
+            "reason": "literal",
+            "deviceId": "d7dabcd8-e9f9-44c7-9886-6f2523b46128",
+            "capability": "position",
+            "value": 100,
+            "strategyRef": null,
+            "configVersion": 1
+          },
+          {
+            "actionId": "a3",
+            "dueAt": "2026-12-10T07:46:22.677325Z",
+            "status": "success",
+            "commandRequestIds": [],
+            "reason": "minimum_interval",
+            "deviceId": "80f1fb01-66ab-4c13-84fb-915ddf781681",
+            "capability": null,
+            "value": null,
+            "strategyRef": "thermal_comfort",
+            "configVersion": 1
+          }
+        ],
+        "summary": {
+          "success": 3,
+          "failed": 0,
+          "timeout": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      }
+    },
+    {
+      "name": "睡眠",
+      "execution": {
+        "id": "1e39c402-bd84-4c93-8806-db60be097d63",
+        "requestId": "b35c400c-dd45-489d-a548-bcf82708cd7a",
+        "sceneId": "2ae8c73a-229f-45a3-a6d8-378e8cd7fd81",
+        "sceneVersion": 1,
+        "configVersion": 1,
+        "status": "success",
+        "version": 9,
+        "createdAt": "2026-12-10T07:46:24.351919Z",
+        "finishedAt": "2026-12-10T07:46:26.442131Z",
+        "actions": [
+          {
+            "actionId": "a1",
+            "dueAt": "2026-12-10T07:46:24.351919Z",
+            "status": "success",
+            "commandRequestIds": [
+              "5b049f1a-03c5-4dcc-a402-8b9fb1e18f8e"
+            ],
+            "reason": "literal",
+            "deviceId": "2d8f4d1d-bb73-4be9-b485-dba5223d9f29",
+            "capability": "power",
+            "value": false,
+            "strategyRef": null,
+            "configVersion": 1
+          },
+          {
+            "actionId": "a2",
+            "dueAt": "2026-12-10T07:46:24.351919Z",
+            "status": "success",
+            "commandRequestIds": [
+              "9fc5407e-5473-4988-ba44-f89be678a2eb",
+              "b2a1529f-f161-4704-910c-8c24f2040b81",
+              "aa4e4b63-fb35-43a5-9f6e-e3657270d99f"
+            ],
+            "reason": "start_threshold",
+            "deviceId": "80f1fb01-66ab-4c13-84fb-915ddf781681",
+            "capability": null,
+            "value": null,
+            "strategyRef": "thermal_comfort",
+            "configVersion": 1
+          }
+        ],
+        "summary": {
+          "success": 2,
+          "failed": 0,
+          "timeout": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      }
+    },
+    {
+      "name": "离家",
+      "execution": {
+        "id": "d75b1ab1-7ff9-4b44-beb5-f50bc87e1468",
+        "requestId": "0e4c8432-f22c-42a7-b4f2-888c10da5094",
+        "sceneId": "bf6717ea-b9d5-488a-9731-93b81e4c7498",
+        "sceneVersion": 1,
+        "configVersion": 1,
+        "status": "success",
+        "version": 6,
+        "createdAt": "2026-12-10T07:46:26.999433Z",
+        "finishedAt": "2026-12-10T07:46:28.407194Z",
+        "actions": [
+          {
+            "actionId": "a1",
+            "dueAt": "2026-12-10T07:46:26.999433Z",
+            "status": "success",
+            "commandRequestIds": [
+              "1ebe8e69-c871-4490-9494-c08b341825ee"
+            ],
+            "reason": "literal",
+            "deviceId": "2d8f4d1d-bb73-4be9-b485-dba5223d9f29",
+            "capability": "power",
+            "value": false,
+            "strategyRef": null,
+            "configVersion": 1
+          },
+          {
+            "actionId": "a2",
+            "dueAt": "2026-12-10T07:46:26.999433Z",
+            "status": "success",
+            "commandRequestIds": [
+              "e6adb80e-f1d5-43aa-9cfc-3893e7764a42"
+            ],
+            "reason": "literal",
+            "deviceId": "80f1fb01-66ab-4c13-84fb-915ddf781681",
+            "capability": "power",
+            "value": false,
+            "strategyRef": null,
+            "configVersion": 1
+          }
+        ],
+        "summary": {
+          "success": 2,
+          "failed": 0,
+          "timeout": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      }
+    },
+    {
+      "name": "观影模式",
+      "execution": {
+        "id": "58694cfa-28b0-4329-9943-8f0bf57c33d4",
+        "requestId": "00c2a9c0-f4ff-411a-aaaf-88c90f368305",
+        "sceneId": "abd37889-87f5-46e4-9f5d-5e79ed923961",
+        "sceneVersion": 1,
+        "configVersion": 1,
+        "status": "success",
+        "version": 9,
+        "createdAt": "2026-12-10T07:46:29.150329Z",
+        "finishedAt": "2026-12-10T07:46:31.390644Z",
+        "actions": [
+          {
+            "actionId": "27686092-a8ea-457b-aa1d-713d2c62100d",
+            "dueAt": "2026-12-10T07:46:29.150329Z",
+            "status": "success",
+            "commandRequestIds": [
+              "7ba66681-54db-4f50-99c2-fba80df2427b"
+            ],
+            "reason": "literal",
+            "deviceId": "2d8f4d1d-bb73-4be9-b485-dba5223d9f29",
+            "capability": "brightness",
+            "value": 20,
+            "strategyRef": null,
+            "configVersion": 1
+          },
+          {
+            "actionId": "1a94d00f-6e1a-4e05-8163-b879949c63f3",
+            "dueAt": "2026-12-10T07:46:29.150329Z",
+            "status": "success",
+            "commandRequestIds": [
+              "af43c624-b53c-4e8b-9b3c-c438142503be"
+            ],
+            "reason": "literal",
+            "deviceId": "2d8f4d1d-bb73-4be9-b485-dba5223d9f29",
+            "capability": "power",
+            "value": true,
+            "strategyRef": null,
+            "configVersion": 1
+          },
+          {
+            "actionId": "5f10eb17-bcab-42cc-ad90-ea928f9ea444",
+            "dueAt": "2026-12-10T07:46:29.150329Z",
+            "status": "success",
+            "commandRequestIds": [
+              "87279e99-9fdd-4194-a1fc-d51dbb202119"
+            ],
+            "reason": "literal",
+            "deviceId": "d7dabcd8-e9f9-44c7-9886-6f2523b46128",
+            "capability": "position",
+            "value": 0,
+            "strategyRef": null,
+            "configVersion": 1
+          }
+        ],
+        "summary": {
+          "success": 3,
+          "failed": 0,
+          "timeout": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      }
+    }
+  ],
+  "finalDevices": [
+    "2d8f4d1d-bb73-4be9-b485-dba5223d9f29",
+    "d7dabcd8-e9f9-44c7-9886-6f2523b46128"
+  ],
+  "confirmed": [
+    {
+      "id": "2d8f4d1d-bb73-4be9-b485-dba5223d9f29",
+      "furnitureId": "c4d904fc-5b7e-475f-84ec-002ca9aa4956",
+      "deviceTypeId": "22222222-2222-4222-8222-222222222222",
+      "name": "第五阶段演示·吸顶灯",
+      "roomId": "33333333-3333-4333-8333-333333333333",
+      "online": true,
+      "state": {
+        "power": true,
+        "brightness": 20,
+        "color_temp": 4000
+      },
+      "stateVersion": 75,
+      "lastSeenAt": "2026-12-10T07:46:31.123900Z",
+      "updatedAt": "2026-12-10T07:46:31.123900Z",
+      "stale": false,
+      "archived": false,
+      "lease": {
+        "source": "scene",
+        "expiresAt": "2026-12-10T08:16:31.378820Z"
+      }
+    },
+    {
+      "id": "d7dabcd8-e9f9-44c7-9886-6f2523b46128",
+      "furnitureId": "e0678df9-b682-4f23-9f4f-0e9e70b9615a",
+      "deviceTypeId": "17f1e3d3-2ddb-5a46-a801-455d7cdd6823",
+      "name": "第五阶段演示·窗帘",
+      "roomId": "33333333-3333-4333-8333-333333333333",
+      "online": true,
+      "state": {
+        "position": 0
+      },
+      "stateVersion": 40,
+      "lastSeenAt": "2026-12-10T07:46:29.901369Z",
+      "updatedAt": "2026-12-10T07:46:29.807471Z",
+      "stale": false,
+      "archived": false,
+      "lease": {
+        "source": "scene",
+        "expiresAt": "2026-12-10T08:16:30.508435Z"
+      }
+    }
+  ],
+  "simulatorPausedAtEnd": true
+}

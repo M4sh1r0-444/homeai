@@ -173,6 +173,11 @@ class ExecutionAction(DTO):
     status: Literal["pending", "sent", "success", "failed", "timeout", "cancelled", "skipped"]
     commandRequestIds: list[UUID]
     reason: str | None
+    deviceId: UUID | None = None
+    capability: str | None = None
+    value: Value | None = None
+    strategyRef: Literal["thermal_comfort"] | None = None
+    configVersion: int | None = None
 
 
 class ExecutionSummary(DTO):

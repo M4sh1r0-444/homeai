@@ -25,6 +25,10 @@ def full_context():
     # Reset only this synthetic test target's injection, never delete rows or touch app/demo DBs.
     with uow() as repo:
         repo.set_fault(LIGHT_ID, "none", None, datetime.now(UTC), True)
+        simulator=repo.document("simulator",lock=True)
+        if simulator:
+            simulator["paused"]=True
+            repo.put_document("simulator",simulator)
     auth = AuthService(unit_of_work(engine))
     name, password = "control_" + uuid4().hex[:12], uuid4().hex
     auth.bootstrap([(name, password, "admin"), (name + "m", password, "member")])
