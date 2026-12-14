@@ -1,0 +1,60 @@
+ Container homeai-stage2-test-backend-run-715a91f4617a Creating 
+ Container homeai-stage2-test-backend-run-715a91f4617a Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.5, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: /tmp/pytest-cache
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 48 items
+
+tests/test_nl.py::test_keyword_ack_concurrent_replay_and_manual_takeover PASSED [  2%]
+tests/test_nl.py::test_limits_aliases_readonly_injection_and_quota PASSED [  4%]
+tests/test_nl.py::test_clarify_same_name_no_default_no_candidate_substitution PASSED [  6%]
+tests/test_nl.py::test_cancel_expiry_tamper_cross_account_and_recheck PASSED [  8%]
+tests/test_nl.py::test_multi_atomic_rollback_then_partial_failure PASSED [ 10%]
+tests/test_nl.py::test_scene_risk_away_rechecked_and_execution_progress PASSED [ 12%]
+tests/test_nl.py::test_nl_session_csrf_owner_and_replay_after_expiry PASSED [ 14%]
+tests/test_nl.py::test_old_expiry_scan_preserves_new_nl_takeover PASSED  [ 16%]
+tests/test_model.py::test_structured_model_to_real_ack_and_privacy PASSED [ 18%]
+tests/test_model.py::test_fault_matrix_single_call_keyword_fallback_and_ack PASSED [ 20%]
+tests/test_model.py::test_model_cannot_bypass_catalog_type_bounds_or_inject PASSED [ 22%]
+tests/test_model.py::test_model_ambiguity_clarification_and_multi_risk PASSED [ 25%]
+tests/test_model.py::test_non_tls_and_credential_urls_disabled[http://plain.invalid] PASSED [ 27%]
+tests/test_model.py::test_non_tls_and_credential_urls_disabled[https://user@example.invalid] PASSED [ 29%]
+tests/test_model.py::test_non_tls_and_credential_urls_disabled[https://example.invalid/?query=1] PASSED [ 31%]
+tests/test_model.py::test_model_may_not_pick_one_light_or_substitute_a_different_action PASSED [ 33%]
+tests/test_model.py::test_concurrent_parse_calls_provider_only_once PASSED [ 35%]
+tests/test_arbitration.py::test_sleep_manual_resume_priority_and_explanations PASSED [ 37%]
+tests/test_arbitration.py::test_humidity_hysteresis_end_conflict_and_minimum_interval PASSED [ 39%]
+tests/test_arbitration.py::test_light_thresholds_absence_reset_and_comfort_exception PASSED [ 41%]
+tests/test_arbitration.py::test_invalid_inputs_stable_commands_and_no_automatic_leases PASSED [ 43%]
+tests/test_arbitration.py::test_persistent_fence_new_manual_resume_and_reconstruction PASSED [ 45%]
+tests/test_arbitration.py::test_configuration_validation_version_permissions_and_lease_expiry PASSED [ 47%]
+tests/test_arbitration.py::test_rebinding_and_move_back_require_reconfirmation PASSED [ 50%]
+tests/test_arbitration.py::test_scene_own_thermal_survives_external_rules_then_stops PASSED [ 52%]
+tests/test_arbitration.py::test_binding_write_failure_is_atomic_and_same_version_can_retry PASSED [ 54%]
+tests/test_control.py::test_real_ack_db_ws_and_202_not_confirmed PASSED  [ 56%]
+tests/test_control.py::test_concurrent_idempotency_conflict_and_one_physical_receipt PASSED [ 58%]
+tests/test_control.py::test_invalid_capability_never_admitted[unknown-True] PASSED [ 60%]
+tests/test_control.py::test_invalid_capability_never_admitted[brightness-True] PASSED [ 62%]
+tests/test_control.py::test_invalid_capability_never_admitted[brightness-101] PASSED [ 64%]
+tests/test_control.py::test_invalid_capability_never_admitted[color_temp-4050] PASSED [ 66%]
+tests/test_control.py::test_invalid_capability_never_admitted[power-1] PASSED [ 68%]
+tests/test_control.py::test_admission_transaction_failure_rolls_back_all_effects PASSED [ 70%]
+tests/test_control.py::test_logout_revokes_ws_and_bad_origin_rejected PASSED [ 72%]
+tests/test_scenes.py::test_three_persisted_modes_and_away_hard_guards PASSED [ 75%]
+tests/test_scenes.py::test_edit_snapshot_and_real_delay_not_simulation_speed PASSED [ 77%]
+tests/test_scenes.py::test_partial_failure_timeout_and_dependency_prevents_power PASSED [ 79%]
+tests/test_scenes.py::test_cancel_pending_preserves_sent_result_and_idempotency PASSED [ 81%]
+tests/test_scenes.py::test_recovered_due_expired_superseded_and_away_recheck PASSED [ 83%]
+tests/test_scenes.py::test_continuous_thermal_lifecycle_no_lease_extension PASSED [ 85%]
+tests/test_scenes.py::test_scene_validation_permissions_and_manual_lease_skip PASSED [ 87%]
+tests/test_scenes.py::test_controller_stops_on_each_authority_lifecycle[new_scene] PASSED [ 89%]
+tests/test_scenes.py::test_controller_stops_on_each_authority_lifecycle[resume] PASSED [ 91%]
+tests/test_scenes.py::test_controller_stops_on_each_authority_lifecycle[archive] PASSED [ 93%]
+tests/test_scenes.py::test_scene_admission_rollback_and_same_request_retry PASSED [ 95%]
+tests/test_scenes.py::test_conditions_and_invalid_inputs_no_side_effects PASSED [ 97%]
+tests/test_scenes.py::test_scene_events_are_published_after_commit PASSED [100%]
+
+======================== 48 passed in 156.18s (0:02:36) ========================

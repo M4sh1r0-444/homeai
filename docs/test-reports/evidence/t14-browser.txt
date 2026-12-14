@@ -1,0 +1,12 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test assistant.spec.js --max-failures=1 --project=chrome-1366
+
+
+Running 1 test using 1 worker
+
+(node:62088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chrome-1366] › tests\assistant.spec.js:4:1 › 家庭助手 · 关键词、澄清、确认与真实回执 (6.9s)
+
+  1 passed (9.1s)

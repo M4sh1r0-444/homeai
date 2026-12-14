@@ -1,0 +1,28 @@
+{
+  "changedFileCount": 67,
+  "sourceHashCount": 43,
+  "configuredSecretsAbsent": true,
+  "secretAffectedFiles": [],
+  "brokenLinks": [],
+  "taskStatus": {
+    "T13": "已验收",
+    "T14": "待开始",
+    "T15": "待开始",
+    "T16": "待开始",
+    "T17": "待开始"
+  },
+  "simulatedReviews": {
+    "T13": true
+  },
+  "httpOperations": 60,
+  "implementedOperations": 57,
+  "browserProjects": [
+    "chrome-1366",
+    "chrome-1920",
+    "msedge-1366",
+    "msedge-1920"
+  ],
+  "backendPassed": 113,
+  "restartPassed": true,
+  "passed": true
+}

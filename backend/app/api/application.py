@@ -9,10 +9,12 @@ from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException
 
 from app.api.catalog import install_catalog
+from app.api.configuration import install_configuration
 from app.api.contracts import install_openapi
 from app.api.devices import install_devices
 from app.api.environment import install_environment
 from app.api.imports import install_imports
+from app.api.nl import install_nl
 from app.api.scenes import install_scenes
 from app.api.spaces import install_spaces
 from app.core.errors import AppError, DependencyError
@@ -156,6 +158,8 @@ def create_app(settings, auth, ready, runtime=None):
     install_catalog(app, runtime)
     install_environment(app, runtime)
     install_scenes(app, runtime)
+    install_configuration(app, runtime)
+    install_nl(app, runtime)
 
     @app.api_route("/api/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"], include_in_schema=False)
     def future(path: str):

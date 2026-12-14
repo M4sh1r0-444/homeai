@@ -1,0 +1,14 @@
+ Container homeai-stage2-test-backend-run-4986d9997d2c Creating 
+ Container homeai-stage2-test-backend-run-4986d9997d2c Created 
+All checks passed!
+F........................                                                [100%]
+=================================== FAILURES ===================================
+______________ test_sleep_manual_resume_priority_and_explanations ______________
+tests/test_arbitration.py:90: in test_sleep_manual_resume_priority_and_explanations
+    assert any("high_humidity" in d["matchedRules"] for d in logs["items"][-10:])
+E   assert False
+E    +  where False = any(<generator object test_sleep_manual_resume_priority_and_explanations.<locals>.<genexpr> at 0x76d3e1eebed0>)
+=========================== short test summary info ============================
+FAILED tests/test_arbitration.py::test_sleep_manual_resume_priority_and_explanations
+1 failed, 24 passed in 237.79s (0:03:57)
+

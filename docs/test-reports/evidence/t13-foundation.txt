@@ -1,0 +1,46 @@
+ Container homeai-stage2-test-backend-run-7e10d672e85d Creating 
+ Container homeai-stage2-test-backend-run-7e10d672e85d Created 
+All checks passed!
+Layer check passed (AST only; responsibility review still required).
+.F..........FF.F.........                                                [100%]
+=================================== FAILURES ===================================
+__________ test_thermal_real_commands_ack_runtime_and_reconstruction ___________
+tests/test_environment.py:118: in test_thermal_real_commands_ack_runtime_and_reconstruction
+    assert [c.capability for c in commands] == ["mode","target_temp","power"]
+E   AssertionError: assert ['power'] == ['mode', 'tar...emp', 'power']
+E     
+E     At index 0 diff: 'power' != 'mode'
+E     Right contains 2 more items, first extra item: 'target_temp'
+E     Use -v to get more diff
+__________ test_controller_stops_on_each_authority_lifecycle[resume] ___________
+tests/test_scenes.py:460: in test_controller_stops_on_each_authority_lifecycle
+    assert controller["reason"] == ("spatial_changed" if cause == "archive" else "resume_auto" if cause == "resume" else "superseded")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert 'resume_auto' == 'superseded'
+E     
+E     - superseded
+E     + resume_auto
+__________ test_controller_stops_on_each_authority_lifecycle[archive] __________
+tests/test_scenes.py:460: in test_controller_stops_on_each_authority_lifecycle
+    assert controller["reason"] == ("spatial_changed" if cause == "archive" else "resume_auto" if cause == "resume" else "superseded")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert 'spatial_changed' == 'device_archived'
+E     
+E     - device_archived
+E     + spatial_changed
+______________ test_conditions_and_invalid_inputs_no_side_effects ______________
+tests/test_scenes.py:512: in test_conditions_and_invalid_inputs_no_side_effects
+    assert drain(ctx, trigger(ctx, scene)["id"])["status"] == "success"
+                      ^^^^^^^^^^^^^^^^^^^
+tests/test_scenes.py:61: in trigger
+    assert response.status_code == 202, response.text
+E   AssertionError: {"error":{"code":"CONDITION_BLOCKED","message":"场景条件不满足：condition_sensor_invalid","requestId":"86fa1e4a-3483-40a9-b681-f68dde4a038e","details":{"fields":[]}}}
+E   assert 409 == 202
+E    +  where 409 = <Response [409 Conflict]>.status_code
+=========================== short test summary info ============================
+FAILED tests/test_environment.py::test_thermal_real_commands_ack_runtime_and_reconstruction
+FAILED tests/test_scenes.py::test_controller_stops_on_each_authority_lifecycle[resume]
+FAILED tests/test_scenes.py::test_controller_stops_on_each_authority_lifecycle[archive]
+FAILED tests/test_scenes.py::test_conditions_and_invalid_inputs_no_side_effects
+4 failed, 21 passed in 168.97s (0:02:48)
+

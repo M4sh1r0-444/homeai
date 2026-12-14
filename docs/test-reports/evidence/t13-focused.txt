@@ -1,0 +1,27 @@
+ Container homeai-stage2-test-backend-run-e3350b95c6e6 Creating 
+ Container homeai-stage2-test-backend-run-e3350b95c6e6 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.5, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/test_arbitration.py::test_sleep_manual_resume_priority_and_explanations PASSED [ 11%]
+tests/test_arbitration.py::test_humidity_hysteresis_end_conflict_and_minimum_interval PASSED [ 22%]
+tests/test_arbitration.py::test_light_thresholds_absence_reset_and_comfort_exception PASSED [ 33%]
+tests/test_arbitration.py::test_invalid_inputs_stable_commands_and_no_automatic_leases PASSED [ 44%]
+tests/test_arbitration.py::test_persistent_fence_new_manual_resume_and_reconstruction PASSED [ 55%]
+tests/test_arbitration.py::test_configuration_validation_version_permissions_and_lease_expiry PASSED [ 66%]
+tests/test_arbitration.py::test_rebinding_and_move_back_require_reconfirmation PASSED [ 77%]
+tests/test_arbitration.py::test_scene_own_thermal_survives_external_rules_then_stops PASSED [ 88%]
+tests/test_arbitration.py::test_binding_write_failure_is_atomic_and_same_version_can_retry PASSED [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: cache_dir
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=================== 9 passed, 1 warning in 66.12s (0:01:06) ====================

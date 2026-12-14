@@ -1,0 +1,29 @@
+ Container homeai-stage2-test-backend-run-6cffd9ab30bc Creating 
+ Container homeai-stage2-test-backend-run-6cffd9ab30bc Created 
+All checks passed!
+FF...F..                                                                 [100%]
+=================================== FAILURES ===================================
+______________ test_sleep_manual_resume_priority_and_explanations ______________
+tests/test_arbitration.py:89: in test_sleep_manual_resume_priority_and_explanations
+    assert any("high_humidity" in d["matchedRules"] for d in logs["items"][-10:])
+E   assert False
+E    +  where False = any(<generator object test_sleep_manual_resume_priority_and_explanations.<locals>.<genexpr> at 0x7b5131480040>)
+__________ test_humidity_hysteresis_end_conflict_and_minimum_interval __________
+tests/test_arbitration.py:104: in test_humidity_hysteresis_end_conflict_and_minimum_interval
+    assert decision(ctx, hvac)["reason"] == "minimum_interval"
+E   AssertionError: assert 'target_satisfied' == 'minimum_interval'
+E     
+E     - minimum_interval
+E     + target_satisfied
+______ test_configuration_validation_version_permissions_and_lease_expiry ______
+tests/test_arbitration.py:243: in test_configuration_validation_version_permissions_and_lease_expiry
+    assert repo.lease_info(hvac) is None
+E   AssertionError: assert {'source': 'manual', 'ownerId': '34620997-8748-4dd6-b5a7-507c3f62a47b', 'expiresAt': '2026-12-10T09:19:46.013249+00:00'} is None
+E    +  where {'source': 'manual', 'ownerId': '34620997-8748-4dd6-b5a7-507c3f62a47b', 'expiresAt': '2026-12-10T09:19:46.013249+00:00'} = lease_info('401b7456-013d-411d-9ee5-14ca3a56cf97')
+E    +    where lease_info = <app.data.home.SqlHomeRepository object at 0x7b513298a780>.lease_info
+=========================== short test summary info ============================
+FAILED tests/test_arbitration.py::test_sleep_manual_resume_priority_and_explanations
+FAILED tests/test_arbitration.py::test_humidity_hysteresis_end_conflict_and_minimum_interval
+FAILED tests/test_arbitration.py::test_configuration_validation_version_permissions_and_lease_expiry
+3 failed, 5 passed in 59.21s
+

@@ -38,6 +38,8 @@ def reading_valid(metric, value):
 
 def binding_valid(repo, binding):
     room_id = binding["roomId"]
+    if (repo.document("binding-invalid:" + room_id) or {}).get("invalid"):
+        return False
     if room_id not in {str(room.id) for room in repo.floorplan().rooms}:
         return False
     references = [*binding["lights"], *[s for s in binding["sensors"].values() if s]]
@@ -115,6 +117,7 @@ class EnvironmentStrategy:
             )
             hot = request.profile == "hot_humid"
             for b in bindings:
+                repo.put_document("e1-runtime:" + b["roomId"], {"absenceSince": None, "dryDemand": False})
                 s["rooms"][b["roomId"]] = {
                     "temperature": 32 if hot else 25,
                     "humidity": 75 if hot else 60,
@@ -172,7 +175,7 @@ class EnvironmentStrategy:
                     values["hvac"] = {
                         "power": state.get(h["powerKey"], False),
                         "target": state.get(h["targetKey"], 26),
-                        "mode": state.get(h["modeKey"]),
+                        "mode": {h["coolValue"]: "cool", h["heatValue"]: "heat", h["dryValue"]: "dry"}.get(state.get(h["modeKey"])),
                     }
                 if b.get("curtain"):
                     ref = b["curtain"]
@@ -188,6 +191,7 @@ class EnvironmentStrategy:
                 if room_id not in s["rooms"]:
                     continue
                 readings = {}
+                valid_binding = binding_valid(repo, b)
                 previous = repo.document("latest:" + room_id)
                 sample_due = (
                     not previous
@@ -200,7 +204,7 @@ class EnvironmentStrategy:
                         if metric == "outdoorTemperature"
                         else s["rooms"][room_id][metric]
                     )
-                    valid, reason = binding_valid(repo, b), None
+                    valid, reason = valid_binding, None
                     injection = s["injections"].get(room_id + ":" + metric)
                     if injection and datetime.fromisoformat(injection["expiresAt"]) > now:
                         value, valid = injection["value"], injection["valid"] and valid
@@ -241,6 +245,13 @@ class EnvironmentStrategy:
                         "sampledAt": now.isoformat() if sample_due else previous["sampledAt"],
                     },
                 )
+                gap = previous and (now - datetime.fromisoformat(previous["readings"]["presence"]["observedAt"])).total_seconds() > 10
+                if gap or not readings["presence"]["valid"] or readings["presence"]["value"]:
+                    key = "e1-runtime:" + room_id
+                    runtime = repo.document(key)
+                    if runtime and runtime.get("absenceSince") is not None:
+                        runtime["absenceSince"] = None
+                        repo.put_document(key, runtime)
             repo.put_document("simulator", s, bump=False)
         self.bus.publish("env.updated", self.latest())
         return reports
@@ -265,10 +276,11 @@ class EnvironmentStrategy:
                     for m in METRICS
                 }
             )
+            valid_binding = binding_valid(repo, b)
             for metric, reading in readings.items():
                 if (now - datetime.fromisoformat(reading["observedAt"])).total_seconds() > 10:
                     reading.update(valid=False, reason="stale")
-                if not binding_valid(repo, b):
+                if not valid_binding:
                     reading.update(valid=False, reason="binding_invalid")
                 ref = b["sensors"].get(metric)
                 if ref:
@@ -282,7 +294,7 @@ class EnvironmentStrategy:
         with self.uow() as repo:
             return self.latest_in(repo)
 
-    def thermal_in(self, repo, binding, owner_id=None):
+    def thermal_in(self, repo, binding, owner_id=None, check_lease=True, readings=None):
         s = repo.require_document("simulator")
         cfg = repo.require_document("settings")
         h = binding["hvac"]
@@ -296,7 +308,10 @@ class EnvironmentStrategy:
         }
         if s["paused"]:
             return {**info, "reason": "simulation_paused", "valid": False}
-        readings = next((r for r in self.latest_in(repo).rooms if str(r.roomId) == binding["roomId"]), None)
+        readings = readings or next((r for r in self.latest_in(repo).rooms if str(r.roomId) == binding["roomId"]), None)
+        if readings:
+            info.update(roomId=binding["roomId"], inputs=readings.model_dump(mode="json", exclude={"roomId"}),
+                        bindingVersion=repo.require_document("bindings")["version"])
         if not readings or not all(
             getattr(readings, m).valid for m in ("temperature", "humidity", "outdoorTemperature")
         ):
@@ -305,7 +320,7 @@ class EnvironmentStrategy:
             return {**info, "reason": "device_offline"}
         lease = repo.lease_info(str(device.id))
         if (
-            lease
+            check_lease and lease
             and datetime.fromisoformat(lease["expiresAt"]) > self.clock.now()
             and lease["ownerId"] != owner_id
         ):
@@ -344,32 +359,12 @@ class EnvironmentStrategy:
         return {**info, **result, "valid": result["reason"] not in {"incompatible_target_range","incompatible_capability"}}
 
     def evaluate_all(self):
+        from app.services.strategy.rules import evaluate_room
+
         with self.uow() as repo:
             s = repo.document("simulator", lock=True)
             if s["paused"] or not s.get("userId"):
                 return
+            rooms = {str(r.roomId): r for r in self.latest_in(repo).rooms}
             for b in repo.require_document("bindings")["rooms"]:
-                if not b.get("hvac"):
-                    continue
-                device_id = b["hvac"]["deviceId"]
-                decision = self.thermal_in(repo, b)
-                if decision["actions"]:
-                    busy = any(
-                        g["deviceId"] == device_id
-                        and g["status"] not in {"success", "failed", "timeout", "skipped", "cancelled"}
-                        for _, g in repo.documents("group:")
-                    )
-                    if not busy:
-                        fences = repo.advance_fences(device_id, [key for key, _ in decision["actions"]])
-                        self.control.enqueue_group(
-                            repo,
-                            device_id,
-                            decision["actions"],
-                            s["userId"],
-                            "auto",
-                            fences,
-                            self.clock.now(),
-                        )
-                    else:
-                        decision.update(actions=[], reason="pending_group")
-                repo.record_decision(device_id, decision)
+                evaluate_room(self, repo, b, s, rooms[b["roomId"]])

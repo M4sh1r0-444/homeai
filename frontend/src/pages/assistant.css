@@ -1,0 +1,13 @@
+.nl-page {display:grid;gap:14px;max-width:1080px;overflow-wrap:anywhere}
+.nl-page form {display:grid;grid-template-columns:180px 1fr auto;gap:16px;align-items:end}
+.nl-page label {display:grid;gap:8px}
+.nl-page input,.nl-page select {min-width:0;width:100%;height:44px}
+.nl-buttons,.nl-row {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.nl-buttons {margin-top:16px}
+.nl-row {justify-content:space-between;border-top:1px solid #d8e5dd;padding:14px 0}
+.nl-page small {color:#50665c}
+.nl-page .scene-status {font-size:14px;vertical-align:middle}
+.nl-page .surface {margin:0;padding:18px 22px}
+.nl-page h2 {margin:0 0 10px}
+.nl-page p {margin:8px 0 12px}
+.nl-page .nl-row small {white-space:nowrap}

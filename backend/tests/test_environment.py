@@ -5,7 +5,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from app.models.automation import ReadingInjection, SimulationProfile
-from app.models.planned import SimulatorWrite
+from app.models.planned import BindingsWrite, SimulatorWrite
 from app.services.strategy.environment import EnvironmentStrategy
 from scripts.stage5_fixture import provision
 
@@ -34,6 +34,8 @@ def environment_context(full_context):
             repo.device(device_id, lock=True)
             repo.write_lease(device_id, None, None, None)
         repo.put_document("thermal-runtime:" + info["hvacId"], {"lastSwitchSimSeconds":None,"automatic":False})
+    ctx.runtime.configuration.save_bindings(BindingsWrite(expectedVersion=original["bindings"]["version"],
+        rooms=original["bindings"]["rooms"]), ctx.session["user"]["id"])
     env.profile(SimulationProfile(expectedVersion=env.simulator().version, profile="hot_humid", seed=42,
                                 simulationTime="2026-07-01T06:00:00Z"), ctx.session["user"]["id"])
     env.clock = FixedClock()
@@ -103,6 +105,17 @@ def test_validity_pause_stale_offline_recovery_and_clock(environment_context):
 def test_thermal_real_commands_ack_runtime_and_reconstruction(environment_context):
     ctx=environment_context
     env=ctx.env
+    # Establish distinct prerequisite values, so this checks real mode -> target -> power ACK order.
+    from uuid import uuid4
+
+    from test_control import completed
+    for capability, value in [("mode", "heat"), ("target_temp", 18)]:
+        request_id = str(uuid4())
+        assert ctx.client.post('/api/devices/'+ctx.info['hvacId']+'/commands',
+            json={'requestId':request_id,'capability':capability,'value':value}).status_code == 202
+        assert completed(ctx.client, request_id)['status'] == 'success'
+    with ctx.uow() as repo:
+        repo.write_lease(ctx.info['hvacId'], None, None, None)
     s=env.simulator()
     env.configure(SimulatorWrite(expectedVersion=s.version,paused=False,speed=60,seed=s.seed),ctx.session["user"]["id"])
     env.tick(advance=False)
@@ -128,9 +141,6 @@ def test_thermal_real_commands_ack_runtime_and_reconstruction(environment_contex
     with ctx.uow() as repo:
         assert repo.require_document("decision-last:"+ctx.info["hvacId"])["explanation"]["reason"] == "invalid_readings"
     # Finish the synthetic device off through the existing manual strategy/real gateway.
-    from uuid import uuid4
-
-    from test_control import completed
     response=ctx.client.post('/api/devices/'+ctx.info["hvacId"]+'/commands',json={"requestId":str(uuid4()),"capability":"power","value":False})
     assert completed(ctx.client,response.json()["requestId"])["status"] == "success"
 

@@ -15,5 +15,5 @@ try {
     docker compose --env-file $EnvFile run --rm --no-deps --volume $ContractsMount backend sh -c "ruff check . && python scripts/check_layers.py && python -m scripts.export_contracts --output /contracts --check && python -m scripts.migrate && python -m pytest -q --tb=short"
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     Write-Host "lint、层检查、MySQL 后端测试及前端 lint/build 已通过。"
-    Write-Host "端到端需重新启动测试服务后运行 npm run test:e2e；第五阶段环境/温控/场景已实现，完整E1与E3留待后续阶段。"
+    Write-Host "端到端需重新启动测试服务后运行 npm run test:e2e；第六阶段 E1 专项可运行 npm run test:e2e -- arbitration.spec.js。"
 } finally { Pop-Location }

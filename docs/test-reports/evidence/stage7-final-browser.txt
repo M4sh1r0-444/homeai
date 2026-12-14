@@ -1,0 +1,21 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test assistant.spec.js --max-failures=1
+
+
+Running 4 tests using 1 worker
+
+(node:36856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chrome-1366] › tests\assistant.spec.js:4:1 › 家庭助手 · 关键词、澄清、确认与真实回执 (7.1s)
+(node:32276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chrome-1920] › tests\assistant.spec.js:4:1 › 家庭助手 · 关键词、澄清、确认与真实回执 (6.9s)
+(node:28036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [msedge-1366] › tests\assistant.spec.js:4:1 › 家庭助手 · 关键词、澄清、确认与真实回执 (6.7s)
+(node:34796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 [msedge-1920] › tests\assistant.spec.js:4:1 › 家庭助手 · 关键词、澄清、确认与真实回执 (6.6s)
+
+  4 passed (34.9s)

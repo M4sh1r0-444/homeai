@@ -1,0 +1,21 @@
+ Container homeai-stage2-test-backend-run-753329514bff Creating 
+ Container homeai-stage2-test-backend-run-753329514bff Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.5, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: /tmp/pytest-cache
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_nl.py::test_old_expiry_scan_preserves_new_nl_takeover FAILED  [100%]
+
+=================================== FAILURES ===================================
+________________ test_old_expiry_scan_preserves_new_nl_takeover ________________
+tests/test_nl.py:269: in test_old_expiry_scan_preserves_new_nl_takeover
+    assert device_id not in {str(d.id) for d in expired}
+E   AssertionError: assert '401b7456-013d-411d-9ee5-14ca3a56cf97' not in {'401b7456-013d-411d-9ee5-14ca3a56cf97'}
+=========================== short test summary info ============================
+FAILED tests/test_nl.py::test_old_expiry_scan_preserves_new_nl_takeover - Ass...
+============================== 1 failed in 5.79s ===============================
+

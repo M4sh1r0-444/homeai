@@ -17,3 +17,9 @@ import_tokens只保存token哈希、用户、规范化payload/hash、原版本�
 空库验证使用独立homeai_migration_test。脚本`python -m scripts.verify_migrations`拒绝已有表的目标库，不通过清库来伪造空库成功。T03的空库→认证→增量业务迁移、原数据指纹/会话及重复种子证据见[报告](../docs/test-reports/T03.md)。
 
 项目库由 Compose 的 MYSQL_DATABASE/MYSQL_USER/MYSQL_PASSWORD 显式建立；不访问主机 MySQL80。测试使用独立 Compose 项目和 *_test 库，不提供 truncate/drop/reset 入口。MySQL 首次初始化后改变 .env 中的口令不会自动更新卷内账号；需保留原配置，凭据轮换另行操作。
+
+T13 继续使用 0005。automation_documents 的 e1-runtime 按房间保存无人起点和除湿需求，binding-invalid 标记需要重新确认的房间，decision-signature 区分环境和场景控制器。已有 device_leases 和 device_fences 跨进程保留接管时间及能力授权序号。绑定、关联失效、运行状态和授权在同一事务更新，不改建表脚本，无新增连接参数。
+
+## 第七阶段助手存储
+
+继续使用 0005 的 automation_documents，无新表或重置。nl-preview: 后接 parseId 摘要，保存用户、指令指纹、结构化意图、动作快照、确认摘要、解析方式、原因、期限及消费状态。nl-request: 后接请求号摘要，保存请求签名和响应索引。nl-rate: 按用户记录最近解析时间。nl-exec: 关联本人命令或场景执行。预览过期不再可执行，历史记录沿用现有留存策略。外部模型连接信息和原文不写 settings 或上述文档。

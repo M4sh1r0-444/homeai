@@ -1,0 +1,31 @@
+ Container homeai-stage2-test-backend-run-7609318ca6af Creating 
+ Container homeai-stage2-test-backend-run-7609318ca6af Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.5, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 13 items
+
+tests/test_model.py::test_structured_model_to_real_ack_and_privacy PASSED [  7%]
+tests/test_model.py::test_fault_matrix_single_call_keyword_fallback_and_ack PASSED [ 15%]
+tests/test_model.py::test_model_cannot_bypass_catalog_type_bounds_or_inject PASSED [ 23%]
+tests/test_model.py::test_model_ambiguity_clarification_and_multi_risk PASSED [ 30%]
+tests/test_model.py::test_non_tls_and_credential_urls_disabled[http://plain.invalid] PASSED [ 38%]
+tests/test_model.py::test_non_tls_and_credential_urls_disabled[[synthetic userinfo omitted]] PASSED [ 46%]
+tests/test_model.py::test_non_tls_and_credential_urls_disabled[[synthetic query omitted]] PASSED [ 53%]
+tests/test_nl.py::test_keyword_ack_concurrent_replay_and_manual_takeover PASSED [ 61%]
+tests/test_nl.py::test_limits_aliases_readonly_injection_and_quota PASSED [ 69%]
+tests/test_nl.py::test_clarify_same_name_no_default_no_candidate_substitution PASSED [ 76%]
+tests/test_nl.py::test_cancel_expiry_tamper_cross_account_and_recheck PASSED [ 84%]
+tests/test_nl.py::test_multi_atomic_rollback_then_partial_failure PASSED [ 92%]
+tests/test_nl.py::test_scene_risk_away_rechecked_and_execution_progress PASSED [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: cache_dir
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 13 passed, 1 warning in 36.58s ========================

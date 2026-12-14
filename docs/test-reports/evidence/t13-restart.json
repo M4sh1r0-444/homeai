@@ -1,0 +1,14 @@
+{
+  "restart": "SIGKILL",
+  "delaySeconds": 15,
+  "beforeRestart": "pending",
+  "sameLeaseAndConfirmedState": true,
+  "finalStatus": "skipped",
+  "reason": "superseded",
+  "gatewayState": {
+    "power": false,
+    "brightness": 35,
+    "color_temp": 4000
+  },
+  "resumeReleased": true
+}

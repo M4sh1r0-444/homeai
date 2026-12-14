@@ -194,6 +194,10 @@ class CommandController:
             runtime["lastSwitchSimSeconds"] = datetime.fromisoformat(repo.require_document("simulator")["simulationTime"]).timestamp()
             runtime["automatic"] = source in {"auto", "scene"}
         runtime.update(confirmedPower=device.state.get(power_key), confirmedMode=device.state.get(mode_key))
+        if source in {"manual", "nl"} or not device.state.get(power_key) or device.state.get(mode_key) != binding["dryValue"]:
+            runtime["dehumidifyStarted"] = False
+        elif source == "auto":
+            runtime["dehumidifyStarted"] = True
         repo.put_document(key, runtime)
 
     async def _late(self, task):

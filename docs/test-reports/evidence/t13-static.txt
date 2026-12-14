@@ -1,0 +1,8 @@
+ Container homeai-stage2-test-backend-run-9a6e3acc00d7 Creating 
+ Container homeai-stage2-test-backend-run-9a6e3acc00d7 Created 
+5 files reformatted, 1 file left unchanged
+All checks passed!
+Layer check passed (AST only; responsibility review still required).
+Exported HTTP and WS contracts; no database connection.
+HTTP/WS contracts match source.
+Migration complete (no data reset).

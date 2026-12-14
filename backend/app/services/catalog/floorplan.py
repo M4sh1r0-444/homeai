@@ -27,6 +27,7 @@ class FloorplanService:
         return result
 
     def apply(self, repo, expected, document, user_id, *, persist=True, extra_templates=(), extra_device_types=()):
+        repo.document("simulator", lock=True)
         before = repo.floorplan_lock()
         if before.version != expected:
             raise AppError(409, "VERSION_CONFLICT", "空间已被修改，请重新加载或导出草稿", {"currentVersion": before.version})
@@ -77,6 +78,25 @@ class FloorplanService:
             id="home", version=expected + 1, updatedAt=now)
         if persist:
             repo.persist_space(saved, projection, created, archived, user_id, str(uuid4()))
+            changed = {str(d.id) for d in devices.values()
+                       if str(d.id) in archived or any(item.deviceId == d.id and item.roomId != d.roomId for item in projection)}
+            for b in (repo.document("bindings") or {}).get("rooms", []):
+                refs = [*b["lights"], *[r for r in b["sensors"].values() if r],
+                        *[b[k] for k in ("hvac", "curtain") if b[k]]]
+                if b["roomId"] not in {str(r.id) for r in document.rooms} or any(r["deviceId"] in changed for r in refs):
+                    repo.put_document("binding-invalid:" + b["roomId"], {"invalid": True, "reason": "spatial_changed"})
+                    repo.put_document("e1-runtime:" + b["roomId"], {"absenceSince": None, "dryDemand": False})
+                    targets = b["lights"] + [b[k] for k in ("hvac", "curtain") if b[k]]
+                    invalidated = []
+                    for ref in targets:
+                        key = ref["deviceId"]
+                        lease = repo.lease_info(key)
+                        if lease and lease["source"] == "manual":
+                            continue
+                        if lease:
+                            repo.write_lease(key, None, None, None)
+                        invalidated.append(key)
+                    repo.invalidate_automation(invalidated, "spatial_changed")
         return FloorplanResult(document=saved, furniture=projection, devicesCreated=[d.id for d in created], devicesArchived=archived)
 
     def publish(self, result):
@@ -91,6 +111,7 @@ class FloorplanService:
 
     def change(self, expected, group, item, item_id, operation, user_id):
         with self.uow() as repo:
+            repo.document("simulator", lock=True)
             before = repo.floorplan_lock()
             values = list(getattr(before, group))
             found = next((obj for obj in values if str(obj.id) == item_id), None)

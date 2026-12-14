@@ -82,11 +82,21 @@ def release(ctx, device_id):
     assert r.status_code == 200, r.text
 
 
+def all_scenes(ctx):
+    page = 1
+    while True:
+        data = ctx.client.get("/api/scenes", params={"page":page,"pageSize":100}).json()
+        yield from data["items"]
+        if page * 100 >= data["total"]:
+            break
+        page += 1
+
+
 def test_three_persisted_modes_and_away_hard_guards(scene_context):
     ctx = scene_context
     builtins = {
         s["mode"]: s
-        for s in ctx.client.get("/api/scenes?pageSize=100").json()["items"]
+        for s in all_scenes(ctx)
         if s["mode"] != "custom"
     }
     assert set(builtins) == {"home", "away", "sleep"}
@@ -289,7 +299,7 @@ def test_recovered_due_expired_superseded_and_away_recheck(scene_context):
     ctx.env.clock.value += timedelta(seconds=2)
     assert drain(ctx, stale["id"])["actions"][0]["reason"] == "superseded"
     release(ctx, ctx.info["lightId"])
-    away = next(s for s in ctx.client.get("/api/scenes?pageSize=100").json()["items"] if s["mode"] == "away")
+    away = next(s for s in all_scenes(ctx) if s["mode"] == "away")
     edited = {k: v for k, v in away.items() if k not in {"id", "version"}}
     edited["actions"] = [literal(ctx.info["lightId"], "power", False, delay=2)]
     response = ctx.client.put(
@@ -457,7 +467,7 @@ def test_controller_stops_on_each_authority_lifecycle(scene_context, cause):
     with ctx.uow() as repo:
         controller = repo.require_document(key)
         assert controller["status"] == "stopped"
-        assert controller["reason"] == ("device_archived" if cause == "archive" else "superseded")
+        assert controller["reason"] == ("spatial_changed" if cause == "archive" else "resume_auto" if cause == "resume" else "superseded")
 
 
 def test_scene_admission_rollback_and_same_request_retry(scene_context, monkeypatch):

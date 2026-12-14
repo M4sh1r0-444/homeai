@@ -88,6 +88,15 @@ class SceneStrategy:
                 except ValueError:
                     raise AppError(422, "VALIDATION_ERROR", "场景动作的能力、类型、范围或步长无效") from None
         room_ids = {r.id for r in repo.floorplan().rooms}
+        for action in body.actions:
+            if not hasattr(action, "strategyRef"):
+                continue
+            h = next(b["hvac"] for b in bindings if b.get("hvac") and b["hvac"]["deviceId"] == str(action.deviceId))
+            if any(hasattr(other, "capability") and other.deviceId == action.deviceId
+                   and other.delaySeconds == action.delaySeconds
+                   and other.capability in {h["powerKey"], h["modeKey"], h["targetKey"]}
+                   for other in body.actions):
+                raise AppError(422, "VALIDATION_ERROR", "同设备同到期时刻的温控引用与显式互斥能力冲突")
         if any(c.roomId not in room_ids for c in body.conditions.all):
             raise AppError(422, "VALIDATION_ERROR", "条件房间不存在")
 
@@ -158,104 +167,114 @@ class SceneStrategy:
                 return Execution(**old["execution"])
             if repo.command(request_id) or repo.document("cancel:" + request_id):
                 raise AppError(409, "IDEMPOTENCY_CONFLICT", "请求号已被使用")
-            scene = repo.scene(scene_id)
-            if not scene:
-                raise AppError(404, "NOT_FOUND", "场景不存在")
-            if not scene.enabled:
-                raise AppError(409, "CONDITION_BLOCKED", "场景已禁用")
-            definition = scene.model_dump(mode="json")
-            reason = self.condition_reason(repo, definition)
-            if reason:
-                raise AppError(409, "CONDITION_BLOCKED", "场景条件不满足：" + reason)
-            execution_id = str(uuid4())
-            counter = repo.document("scene-acceptance") or {"value": 0}
-            counter["value"] += 1
-            repo.put_document("scene-acceptance", counter)
-            grants = {}
-            for device_id in sorted({str(a.deviceId) for a in scene.actions}):
-                device = repo.device(device_id, lock=True)
-                lease = repo.lease_info(device_id)
-                active = lease and datetime.fromisoformat(lease["expiresAt"]) > now
-                reason = (
-                    "device_archived"
-                    if device.archived
-                    else "device_offline"
-                    if not device.online or device.stale
-                    else "manual_override"
-                    if active and lease["source"] == "manual"
-                    else None
-                )
-                if reason:
-                    grants[device_id] = {"reason": reason, "fences": {}}
-                    continue
-                caps = [c.key for c in repo.device_type(str(device.deviceTypeId)).capabilities if c.writable]
-                fences = repo.advance_fences(device_id, caps)
-                expires = now + timedelta(seconds=scene.leaseSeconds)
-                repo.write_lease(device_id, "scene", execution_id, expires)
-                grants[device_id] = {"reason": None, "fences": fences, "expiresAt": expires.isoformat()}
-            actions = []
-            for index, action in enumerate(scene.actions):
-                grant = grants[str(action.deviceId)]
-                due = now + timedelta(seconds=action.delaySeconds)
-                status = "skipped" if grant["reason"] else "pending"
-                actions.append(
-                    {
-                        "actionId": action.id,
-                        "dueAt": due.isoformat(),
-                        "status": status,
-                        "commandRequestIds": [],
-                        "reason": grant["reason"],
-                        "deviceId": str(action.deviceId),
-                        "capability": getattr(action, "capability", None),
-                        "value": getattr(action, "value", None),
-                        "strategyRef": getattr(action, "strategyRef", None),
-                        "configVersion": repo.require_document("settings")["version"],
-                    }
-                )
-            execution = {
-                "id": execution_id,
-                "requestId": request_id,
-                "sceneId": scene_id,
-                "sceneVersion": scene.version,
-                "configVersion": repo.require_document("settings")["version"],
-                "status": "pending",
-                "version": 1,
-                "createdAt": now.isoformat(),
-                "finishedAt": None,
-                "actions": actions,
-                "summary": {k: 0 for k in ("success", "failed", "timeout", "skipped", "cancelled")},
-            }
-            saved = {
-                "execution": execution,
-                "scene": definition,
-                "userId": user_id,
-                "cancelled": False,
-                "acceptSequence": counter["value"],
-            }
-            repo.persist_execution(saved)
-            for index, action in enumerate(scene.actions):
-                dto = actions[index]
-                repo.persist_schedule(
-                    {
-                        "id": str(uuid4()),
-                        "executionId": execution_id,
-                        "actionId": action.id,
-                        "dueAt": dto["dueAt"],
-                        "status": dto["status"],
-                        "plan": {
-                            **action.model_dump(mode="json"),
-                            **grants[str(action.deviceId)],
-                            "index": index,
-                            "userId": user_id,
-                            "reason": dto["reason"],
-                            "commandRequestIds": [],
-                        },
-                    }
-                )
-            self._aggregate(repo, saved)
-            result = Execution(**saved["execution"])
-        self.bus.publish("scene.updated", result)
+            result, updated = self.admit_in(repo, scene_id, request_id, user_id, now)
+        self.publish(result, updated)
         return result
+
+    def admit_in(self, repo, scene_id, request_id, user_id, now):
+        scene = repo.scene(scene_id)
+        if not scene:
+            raise AppError(404, "NOT_FOUND", "场景不存在")
+        if not scene.enabled:
+            raise AppError(409, "CONDITION_BLOCKED", "场景已禁用")
+        definition = scene.model_dump(mode="json")
+        reason = self.condition_reason(repo, definition)
+        if reason:
+            raise AppError(409, "CONDITION_BLOCKED", "场景条件不满足：" + reason)
+        execution_id = str(uuid4())
+        counter = repo.document("scene-acceptance") or {"value": 0}
+        counter["value"] += 1
+        repo.put_document("scene-acceptance", counter)
+        grants = {}
+        for device_id in sorted({str(a.deviceId) for a in scene.actions}):
+            device = repo.device(device_id, lock=True)
+            lease = repo.lease_info(device_id)
+            active = lease and datetime.fromisoformat(lease["expiresAt"]) > now
+            reason = (
+                "device_archived"
+                if device.archived
+                else "device_offline"
+                if not device.online or device.stale
+                else "manual_override"
+                if active and lease["source"] == "manual"
+                else None
+            )
+            if reason:
+                grants[device_id] = {"reason": reason, "fences": {}}
+                continue
+            caps = [c.key for c in repo.device_type(str(device.deviceTypeId)).capabilities if c.writable]
+            fences = repo.advance_fences(device_id, caps)
+            expires = now + timedelta(seconds=scene.leaseSeconds)
+            repo.write_lease(device_id, "scene", execution_id, expires)
+            grants[device_id] = {"reason": None, "fences": fences, "expiresAt": expires.isoformat()}
+        actions = []
+        for index, action in enumerate(scene.actions):
+            grant = grants[str(action.deviceId)]
+            due = now + timedelta(seconds=action.delaySeconds)
+            status = "skipped" if grant["reason"] else "pending"
+            actions.append(
+                {
+                    "actionId": action.id,
+                    "dueAt": due.isoformat(),
+                    "status": status,
+                    "commandRequestIds": [],
+                    "reason": grant["reason"],
+                    "deviceId": str(action.deviceId),
+                    "capability": getattr(action, "capability", None),
+                    "value": getattr(action, "value", None),
+                    "strategyRef": getattr(action, "strategyRef", None),
+                    "configVersion": repo.require_document("settings")["version"],
+                }
+            )
+        execution = {
+            "id": execution_id,
+            "requestId": request_id,
+            "sceneId": scene_id,
+            "sceneVersion": scene.version,
+            "configVersion": repo.require_document("settings")["version"],
+            "status": "pending",
+            "version": 1,
+            "createdAt": now.isoformat(),
+            "finishedAt": None,
+            "actions": actions,
+            "summary": {k: 0 for k in ("success", "failed", "timeout", "skipped", "cancelled")},
+        }
+        saved = {
+            "execution": execution,
+            "scene": definition,
+            "userId": user_id,
+            "cancelled": False,
+            "acceptSequence": counter["value"],
+        }
+        repo.persist_execution(saved)
+        for index, action in enumerate(scene.actions):
+            dto = actions[index]
+            repo.persist_schedule(
+                {
+                    "id": str(uuid4()),
+                    "executionId": execution_id,
+                    "actionId": action.id,
+                    "dueAt": dto["dueAt"],
+                    "status": dto["status"],
+                    "plan": {
+                        **action.model_dump(mode="json"),
+                        **grants[str(action.deviceId)],
+                        "index": index,
+                        "userId": user_id,
+                        "reason": dto["reason"],
+                        "commandRequestIds": [],
+                    },
+                }
+            )
+        self._aggregate(repo, saved)
+        result = Execution(**saved["execution"])
+        updated = [repo.device(key) for key, grant in grants.items() if not grant["reason"]]
+        return result, updated
+
+    def publish(self, result, updated):
+        for device in updated:
+            self.bus.publish("device.updated", device)
+        self.bus.publish("scene.updated", result)
 
     def handle_due(self, action_id):
         now = self.clock.now()
@@ -299,13 +318,12 @@ class SceneStrategy:
                 else None
             )
             reason = reason or self.condition_reason(repo, saved["scene"])
+            if not reason and (not lease or datetime.fromisoformat(lease["expiresAt"]) <= now):
+                reason = "lease_expired"
             if reason:
                 action["status"], plan["reason"] = "skipped", reason
             else:
-                expires = now + timedelta(seconds=saved["scene"]["leaseSeconds"])
-                if lease:
-                    expires = max(expires, datetime.fromisoformat(lease["expiresAt"]))
-                repo.write_lease(plan["deviceId"], "scene", action["executionId"], expires)
+                expires = datetime.fromisoformat(lease["expiresAt"])
                 plan["expiresAt"] = expires.isoformat()
                 if "strategyRef" in plan:
                     binding = next(
@@ -413,6 +431,7 @@ class SceneStrategy:
 
     def reconcile(self):
         events = []
+        updates = {}
         with self.uow() as repo:
             repo.document("simulator", lock=True)
             for action in repo.schedules(["sent"]):
@@ -426,7 +445,7 @@ class SceneStrategy:
                         group["status"],
                         group.get("reason") or plan.get("reason"),
                     )
-                    if group["status"] == "success":
+                    if group["status"] == "success" and plan["delaySeconds"] > 0:
                         saved = repo.execution(action["executionId"])
                         lease = repo.lease_info(plan["deviceId"])
                         if lease and lease["ownerId"] == action["executionId"]:
@@ -435,6 +454,7 @@ class SceneStrategy:
                                 self.clock.now() + timedelta(seconds=saved["scene"]["leaseSeconds"]),
                             )
                             repo.write_lease(plan["deviceId"], "scene", action["executionId"], expires)
+                            updates[plan["deviceId"]] = repo.device(plan["deviceId"])
                             for key, c in repo.documents("controller:"):
                                 if (
                                     c["ownerId"] == action["executionId"]
@@ -449,6 +469,8 @@ class SceneStrategy:
                     event = self._aggregate(repo, saved)
                     if event:
                         events.append(event)
+        for device in updates.values():
+            self.bus.publish("device.updated", device)
         for event in events:
             self.bus.publish("scene.updated", event)
 
@@ -526,6 +548,8 @@ class SceneStrategy:
                     reason = "superseded"
                 if not reason and not binding_valid(repo, controller["binding"]):
                     reason = "binding_invalid"
+                if not reason and controller["binding"] not in repo.require_document("bindings")["rooms"]:
+                    reason = "binding_changed"
                 if reason:
                     controller.update(status="stopped", reason=reason)
                     repo.put_document(key, controller)

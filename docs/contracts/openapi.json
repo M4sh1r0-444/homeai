@@ -17448,6 +17448,13 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "newestFirst",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -21761,8 +21768,8 @@
     "/api/settings/strategy": {
       "get": {
         "operationId": "get__api_settings_strategy",
-        "summary": "尚未实现，返回501 · T13",
-        "x-implemented": false,
+        "summary": "已实现 · T13",
+        "x-implemented": true,
         "x-task": "T13",
         "x-permission": "member",
         "security": [
@@ -22146,8 +22153,8 @@
       },
       "put": {
         "operationId": "put__api_settings_strategy",
-        "summary": "尚未实现，返回501 · T13",
-        "x-implemented": false,
+        "summary": "已实现 · T13",
+        "x-implemented": true,
         "x-task": "T13",
         "x-permission": "admin",
         "security": [
@@ -22605,8 +22612,8 @@
     "/api/automation-bindings": {
       "get": {
         "operationId": "get__api_automation-bindings",
-        "summary": "尚未实现，返回501 · T13",
-        "x-implemented": false,
+        "summary": "已实现 · T13",
+        "x-implemented": true,
         "x-task": "T13",
         "x-permission": "member",
         "security": [
@@ -22633,6 +22640,16 @@
                       },
                       "title": "Rooms",
                       "type": "array"
+                    },
+                    "issues": {
+                      "items": {
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "type": "object"
+                      },
+                      "title": "Issues",
+                      "type": "array"
                     }
                   },
                   "required": [
@@ -22644,7 +22661,8 @@
                 },
                 "example": {
                   "version": 0,
-                  "rooms": []
+                  "rooms": [],
+                  "issues": []
                 }
               }
             }
@@ -22954,8 +22972,8 @@
       },
       "put": {
         "operationId": "put__api_automation-bindings",
-        "summary": "尚未实现，返回501 · T13",
-        "x-implemented": false,
+        "summary": "已实现 · T13",
+        "x-implemented": true,
         "x-task": "T13",
         "x-permission": "admin",
         "security": [
@@ -22991,6 +23009,16 @@
                       },
                       "title": "Rooms",
                       "type": "array"
+                    },
+                    "issues": {
+                      "items": {
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "type": "object"
+                      },
+                      "title": "Issues",
+                      "type": "array"
                     }
                   },
                   "required": [
@@ -23002,7 +23030,8 @@
                 },
                 "example": {
                   "version": 0,
-                  "rooms": []
+                  "rooms": [],
+                  "issues": []
                 }
               }
             }
@@ -23348,8 +23377,8 @@
     "/api/nl/parse": {
       "post": {
         "operationId": "post__api_nl_parse",
-        "summary": "尚未实现，返回501 · T14",
-        "x-implemented": false,
+        "summary": "已实现 · T14",
+        "x-implemented": true,
         "x-task": "T14",
         "x-permission": "member",
         "security": [
@@ -23375,6 +23404,37 @@
                 "schema": {
                   "additionalProperties": false,
                   "properties": {
+                    "actions": {
+                      "items": {
+                        "$ref": "#/components/schemas/PreviewAction"
+                      },
+                      "title": "Actions",
+                      "type": "array"
+                    },
+                    "clarificationIndex": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "title": "Clarificationindex"
+                    },
+                    "fallbackReason": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "title": "Fallbackreason"
+                    },
                     "parseId": {
                       "format": "uuid",
                       "title": "Parseid",
@@ -23435,6 +23495,7 @@
                     }
                   },
                   "required": [
+                    "actions",
                     "parseId",
                     "status",
                     "parser",
@@ -23448,6 +23509,9 @@
                   "type": "object"
                 },
                 "example": {
+                  "actions": [],
+                  "clarificationIndex": null,
+                  "fallbackReason": null,
                   "parseId": "11111111-1111-4111-8111-111111111111",
                   "status": "ready",
                   "parser": "llm",
@@ -23819,11 +23883,373 @@
         }
       }
     },
+    "/api/nl/cancel": {
+      "post": {
+        "operationId": "post__api_nl_cancel",
+        "summary": "已实现 · T14",
+        "x-implemented": true,
+        "x-task": "T14",
+        "x-permission": "member",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "成功"
+          },
+          "400": {
+            "description": "统一错误信封",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "title": "ErrorEnvelope",
+                  "type": "object"
+                },
+                "example": {
+                  "error": {
+                    "code": "BAD_REQUEST",
+                    "message": "请求未完成，请按错误码处理",
+                    "requestId": "11111111-1111-4111-8111-111111111111",
+                    "details": {
+                      "fields": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "统一错误信封",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "title": "ErrorEnvelope",
+                  "type": "object"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "请求未完成，请按错误码处理",
+                    "requestId": "11111111-1111-4111-8111-111111111111",
+                    "details": {
+                      "fields": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "统一错误信封",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "title": "ErrorEnvelope",
+                  "type": "object"
+                },
+                "example": {
+                  "error": {
+                    "code": "FORBIDDEN",
+                    "message": "请求未完成，请按错误码处理",
+                    "requestId": "11111111-1111-4111-8111-111111111111",
+                    "details": {
+                      "fields": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "统一错误信封",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "title": "ErrorEnvelope",
+                  "type": "object"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "请求未完成，请按错误码处理",
+                    "requestId": "11111111-1111-4111-8111-111111111111",
+                    "details": {
+                      "fields": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "统一错误信封",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "title": "ErrorEnvelope",
+                  "type": "object"
+                },
+                "example": {
+                  "error": {
+                    "code": "VERSION_CONFLICT",
+                    "message": "请求未完成，请按错误码处理",
+                    "requestId": "11111111-1111-4111-8111-111111111111",
+                    "details": {
+                      "fields": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "统一错误信封",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "title": "ErrorEnvelope",
+                  "type": "object"
+                },
+                "example": {
+                  "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "请求未完成，请按错误码处理",
+                    "requestId": "11111111-1111-4111-8111-111111111111",
+                    "details": {
+                      "fields": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "统一错误信封",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "title": "ErrorEnvelope",
+                  "type": "object"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "请求未完成，请按错误码处理",
+                    "requestId": "11111111-1111-4111-8111-111111111111",
+                    "details": {
+                      "fields": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "统一错误信封",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "title": "ErrorEnvelope",
+                  "type": "object"
+                },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "请求未完成，请按错误码处理",
+                    "requestId": "11111111-1111-4111-8111-111111111111",
+                    "details": {
+                      "fields": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "统一错误信封",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "title": "ErrorEnvelope",
+                  "type": "object"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_IMPLEMENTED",
+                    "message": "请求未完成，请按错误码处理",
+                    "requestId": "11111111-1111-4111-8111-111111111111",
+                    "details": {
+                      "fields": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "统一错误信封",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/ErrorInfo"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "title": "ErrorEnvelope",
+                  "type": "object"
+                },
+                "example": {
+                  "error": {
+                    "code": "DEPENDENCY_UNAVAILABLE",
+                    "message": "请求未完成，请按错误码处理",
+                    "requestId": "11111111-1111-4111-8111-111111111111",
+                    "details": {
+                      "fields": []
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "同源Origin和有效会话；写请求还需X-CSRF-Token。HTTP202仅表示已持久受理。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "requestId": {
+                    "format": "uuid",
+                    "title": "Requestid",
+                    "type": "string"
+                  },
+                  "parseId": {
+                    "format": "uuid",
+                    "title": "Parseid",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "requestId",
+                  "parseId"
+                ],
+                "title": "NLCancel",
+                "type": "object"
+              },
+              "example": {
+                "requestId": "11111111-1111-4111-8111-111111111111",
+                "parseId": "11111111-1111-4111-8111-111111111111"
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/nl/execute": {
       "post": {
         "operationId": "post__api_nl_execute",
-        "summary": "尚未实现，返回501 · T14",
-        "x-implemented": false,
+        "summary": "已实现 · T14",
+        "x-implemented": true,
         "x-task": "T14",
         "x-permission": "member",
         "security": [
@@ -24230,8 +24656,8 @@
     "/api/nl/executions/{id}": {
       "get": {
         "operationId": "get__api_nl_executions_id",
-        "summary": "尚未实现，返回501 · T14",
-        "x-implemented": false,
+        "summary": "已实现 · T14",
+        "x-implemented": true,
         "x-task": "T14",
         "x-permission": "member",
         "security": [
@@ -24271,6 +24697,17 @@
                       "title": "Commandrequestids",
                       "type": "array"
                     },
+                    "scene": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/Execution"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null
+                    },
                     "commands": {
                       "items": {
                         "$ref": "#/components/schemas/Command"
@@ -24290,6 +24727,7 @@
                 "example": {
                   "executionId": "11111111-1111-4111-8111-111111111111",
                   "commandRequestIds": [],
+                  "scene": null,
                   "commands": []
                 }
               }
@@ -24625,6 +25063,110 @@
         ],
         "title": "AuthResponse"
       },
+      "Binding": {
+        "additionalProperties": false,
+        "properties": {
+          "roomId": {
+            "format": "uuid",
+            "title": "Roomid",
+            "type": "string"
+          },
+          "lights": {
+            "items": {
+              "$ref": "#/components/schemas/LightBinding"
+            },
+            "title": "Lights",
+            "type": "array"
+          },
+          "hvac": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HvacBinding"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sensors": {
+            "$ref": "#/components/schemas/Sensors"
+          },
+          "curtain": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CurtainBinding"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "roomId",
+          "lights",
+          "hvac",
+          "sensors",
+          "curtain"
+        ],
+        "title": "Binding",
+        "type": "object"
+      },
+      "Bindings": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "rooms": {
+            "items": {
+              "$ref": "#/components/schemas/Binding"
+            },
+            "type": "array",
+            "title": "Rooms"
+          },
+          "issues": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Issues"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "rooms"
+        ],
+        "title": "Bindings"
+      },
+      "BindingsWrite": {
+        "properties": {
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expectedversion"
+          },
+          "rooms": {
+            "items": {
+              "$ref": "#/components/schemas/Binding"
+            },
+            "type": "array",
+            "title": "Rooms"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expectedVersion",
+          "rooms"
+        ],
+        "title": "BindingsWrite"
+      },
       "Capability": {
         "additionalProperties": false,
         "properties": {
@@ -24764,6 +25306,32 @@
           "name"
         ],
         "title": "CategoryInput",
+        "type": "object"
+      },
+      "Clarification": {
+        "additionalProperties": false,
+        "properties": {
+          "parseId": {
+            "format": "uuid",
+            "title": "Parseid",
+            "type": "string"
+          },
+          "deviceIds": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Deviceids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "parseId",
+          "deviceIds"
+        ],
+        "title": "Clarification",
         "type": "object"
       },
       "Command": {
@@ -24961,6 +25529,26 @@
           "all"
         ],
         "title": "Conditions",
+        "type": "object"
+      },
+      "CurtainBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "deviceId": {
+            "format": "uuid",
+            "title": "Deviceid",
+            "type": "string"
+          },
+          "positionKey": {
+            "title": "Positionkey",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deviceId",
+          "positionKey"
+        ],
+        "title": "CurtainBinding",
         "type": "object"
       },
       "Decision": {
@@ -26418,6 +27006,51 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "HvacBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "deviceId": {
+            "format": "uuid",
+            "title": "Deviceid",
+            "type": "string"
+          },
+          "powerKey": {
+            "title": "Powerkey",
+            "type": "string"
+          },
+          "modeKey": {
+            "title": "Modekey",
+            "type": "string"
+          },
+          "targetKey": {
+            "title": "Targetkey",
+            "type": "string"
+          },
+          "coolValue": {
+            "title": "Coolvalue",
+            "type": "string"
+          },
+          "heatValue": {
+            "title": "Heatvalue",
+            "type": "string"
+          },
+          "dryValue": {
+            "title": "Dryvalue",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deviceId",
+          "powerKey",
+          "modeKey",
+          "targetKey",
+          "coolValue",
+          "heatValue",
+          "dryValue"
+        ],
+        "title": "HvacBinding",
+        "type": "object"
+      },
       "ImportCommit": {
         "properties": {
           "requestId": {
@@ -26526,6 +27159,62 @@
         ],
         "title": "ImportResult"
       },
+      "Intent": {
+        "additionalProperties": false,
+        "properties": {
+          "room": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Room"
+          },
+          "device": {
+            "title": "Device",
+            "type": "string"
+          },
+          "action": {
+            "enum": [
+              "设置",
+              "执行场景"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameters": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "title": "Parameters",
+            "type": "object"
+          }
+        },
+        "required": [
+          "room",
+          "device",
+          "action",
+          "parameters"
+        ],
+        "title": "Intent",
+        "type": "object"
+      },
       "Lease": {
         "additionalProperties": false,
         "properties": {
@@ -26549,6 +27238,26 @@
           "expiresAt"
         ],
         "title": "Lease",
+        "type": "object"
+      },
+      "LightBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "deviceId": {
+            "format": "uuid",
+            "title": "Deviceid",
+            "type": "string"
+          },
+          "powerKey": {
+            "title": "Powerkey",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deviceId",
+          "powerKey"
+        ],
+        "title": "LightBinding",
         "type": "object"
       },
       "LiteralAction": {
@@ -26600,6 +27309,273 @@
         ],
         "title": "LiteralAction",
         "type": "object"
+      },
+      "NLAccepted": {
+        "properties": {
+          "executionId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Executionid"
+          },
+          "commandRequestIds": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Commandrequestids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "executionId",
+          "commandRequestIds"
+        ],
+        "title": "NLAccepted"
+      },
+      "NLCancel": {
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Requestid"
+          },
+          "parseId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Parseid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "requestId",
+          "parseId"
+        ],
+        "title": "NLCancel"
+      },
+      "NLExecute": {
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Requestid"
+          },
+          "parseId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Parseid"
+          },
+          "confirmationId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmationid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "requestId",
+          "parseId",
+          "confirmationId"
+        ],
+        "title": "NLExecute"
+      },
+      "NLExecution": {
+        "properties": {
+          "executionId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Executionid"
+          },
+          "commandRequestIds": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Commandrequestids"
+          },
+          "scene": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Execution"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "commands": {
+            "items": {
+              "$ref": "#/components/schemas/Command"
+            },
+            "type": "array",
+            "title": "Commands"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "executionId",
+          "commandRequestIds",
+          "commands"
+        ],
+        "title": "NLExecution"
+      },
+      "NLParse": {
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Requestid"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "keyword"
+            ],
+            "title": "Mode"
+          },
+          "clarification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Clarification"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "requestId",
+          "text",
+          "mode"
+        ],
+        "title": "NLParse"
+      },
+      "NLPreview": {
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/PreviewAction"
+            },
+            "type": "array",
+            "title": "Actions"
+          },
+          "clarificationIndex": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clarificationindex"
+          },
+          "fallbackReason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallbackreason"
+          },
+          "parseId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Parseid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "needs_clarification",
+              "needs_confirmation",
+              "rejected"
+            ],
+            "title": "Status"
+          },
+          "parser": {
+            "type": "string",
+            "enum": [
+              "llm",
+              "keyword"
+            ],
+            "title": "Parser"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "intents": {
+            "items": {
+              "$ref": "#/components/schemas/Intent"
+            },
+            "type": "array",
+            "title": "Intents"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/Device"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "confirmationId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmationid"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expiresat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "actions",
+          "parseId",
+          "status",
+          "parser",
+          "reason",
+          "intents",
+          "candidates",
+          "confirmationId",
+          "expiresAt"
+        ],
+        "title": "NLPreview"
       },
       "ObjectWrite": {
         "properties": {
@@ -27259,6 +28235,125 @@
         "title": "PresenceCondition",
         "type": "object"
       },
+      "PreviewAction": {
+        "additionalProperties": false,
+        "properties": {
+          "deviceId": {
+            "format": "uuid",
+            "title": "Deviceid",
+            "type": "string"
+          },
+          "room": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Room"
+          },
+          "device": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Device",
+            "type": "string"
+          },
+          "capability": {
+            "title": "Capability",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "delaySeconds": {
+            "default": 0,
+            "title": "Delayseconds",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "deviceId",
+          "room",
+          "device",
+          "capability",
+          "label",
+          "value",
+          "unit"
+        ],
+        "title": "PreviewAction",
+        "type": "object"
+      },
+      "Priorities": {
+        "additionalProperties": false,
+        "properties": {
+          "safety": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Safety",
+            "type": "integer"
+          },
+          "comfort": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Comfort",
+            "type": "integer"
+          },
+          "energy": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Energy",
+            "type": "integer"
+          },
+          "convenience": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Convenience",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "safety",
+          "comfort",
+          "energy",
+          "convenience"
+        ],
+        "title": "Priorities",
+        "type": "object"
+      },
       "PublicUser": {
         "properties": {
           "id": {
@@ -27762,6 +28857,98 @@
         ],
         "title": "SceneUpdate"
       },
+      "SensorBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "deviceId": {
+            "format": "uuid",
+            "title": "Deviceid",
+            "type": "string"
+          },
+          "capability": {
+            "title": "Capability",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deviceId",
+          "capability"
+        ],
+        "title": "SensorBinding",
+        "type": "object"
+      },
+      "Sensors": {
+        "additionalProperties": false,
+        "properties": {
+          "temperature": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SensorBinding"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "humidity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SensorBinding"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "illuminance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SensorBinding"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "presence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SensorBinding"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "temperature",
+          "humidity",
+          "illuminance",
+          "presence"
+        ],
+        "title": "Sensors",
+        "type": "object"
+      },
+      "SettingsWrite": {
+        "properties": {
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expectedversion"
+          },
+          "values": {
+            "$ref": "#/components/schemas/StrategyValues"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expectedVersion",
+          "values"
+        ],
+        "title": "SettingsWrite"
+      },
       "SimulationProfile": {
         "properties": {
           "expectedVersion": {
@@ -28019,6 +29206,231 @@
         ],
         "title": "StateSnapshot"
       },
+      "StrategySettings": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "values": {
+            "$ref": "#/components/schemas/StrategyValues"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updatedat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "values",
+          "updatedAt"
+        ],
+        "title": "StrategySettings"
+      },
+      "StrategyValues": {
+        "additionalProperties": false,
+        "properties": {
+          "outdoorSummer": {
+            "maximum": 45,
+            "minimum": -20,
+            "title": "Outdoorsummer",
+            "type": "number"
+          },
+          "outdoorWinter": {
+            "maximum": 45,
+            "minimum": -20,
+            "title": "Outdoorwinter",
+            "type": "number"
+          },
+          "transitionLow": {
+            "maximum": 32,
+            "minimum": 10,
+            "title": "Transitionlow",
+            "type": "number"
+          },
+          "transitionHigh": {
+            "maximum": 32,
+            "minimum": 10,
+            "title": "Transitionhigh",
+            "type": "number"
+          },
+          "summerBase": {
+            "maximum": 28,
+            "minimum": 24,
+            "title": "Summerbase",
+            "type": "number"
+          },
+          "winterBase": {
+            "maximum": 22,
+            "minimum": 18,
+            "title": "Winterbase",
+            "type": "number"
+          },
+          "summerOutdoorRef": {
+            "maximum": 50,
+            "minimum": 0,
+            "title": "Summeroutdoorref",
+            "type": "number"
+          },
+          "summerIndoorRef": {
+            "maximum": 40,
+            "minimum": 18,
+            "title": "Summerindoorref",
+            "type": "number"
+          },
+          "winterOutdoorRef": {
+            "maximum": 20,
+            "minimum": -20,
+            "title": "Winteroutdoorref",
+            "type": "number"
+          },
+          "winterIndoorRef": {
+            "maximum": 30,
+            "minimum": 10,
+            "title": "Winterindoorref",
+            "type": "number"
+          },
+          "humidityRef": {
+            "maximum": 90,
+            "minimum": 30,
+            "title": "Humidityref",
+            "type": "number"
+          },
+          "humidityCoefficient": {
+            "maximum": 2,
+            "minimum": 0,
+            "title": "Humiditycoefficient",
+            "type": "number"
+          },
+          "outdoorCoefficient": {
+            "maximum": 0.5,
+            "minimum": 0,
+            "title": "Outdoorcoefficient",
+            "type": "number"
+          },
+          "indoorCoefficient": {
+            "maximum": 0.5,
+            "minimum": 0,
+            "title": "Indoorcoefficient",
+            "type": "number"
+          },
+          "hysteresisC": {
+            "maximum": 3,
+            "minimum": 0.5,
+            "title": "Hysteresisc",
+            "type": "number"
+          },
+          "minimumCycleSimSeconds": {
+            "maximum": 600,
+            "minimum": 0,
+            "title": "Minimumcyclesimseconds",
+            "type": "number"
+          },
+          "manualLeaseSeconds": {
+            "maximum": 7200,
+            "minimum": 10,
+            "title": "Manualleaseseconds",
+            "type": "number"
+          },
+          "sceneLeaseSeconds": {
+            "maximum": 43200,
+            "minimum": 10,
+            "title": "Sceneleaseseconds",
+            "type": "number"
+          },
+          "sleepLeaseSeconds": {
+            "maximum": 43200,
+            "minimum": 10,
+            "title": "Sleepleaseseconds",
+            "type": "number"
+          },
+          "lightOnLux": {
+            "maximum": 100000,
+            "minimum": 0,
+            "title": "Lightonlux",
+            "type": "number"
+          },
+          "lightOffLux": {
+            "maximum": 100000,
+            "minimum": 0,
+            "title": "Lightofflux",
+            "type": "number"
+          },
+          "dehumidifyOn": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Dehumidifyon",
+            "type": "number"
+          },
+          "dehumidifyOff": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Dehumidifyoff",
+            "type": "number"
+          },
+          "absenceSimSeconds": {
+            "maximum": 3600,
+            "minimum": 10,
+            "title": "Absencesimseconds",
+            "type": "number"
+          },
+          "summerMonths": {
+            "items": {
+              "maximum": 12,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "title": "Summermonths",
+            "type": "array"
+          },
+          "winterMonths": {
+            "items": {
+              "maximum": 12,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "title": "Wintermonths",
+            "type": "array"
+          },
+          "rulePriorities": {
+            "$ref": "#/components/schemas/Priorities"
+          }
+        },
+        "required": [
+          "outdoorSummer",
+          "outdoorWinter",
+          "transitionLow",
+          "transitionHigh",
+          "summerBase",
+          "winterBase",
+          "summerOutdoorRef",
+          "summerIndoorRef",
+          "winterOutdoorRef",
+          "winterIndoorRef",
+          "humidityRef",
+          "humidityCoefficient",
+          "outdoorCoefficient",
+          "indoorCoefficient",
+          "hysteresisC",
+          "minimumCycleSimSeconds",
+          "manualLeaseSeconds",
+          "sceneLeaseSeconds",
+          "sleepLeaseSeconds",
+          "lightOnLux",
+          "lightOffLux",
+          "dehumidifyOn",
+          "dehumidifyOff",
+          "absenceSimSeconds",
+          "summerMonths",
+          "winterMonths",
+          "rulePriorities"
+        ],
+        "title": "StrategyValues",
+        "type": "object"
+      },
       "ThermalAction": {
         "additionalProperties": false,
         "properties": {
@@ -28224,531 +29636,6 @@
           "message"
         ],
         "title": "FieldError",
-        "type": "object"
-      },
-      "Priorities": {
-        "additionalProperties": false,
-        "properties": {
-          "safety": {
-            "maximum": 100,
-            "minimum": 0,
-            "title": "Safety",
-            "type": "integer"
-          },
-          "comfort": {
-            "maximum": 100,
-            "minimum": 0,
-            "title": "Comfort",
-            "type": "integer"
-          },
-          "energy": {
-            "maximum": 100,
-            "minimum": 0,
-            "title": "Energy",
-            "type": "integer"
-          },
-          "convenience": {
-            "maximum": 100,
-            "minimum": 0,
-            "title": "Convenience",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "safety",
-          "comfort",
-          "energy",
-          "convenience"
-        ],
-        "title": "Priorities",
-        "type": "object"
-      },
-      "StrategyValues": {
-        "additionalProperties": false,
-        "properties": {
-          "outdoorSummer": {
-            "maximum": 45,
-            "minimum": -20,
-            "title": "Outdoorsummer",
-            "type": "number"
-          },
-          "outdoorWinter": {
-            "maximum": 45,
-            "minimum": -20,
-            "title": "Outdoorwinter",
-            "type": "number"
-          },
-          "transitionLow": {
-            "maximum": 32,
-            "minimum": 10,
-            "title": "Transitionlow",
-            "type": "number"
-          },
-          "transitionHigh": {
-            "maximum": 32,
-            "minimum": 10,
-            "title": "Transitionhigh",
-            "type": "number"
-          },
-          "summerBase": {
-            "maximum": 28,
-            "minimum": 24,
-            "title": "Summerbase",
-            "type": "number"
-          },
-          "winterBase": {
-            "maximum": 22,
-            "minimum": 18,
-            "title": "Winterbase",
-            "type": "number"
-          },
-          "summerOutdoorRef": {
-            "maximum": 50,
-            "minimum": 0,
-            "title": "Summeroutdoorref",
-            "type": "number"
-          },
-          "summerIndoorRef": {
-            "maximum": 40,
-            "minimum": 18,
-            "title": "Summerindoorref",
-            "type": "number"
-          },
-          "winterOutdoorRef": {
-            "maximum": 20,
-            "minimum": -20,
-            "title": "Winteroutdoorref",
-            "type": "number"
-          },
-          "winterIndoorRef": {
-            "maximum": 30,
-            "minimum": 10,
-            "title": "Winterindoorref",
-            "type": "number"
-          },
-          "humidityRef": {
-            "maximum": 90,
-            "minimum": 30,
-            "title": "Humidityref",
-            "type": "number"
-          },
-          "humidityCoefficient": {
-            "maximum": 2,
-            "minimum": 0,
-            "title": "Humiditycoefficient",
-            "type": "number"
-          },
-          "outdoorCoefficient": {
-            "maximum": 0.5,
-            "minimum": 0,
-            "title": "Outdoorcoefficient",
-            "type": "number"
-          },
-          "indoorCoefficient": {
-            "maximum": 0.5,
-            "minimum": 0,
-            "title": "Indoorcoefficient",
-            "type": "number"
-          },
-          "hysteresisC": {
-            "maximum": 3,
-            "minimum": 0.5,
-            "title": "Hysteresisc",
-            "type": "number"
-          },
-          "minimumCycleSimSeconds": {
-            "maximum": 600,
-            "minimum": 0,
-            "title": "Minimumcyclesimseconds",
-            "type": "number"
-          },
-          "manualLeaseSeconds": {
-            "maximum": 7200,
-            "minimum": 10,
-            "title": "Manualleaseseconds",
-            "type": "number"
-          },
-          "sceneLeaseSeconds": {
-            "maximum": 43200,
-            "minimum": 10,
-            "title": "Sceneleaseseconds",
-            "type": "number"
-          },
-          "sleepLeaseSeconds": {
-            "maximum": 43200,
-            "minimum": 10,
-            "title": "Sleepleaseseconds",
-            "type": "number"
-          },
-          "lightOnLux": {
-            "maximum": 100000,
-            "minimum": 0,
-            "title": "Lightonlux",
-            "type": "number"
-          },
-          "lightOffLux": {
-            "maximum": 100000,
-            "minimum": 0,
-            "title": "Lightofflux",
-            "type": "number"
-          },
-          "dehumidifyOn": {
-            "maximum": 100,
-            "minimum": 0,
-            "title": "Dehumidifyon",
-            "type": "number"
-          },
-          "dehumidifyOff": {
-            "maximum": 100,
-            "minimum": 0,
-            "title": "Dehumidifyoff",
-            "type": "number"
-          },
-          "absenceSimSeconds": {
-            "maximum": 3600,
-            "minimum": 10,
-            "title": "Absencesimseconds",
-            "type": "number"
-          },
-          "summerMonths": {
-            "items": {
-              "maximum": 12,
-              "minimum": 1,
-              "type": "integer"
-            },
-            "title": "Summermonths",
-            "type": "array"
-          },
-          "winterMonths": {
-            "items": {
-              "maximum": 12,
-              "minimum": 1,
-              "type": "integer"
-            },
-            "title": "Wintermonths",
-            "type": "array"
-          },
-          "rulePriorities": {
-            "$ref": "#/components/schemas/Priorities"
-          }
-        },
-        "required": [
-          "outdoorSummer",
-          "outdoorWinter",
-          "transitionLow",
-          "transitionHigh",
-          "summerBase",
-          "winterBase",
-          "summerOutdoorRef",
-          "summerIndoorRef",
-          "winterOutdoorRef",
-          "winterIndoorRef",
-          "humidityRef",
-          "humidityCoefficient",
-          "outdoorCoefficient",
-          "indoorCoefficient",
-          "hysteresisC",
-          "minimumCycleSimSeconds",
-          "manualLeaseSeconds",
-          "sceneLeaseSeconds",
-          "sleepLeaseSeconds",
-          "lightOnLux",
-          "lightOffLux",
-          "dehumidifyOn",
-          "dehumidifyOff",
-          "absenceSimSeconds",
-          "summerMonths",
-          "winterMonths",
-          "rulePriorities"
-        ],
-        "title": "StrategyValues",
-        "type": "object"
-      },
-      "Binding": {
-        "additionalProperties": false,
-        "properties": {
-          "roomId": {
-            "format": "uuid",
-            "title": "Roomid",
-            "type": "string"
-          },
-          "lights": {
-            "items": {
-              "$ref": "#/components/schemas/LightBinding"
-            },
-            "title": "Lights",
-            "type": "array"
-          },
-          "hvac": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/HvacBinding"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "sensors": {
-            "$ref": "#/components/schemas/Sensors"
-          },
-          "curtain": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/CurtainBinding"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "roomId",
-          "lights",
-          "hvac",
-          "sensors",
-          "curtain"
-        ],
-        "title": "Binding",
-        "type": "object"
-      },
-      "CurtainBinding": {
-        "additionalProperties": false,
-        "properties": {
-          "deviceId": {
-            "format": "uuid",
-            "title": "Deviceid",
-            "type": "string"
-          },
-          "positionKey": {
-            "title": "Positionkey",
-            "type": "string"
-          }
-        },
-        "required": [
-          "deviceId",
-          "positionKey"
-        ],
-        "title": "CurtainBinding",
-        "type": "object"
-      },
-      "HvacBinding": {
-        "additionalProperties": false,
-        "properties": {
-          "deviceId": {
-            "format": "uuid",
-            "title": "Deviceid",
-            "type": "string"
-          },
-          "powerKey": {
-            "title": "Powerkey",
-            "type": "string"
-          },
-          "modeKey": {
-            "title": "Modekey",
-            "type": "string"
-          },
-          "targetKey": {
-            "title": "Targetkey",
-            "type": "string"
-          },
-          "coolValue": {
-            "title": "Coolvalue",
-            "type": "string"
-          },
-          "heatValue": {
-            "title": "Heatvalue",
-            "type": "string"
-          },
-          "dryValue": {
-            "title": "Dryvalue",
-            "type": "string"
-          }
-        },
-        "required": [
-          "deviceId",
-          "powerKey",
-          "modeKey",
-          "targetKey",
-          "coolValue",
-          "heatValue",
-          "dryValue"
-        ],
-        "title": "HvacBinding",
-        "type": "object"
-      },
-      "LightBinding": {
-        "additionalProperties": false,
-        "properties": {
-          "deviceId": {
-            "format": "uuid",
-            "title": "Deviceid",
-            "type": "string"
-          },
-          "powerKey": {
-            "title": "Powerkey",
-            "type": "string"
-          }
-        },
-        "required": [
-          "deviceId",
-          "powerKey"
-        ],
-        "title": "LightBinding",
-        "type": "object"
-      },
-      "SensorBinding": {
-        "additionalProperties": false,
-        "properties": {
-          "deviceId": {
-            "format": "uuid",
-            "title": "Deviceid",
-            "type": "string"
-          },
-          "capability": {
-            "title": "Capability",
-            "type": "string"
-          }
-        },
-        "required": [
-          "deviceId",
-          "capability"
-        ],
-        "title": "SensorBinding",
-        "type": "object"
-      },
-      "Sensors": {
-        "additionalProperties": false,
-        "properties": {
-          "temperature": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/SensorBinding"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "humidity": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/SensorBinding"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "illuminance": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/SensorBinding"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "presence": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/SensorBinding"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "temperature",
-          "humidity",
-          "illuminance",
-          "presence"
-        ],
-        "title": "Sensors",
-        "type": "object"
-      },
-      "Clarification": {
-        "additionalProperties": false,
-        "properties": {
-          "parseId": {
-            "format": "uuid",
-            "title": "Parseid",
-            "type": "string"
-          },
-          "deviceIds": {
-            "items": {
-              "format": "uuid",
-              "type": "string"
-            },
-            "title": "Deviceids",
-            "type": "array"
-          }
-        },
-        "required": [
-          "parseId",
-          "deviceIds"
-        ],
-        "title": "Clarification",
-        "type": "object"
-      },
-      "Intent": {
-        "additionalProperties": false,
-        "properties": {
-          "room": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Room"
-          },
-          "device": {
-            "title": "Device",
-            "type": "string"
-          },
-          "action": {
-            "enum": [
-              "设置",
-              "执行场景"
-            ],
-            "title": "Action",
-            "type": "string"
-          },
-          "parameters": {
-            "additionalProperties": {
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "integer"
-                },
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "string"
-                }
-              ]
-            },
-            "title": "Parameters",
-            "type": "object"
-          }
-        },
-        "required": [
-          "room",
-          "device",
-          "action",
-          "parameters"
-        ],
-        "title": "Intent",
         "type": "object"
       }
     },

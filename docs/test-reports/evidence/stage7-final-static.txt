@@ -1,0 +1,5 @@
+ Container homeai-stage2-test-backend-run-74458254dba9 Creating 
+ Container homeai-stage2-test-backend-run-74458254dba9 Created 
+All checks passed!
+Layer check passed (AST only; responsibility review still required).
+HTTP/WS contracts match source.

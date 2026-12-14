@@ -25,15 +25,26 @@ def install_environment(app, runtime):
         return current().environment.latest()
 
     @app.get("/api/env/readings", response_model=Page[Reading])
-    def readings(roomId: UUID, metric: str, start: datetime | None = Query(None, alias="from"),
-                 end: datetime | None = Query(None, alias="to"), page: int = Query(1, ge=1), pageSize: int = Query(20, ge=1, le=100)):
+    def readings(
+        roomId: UUID,
+        metric: str,
+        start: datetime | None = Query(None, alias="from"),
+        end: datetime | None = Query(None, alias="to"),
+        page: int = Query(1, ge=1),
+        pageSize: int = Query(20, ge=1, le=100),
+    ):
         if metric not in {"temperature", "humidity", "illuminance", "presence", "outdoorTemperature"}:
             raise AppError(422, "VALIDATION_ERROR", "环境指标不存在")
         if (start and not start.tzinfo) or (end and not end.tzinfo) or (start and end and start > end):
             raise AppError(422, "VALIDATION_ERROR", "历史时间必须带时区且起点不晚于终点")
         with current().uow() as repo:
             items = repo.readings(str(roomId), metric, start, end)
-            return Page[Reading](items=items[(page-1)*pageSize:page*pageSize], total=len(items), page=page, pageSize=pageSize)
+            return Page[Reading](
+                items=items[(page - 1) * pageSize : page * pageSize],
+                total=len(items),
+                page=page,
+                pageSize=pageSize,
+            )
 
     @app.get("/api/simulator", response_model=Simulator)
     def simulator():
@@ -52,14 +63,33 @@ def install_environment(app, runtime):
         return demo().environment.inject(str(id), body, request.state.identity.user.id)
 
     @app.get("/api/decision-logs", response_model=Page[Decision])
-    def decisions(deviceId: UUID | None = None, start: datetime | None = Query(None, alias="from"),
-                  end: datetime | None = Query(None, alias="to"), page: int = Query(1, ge=1), pageSize: int = Query(20, ge=1, le=100)):
+    def decisions(
+        deviceId: UUID | None = None,
+        newestFirst: bool = False,
+        start: datetime | None = Query(None, alias="from"),
+        end: datetime | None = Query(None, alias="to"),
+        page: int = Query(1, ge=1),
+        pageSize: int = Query(20, ge=1, le=100),
+    ):
         if (start and not start.tzinfo) or (end and not end.tzinfo) or (start and end and start > end):
             raise AppError(422, "VALIDATION_ERROR", "决策时间范围无效")
         with current().uow() as repo:
-            items = [Decision(decisionId=row["decisionId"], requestId=row.get("requestId"), input=row,
-                matchedRules=["thermal_comfort"], candidates=[{"actions": row.get("actions", [])}],
-                admitted=[{"actions": row["actions"]}] if row.get("actions") else [],
-                suppressed=[] if row.get("actions") else [{"reason": row["reason"]}], configVersion=row["configVersion"])
-                for row in repo.decisions(str(deviceId) if deviceId else None, start, end)]
-            return Page[Decision](items=items[(page-1)*pageSize:page*pageSize], total=len(items), page=page, pageSize=pageSize)
+            rows = repo.decisions(str(deviceId) if deviceId else None, start, end)
+            if newestFirst:
+                rows.reverse()
+            items = [
+                Decision(
+                    decisionId=row["decisionId"],
+                    requestId=row.get("requestId"),
+                    input=row,
+                    matchedRules=row.get("matchedRules", ["thermal_comfort"]),
+                    candidates=row.get("candidates", [{"actions": row.get("actions", [])}]),
+                    admitted=row.get("admitted", [{"actions": row["actions"]}] if row.get("actions") else []),
+                    suppressed=row.get(
+                        "suppressed", [] if row.get("actions") else [{"reason": row["reason"]}]
+                    ),
+                    configVersion=row["configVersion"],
+                )
+                for row in rows[(page - 1) * pageSize : page * pageSize]
+            ]
+            return Page[Decision](items=items, total=len(rows), page=page, pageSize=pageSize)

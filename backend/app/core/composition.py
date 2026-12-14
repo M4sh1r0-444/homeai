@@ -15,8 +15,11 @@ from app.services.catalog.types import TypeService
 from app.services.control.commands import CommandController
 from app.services.device.environment import integrate
 from app.services.device.virtual import VirtualGateway
+from app.services.strategy.configuration import ConfigurationStrategy
 from app.services.strategy.environment import EnvironmentStrategy
 from app.services.strategy.manual import ManualStrategy
+from app.services.strategy.nl import Assistant
+from app.services.strategy.provider import ModelParser
 from app.services.strategy.scenes import SceneStrategy
 
 
@@ -33,6 +36,9 @@ def build():
     runtime.imports = ImportService(uow, runtime.floorplan, bus)
     runtime.environment = EnvironmentStrategy(uow, control, bus, integrate)
     runtime.scenes = SceneStrategy(uow, control, runtime.environment, bus)
+    provider = ModelParser(*(os.getenv(name, "").strip() for name in ("NL_MODEL_URL", "NL_MODEL_KEY", "NL_MODEL_NAME")))
+    runtime.assistant = Assistant(uow, strategy, runtime.scenes, provider)
+    runtime.configuration = ConfigurationStrategy(uow, bus)
     app = create_app(settings, AuthService(unit_of_work(engine)), lambda: readiness(engine) and control.ready, runtime)
     app.state.engine = engine
     app.state.runtime = runtime

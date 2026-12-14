@@ -1,0 +1,24 @@
+ Container homeai-stage2-test-backend-run-a23f301baab4 Creating 
+ Container homeai-stage2-test-backend-run-a23f301baab4 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.5, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_nl.py::test_keyword_ack_concurrent_replay_and_manual_takeover PASSED [ 16%]
+tests/test_nl.py::test_limits_aliases_readonly_injection_and_quota PASSED [ 33%]
+tests/test_nl.py::test_clarify_same_name_no_default_no_candidate_substitution PASSED [ 50%]
+tests/test_nl.py::test_cancel_expiry_tamper_cross_account_and_recheck PASSED [ 66%]
+tests/test_nl.py::test_multi_atomic_rollback_then_partial_failure PASSED [ 83%]
+tests/test_nl.py::test_scene_risk_away_rechecked_and_execution_progress PASSED [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: cache_dir
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 6 passed, 1 warning in 19.00s =========================

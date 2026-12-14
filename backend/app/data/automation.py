@@ -2,7 +2,7 @@
 
 import json
 from copy import deepcopy
-from datetime import UTC
+from datetime import UTC, datetime
 from uuid import uuid4
 
 from sqlalchemy import select
@@ -15,6 +15,16 @@ from app.models.planned import Reading
 
 
 class AutomationRepository:
+    def invalidate_automation(self, device_ids, reason):
+        """Persist caller-selected invalidation; this operation makes no policy decisions."""
+        for device_id in sorted(set(device_ids)):
+            device = self.device(device_id, lock=True)
+            self.advance_fences(device_id, [c.key for c in self.device_type(str(device.deviceTypeId)).capabilities if c.writable])
+        for key, controller in self.documents("controller:"):
+            if controller["deviceId"] in device_ids and controller["status"] == "active":
+                controller.update(status="stopped", reason=reason)
+                self.put_document(key, controller)
+
     def document(self, key, lock=False):
         row = self.row(AutomationDocumentRow, key, lock)
         return {**deepcopy(row.data), "version": row.version} if row else None
@@ -77,7 +87,8 @@ class AutomationRepository:
         )
 
     def write_lease(self, device_id, source, owner_id, expires_at):
-        row = self.row(LeaseRow, device_id)
+        # The device is already locked. Use the current lease, not a pre-lock snapshot.
+        row = self.db.get(LeaseRow, device_id, with_for_update=True, populate_existing=True)
         if source is None:
             if row:
                 self.db.delete(row)
@@ -134,7 +145,9 @@ class AutomationRepository:
             json.dumps(
                 {
                     k: explanation.get(k)
-                    for k in ("reason", "Tset", "season", "actions", "configVersion", "ownerId")
+                    for k in ("reason", "Tset", "season", "actions", "configVersion", "ownerId",
+                              "matchedRules", "candidates", "admitted", "suppressed", "inputValidity", "lease",
+                              "bindingVersion", "groupId")
                 }
             )
         )
@@ -161,9 +174,10 @@ class AutomationRepository:
                 continue
             if device_id and data.get("deviceId") != device_id:
                 continue
-            if start and data["realTime"] < start.isoformat():
+            instant = datetime.fromisoformat(data["realTime"])
+            if start and instant < start:
                 continue
-            if end and data["realTime"] > end.isoformat():
+            if end and instant > end:
                 continue
             values.append({"decisionId": row.id, **data})
         return sorted(values, key=lambda item: (item["realTime"], item["decisionId"]))

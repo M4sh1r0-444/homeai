@@ -125,7 +125,7 @@ class SqlHomeRepository(SpaceRepository, CatalogRepository, ImportRepository, Au
     def event(self, request_id, kind, now):
         self.db.add(CommandEventRow(id=str(uuid4()), request_id=request_id, kind=kind, at=naive(now)))
 
-    def add_command(self, device, request, user_id, payload_hash, now, expires_at):
+    def add_command(self, device, request, user_id, payload_hash, now, expires_at, source="manual"):
         device_id, request_id = str(device.id), str(request.requestId)
         fence = self.row(FenceRow, (device_id, request.capability))
         if not fence:
@@ -133,10 +133,10 @@ class SqlHomeRepository(SpaceRepository, CatalogRepository, ImportRepository, Au
             self.db.add(fence)
         fence.value += 1
         row = CommandRow(request_id=request_id, device_id=device_id, user_id=user_id, payload_hash=payload_hash,
-                         capability=request.capability, value={"value": request.value}, source="manual", status="pending",
+                         capability=request.capability, value={"value": request.value}, source=source, status="pending",
                          attempts=0, version=1, fence=fence.value, created_at=naive(now))
         self.db.add(row)
-        lease = self.row(LeaseRow, device_id)
+        lease = self.db.get(LeaseRow, device_id, with_for_update=True, populate_existing=True)
         if not lease:
             lease = LeaseRow(device_id=device_id, source="manual", owner_id=request_id, expires_at=naive(expires_at))
             self.db.add(lease)
@@ -145,7 +145,7 @@ class SqlHomeRepository(SpaceRepository, CatalogRepository, ImportRepository, Au
         current = self.row(DeviceRow, device_id)
         current.state_version += 1
         current.updated_at = naive(now)
-        self.db.add(DecisionRow(id=str(uuid4()), request_id=request_id, explanation="manual: permission/capability/online validated"))
+        self.db.add(DecisionRow(id=str(uuid4()), request_id=request_id, explanation=f"{source}: permission/capability/online validated"))
         self.db.flush()
         self.event(request_id, "accepted", now)
         return command_dto(row)
@@ -247,12 +247,13 @@ class SqlHomeRepository(SpaceRepository, CatalogRepository, ImportRepository, Au
     def expire_leases(self, now):
         ids = list(self.db.scalars(select(LeaseRow.device_id).where(LeaseRow.expires_at <= naive(now))))
         changed = []
-        for key in ids:
-            self.device(key, lock=True)
-            lease = self.row(LeaseRow, key)
+        for key in sorted(ids):
+            # The candidate SELECT established a REPEATABLE READ snapshot. A newer
+            # takeover may have committed before we acquired this device lock.
+            row = self.row(DeviceRow, key, lock=True)
+            lease = self.db.get(LeaseRow, key, with_for_update=True, populate_existing=True)
             if lease and lease.expires_at <= naive(now):
                 self.db.delete(lease)
-                row = self.row(DeviceRow, key)
                 row.state_version += 1
                 row.updated_at = naive(now)
                 self.db.flush()

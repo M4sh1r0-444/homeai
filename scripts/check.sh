@@ -13,4 +13,4 @@ else
 fi
 MSYS_NO_PATHCONV=1 docker compose --env-file "$ENV_FILE" run --rm --no-deps --volume "$contracts_mount" backend sh -c 'ruff check . && python scripts/check_layers.py && python -m scripts.export_contracts --output /contracts --check && python -m scripts.migrate && python -m pytest -q --tb=short'
 echo 'Lint, layer checks, MySQL backend tests and frontend lint/build passed.'
-echo 'Restart test services before E2E (npm run test:e2e). Stage 5 environment/thermal/scenes are implemented; full E1 and E3 remain future tasks.'
+echo 'Restart test services before E2E (npm run test:e2e). Stage 6 E1 suite available via npm run test:e2e -- arbitration.spec.js.'

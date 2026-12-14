@@ -2,7 +2,7 @@
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import AwareDatetime, Field, create_model
+from pydantic import AwareDatetime, Field, StrictInt, create_model
 
 from app.models.home import (
     DTO,
@@ -217,16 +217,16 @@ _ranges = {
 
 
 class Priorities(DTO):
-    safety: int = Field(ge=0, le=100)
-    comfort: int = Field(ge=0, le=100)
-    energy: int = Field(ge=0, le=100)
-    convenience: int = Field(ge=0, le=100)
+    safety: StrictInt = Field(ge=0, le=100)
+    comfort: StrictInt = Field(ge=0, le=100)
+    energy: StrictInt = Field(ge=0, le=100)
+    convenience: StrictInt = Field(ge=0, le=100)
 
 
 StrategyValues = create_model("StrategyValues", __base__=DTO,
     **{key: (Annotated[Number, Field(ge=low, le=high)], ...) for key, (low, high) in _ranges.items()},
-    summerMonths=(list[Annotated[int, Field(ge=1, le=12)]], ...),
-    winterMonths=(list[Annotated[int, Field(ge=1, le=12)]], ...), rulePriorities=(Priorities, ...))
+    summerMonths=(list[Annotated[StrictInt, Field(ge=1, le=12)]], ...),
+    winterMonths=(list[Annotated[StrictInt, Field(ge=1, le=12)]], ...), rulePriorities=(Priorities, ...))
 
 
 class SettingsWrite(Version):
@@ -282,6 +282,7 @@ class Binding(DTO):
 class Bindings(DTO):
     version: int
     rooms: list[Binding]
+    issues: list[dict[str, str]] = Field(default_factory=list)
 
 
 class BindingsWrite(Version):
@@ -326,7 +327,7 @@ class Simulator(DTO):
 
 class Clarification(DTO):
     parseId: UUID
-    deviceIds: list[UUID]
+    deviceIds: list[UUID] = Field(min_length=1, max_length=20)
 
 
 class NLParse(RequestId):
@@ -342,7 +343,21 @@ class Intent(DTO):
     parameters: dict[str, Value]
 
 
+class PreviewAction(DTO):
+    deviceId: UUID
+    room: str | None
+    device: Name
+    capability: str
+    label: str
+    value: Value | None
+    unit: str | None
+    delaySeconds: int = 0
+
+
 class NLPreview(DTO):
+    actions: list[PreviewAction]
+    clarificationIndex: int | None = None
+    fallbackReason: str | None = None
     parseId: UUID
     status: Literal["ready", "needs_clarification", "needs_confirmation", "rejected"]
     parser: Literal["llm", "keyword"]
@@ -358,12 +373,17 @@ class NLExecute(RequestId):
     confirmationId: UUID | None
 
 
+class NLCancel(RequestId):
+    parseId: UUID
+
+
 class NLAccepted(DTO):
     executionId: UUID
     commandRequestIds: list[UUID]
 
 
 class NLExecution(NLAccepted):
+    scene: Execution | None = None
     commands: list[Command]
 
 

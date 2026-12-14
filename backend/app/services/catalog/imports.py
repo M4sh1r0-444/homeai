@@ -47,6 +47,7 @@ class ImportService:
             return result
 
     def prepare(self, repo, expected, payload, user_id):
+        repo.document("simulator", lock=True)
         before = repo.floorplan_lock()
         if before.version != expected:
             raise AppError(409, "VERSION_CONFLICT", "空间已有新版本，请重新预览", {"currentVersion": before.version})

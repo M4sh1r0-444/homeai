@@ -72,6 +72,7 @@ operation("POST", "/simulator/profile", SimulationProfile, p.Simulator, task="T1
 operation("POST", "/simulator/rooms/{id}/reading", ReadingInjection, p.Environment, task="T11", permission="admin")
 operation("POST", "/simulator/devices/{id}/fault", h.FaultRequest, h.FaultState, task="T05", permission="admin")
 operation("POST", "/nl/parse", p.NLParse, p.NLPreview, task="T14")
+operation("POST", "/nl/cancel", p.NLCancel, None, 204, "T14")
 operation("POST", "/nl/execute", p.NLExecute, p.NLAccepted, 202, "T14")
 operation("GET", "/nl/executions/{id}", None, p.NLExecution, task="T14")
 
@@ -177,6 +178,8 @@ def install_openapi(app):
                 elif path.endswith("/state-logs") or path in {"/api/decision-logs", "/api/env/readings"}:
                     filters = [("from", "string", "date-time"), ("to", "string", "date-time")]
                     filters += [("capability", "string", None)] if path.endswith("/state-logs") else [("deviceId", "string", "uuid")] if path.endswith("decision-logs") else [("roomId", "string", "uuid"), ("metric", "string", None)]
+                    if path == "/api/decision-logs":
+                        filters.append(("newestFirst", "boolean", None))
                 elif path == "/api/scene-executions":
                     filters = [("sceneId", "string", "uuid")]
                 item["parameters"] += [{"name": name, "in": "query", "schema": {"type": kind, **({"format": fmt} if fmt else {})}} for name, kind, fmt in filters]

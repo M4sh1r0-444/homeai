@@ -1,0 +1,21 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test arbitration.spec.js --max-failures=1
+
+
+Running 4 tests using 1 worker
+
+(node:61648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chrome-1366] › tests\arbitration.spec.js:4:1 › T13 设置绑定、睡眠保护、手动倒计时、恢复自动与到期 (24.6s)
+(node:72136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chrome-1920] › tests\arbitration.spec.js:4:1 › T13 设置绑定、睡眠保护、手动倒计时、恢复自动与到期 (24.5s)
+(node:70596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [msedge-1366] › tests\arbitration.spec.js:4:1 › T13 设置绑定、睡眠保护、手动倒计时、恢复自动与到期 (24.1s)
+(node:65604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 [msedge-1920] › tests\arbitration.spec.js:4:1 › T13 设置绑定、睡眠保护、手动倒计时、恢复自动与到期 (23.7s)
+
+  4 passed (1.7m)
