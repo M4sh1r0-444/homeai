@@ -22,7 +22,7 @@ test('环境仿真、暂停、倍速、无效读数与恢复',async({page,browse
   await expect(page.getByTestId('env-presence')).toContainText('有效');
   await page.getByLabel('趋势指标',{exact:true}).selectOption('temperature');
   await expect(page.getByRole('img',{name:'环境真实历史曲线'})).toBeVisible({timeout:12000});
-  await page.screenshot({path:`../docs/test-reports/evidence/t11-${info.project.name}.png`,fullPage:true});
+  await page.screenshot({path:`../docs/test-reports/evidence/${process.env.E2E_EVIDENCE_PREFIX||''}t11-${info.project.name}.png`,fullPage:true});
   await page.getByRole('button',{name:'暂停仿真',exact:true}).click();
   await expect(page.getByRole('button',{name:'继续仿真',exact:true})).toBeVisible();
   const stamp=await page.getByTestId('simulation-time').textContent();

@@ -1,0 +1,2 @@
+配置校验通过；目标项目=homeai-s8-test，数据库=homeai_s8_test
+拒绝操作，仅限本机独立 development、DEMO_MODE=true、*-demo 和 *_demo

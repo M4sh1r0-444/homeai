@@ -1,6 +1,7 @@
 """Real SIGKILL test, isolated Compose test project only. No reset or secret output."""
 import argparse
 import http.cookiejar
+import os
 import json
 import subprocess
 import sys
@@ -113,7 +114,7 @@ try:
               'beforeVersion': before['stateVersion'], 'afterVersion': after['stateVersion'],
               'beforePhysical': before_physical, 'afterPhysical': after_physical,
               'sameRequestReplayNoEffect': True, 'exitCode': 0}
-    (evidence / 't05-restart.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (evidence / (os.getenv('E2E_EVIDENCE_PREFIX', '')+'t05-restart.json')).write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result, ensure_ascii=False, indent=2))
 finally:
-    (evidence / 't05-restart-commands.json').write_text(json.dumps(log, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (evidence / (os.getenv('E2E_EVIDENCE_PREFIX', '')+'t05-restart-commands.json')).write_text(json.dumps(log, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

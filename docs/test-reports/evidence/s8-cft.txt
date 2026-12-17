@@ -1,0 +1,6 @@
+url=https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.59/win64/chrome-win64.zip
+md5Base64=Zptj2966A4t5mJQKBWECvQ==
+version=159.0.8154.59
+zipSha256=
+111C3B64DDE36B711AF2B676D7A36ED224F7DE9CCE7F59690B272E5809B7716D
+Authenticode=NotSigned

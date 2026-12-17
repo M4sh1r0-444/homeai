@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-15T00:00:00+08:00",
+  "document": {
+    "widthCm": 800,
+    "heightCm": 600,
+    "rooms": [],
+    "walls": [],
+    "objects": [
+      {
+        "id": "9fa6994e-71d3-4539-b289-6eb75db23657",
+        "typeCode": "sofa",
+        "name": "验收导入正常项",
+        "xCm": 580,
+        "yCm": 445,
+        "widthCm": 120,
+        "depthCm": 60,
+        "heightCm": 85,
+        "rotationDeg": 0,
+        "attributes": {
+          "material": "fabric"
+        }
+      },
+      {
+        "id": "d3bceaa0-c616-47eb-9a2f-5b94a0c3e4d4",
+        "typeCode": "sofa",
+        "name": "验收导入越界项",
+        "xCm": 0,
+        "yCm": 190,
+        "widthCm": 120,
+        "depthCm": 60,
+        "heightCm": 85,
+        "rotationDeg": 0,
+        "attributes": {
+          "material": "fabric"
+        }
+      }
+    ],
+    "furnitureTypes": [
+      {
+        "code": "sofa",
+        "name": "沙发",
+        "category": "furniture",
+        "defaultWidthCm": 180,
+        "defaultDepthCm": 80,
+        "defaultHeightCm": 85,
+        "deviceTypeCode": null,
+        "iconKey": "sofa",
+        "imagePath": "/assets/sofa.svg",
+        "attributeDefinitions": [
+          {
+            "key": "material",
+            "label": "材质",
+            "dataType": "enum",
+            "writable": true,
+            "defaultValue": "fabric",
+            "options": [
+              "fabric",
+              "wood",
+              "leather"
+            ]
+          }
+        ]
+      }
+    ],
+    "deviceTypes": []
+  }
+}

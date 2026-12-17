@@ -1,0 +1,60 @@
+{
+  ".env.capture": {
+    "mysql": "8.0.44",
+    "python": "3.12.5",
+    "database": "homeai_capture_demo",
+    "version": 7,
+    "spaceHash": "01dbcba81cf1a730cf33aeec27448d8237c89330a64886ff64a40ea4e4d4415a",
+    "users": 2,
+    "templates": 9,
+    "history": 3601,
+    "commands": 62,
+    "audits": 16,
+    "decisions": 86,
+    "active": 7,
+    "logBytes": 205242,
+    "exportBytes": 7227,
+    "settingsKeys": 27,
+    "logHits": false,
+    "settingsHits": false,
+    "exportHits": false,
+    "rooms": 1,
+    "scenes": 3,
+    "bindings": 1
+  },
+  ".env.stage8.test": {
+    "mysql": "8.0.44",
+    "python": "3.12.5",
+    "database": "homeai_s8_test",
+    "version": 144,
+    "spaceHash": "e5cf0a6e19604cc51ed803719356849d9eb48e2ccda04af4efbad90e3e198459",
+    "users": 171,
+    "templates": 16,
+    "history": 388,
+    "commands": 328,
+    "audits": 1141,
+    "decisions": 472,
+    "active": 9,
+    "logBytes": 110339,
+    "exportBytes": 6773,
+    "settingsKeys": 27,
+    "logHits": false,
+    "settingsHits": false,
+    "exportHits": false,
+    "rooms": 1,
+    "scenes": 24,
+    "bindings": 1
+  },
+  "worktree": {
+    "files": 718,
+    "hits": [],
+    "env": [
+      ".env.example"
+    ]
+  },
+  "history": {
+    "bfd655ee93a81687eb6162780f2f62b50aebf206": false,
+    "f0b916d1c8075a36bb1e9fb81c1b62713251b222": false,
+    "a001f6be6b23371395838a6bbde7f31c6d6bc1da": false
+  }
+}

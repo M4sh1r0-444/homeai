@@ -1,0 +1,26 @@
+配置校验通过；目标项目=homeai-capture-demo，数据库=homeai_capture_demo
+本机演示目标 homeai-capture-demo/homeai_capture_demo/full  http://localhost:8097
+将暂停前后端，替换全部当前空间、场景、绑定、策略和模拟输入，归档旧设备，取消未发送动作。
+保留账号、类型库和历史。未保存编辑会丢失，无法撤销。请先备份并关闭页面。
+ Container homeai-capture-demo-frontend-1 Stopping 
+ Container homeai-capture-demo-frontend-1 Stopped 
+ Container homeai-capture-demo-backend-1 Stopping 
+ Container homeai-capture-demo-backend-1 Stopped 
+ Container homeai-capture-demo-backend-run-d992a87a90cd Creating 
+ Container homeai-capture-demo-backend-run-d992a87a90cd Created 
+如确认请输入 homeai-capture-demo/homeai_capture_demo/full 并回车，其他输入退出 > {"profile": "full", "version": 2, "objects": 8, "devices": 7, "archived": 0, "scenes": 3, "templates": 9}
+ Container homeai-capture-demo-mysql-1 Running 
+ Container homeai-capture-demo-mysql-1 Waiting 
+ Container homeai-capture-demo-mysql-1 Healthy 
+ Container homeai-capture-demo-backend-1 Starting 
+ Container homeai-capture-demo-backend-1 Started 
+ Container homeai-capture-demo-backend-1 Waiting 
+ Container homeai-capture-demo-backend-1 Healthy 
+ Container homeai-capture-demo-frontend-1 Starting 
+ Container homeai-capture-demo-frontend-1 Started 
+ Container homeai-capture-demo-mysql-1 Waiting 
+ Container homeai-capture-demo-backend-1 Waiting 
+ Container homeai-capture-demo-frontend-1 Waiting 
+ Container homeai-capture-demo-backend-1 Healthy 
+ Container homeai-capture-demo-mysql-1 Healthy 
+ Container homeai-capture-demo-frontend-1 Healthy 

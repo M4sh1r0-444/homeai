@@ -1,0 +1,154 @@
+配置校验通过；目标项目=homeai-s8-test，数据库=homeai_s8_test
+ Network homeai-s8-test_default Creating 
+ Volume homeai-s8-test_mysql_data Creating 
+ Network homeai-s8-test_default Creating 
+ Volume homeai-s8-test_mysql_data Creating 
+ Volume homeai-s8-test_mysql_data Created 
+ Volume homeai-s8-test_mysql_data Created 
+ Network homeai-s8-test_default Created 
+ Network homeai-s8-test_default Created 
+ Container homeai-s8-test-mysql-1 Creating 
+ Container homeai-s8-test-mysql-1 Created 
+ Container homeai-s8-test-mysql-1 Starting 
+ Container homeai-s8-test-mysql-1 Started 
+ Container homeai-s8-test-mysql-1 Waiting 
+ Container homeai-s8-test-mysql-1 Healthy 
+ Image homeai-s8-test-backend Building 
+ Image homeai-s8-test-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 937B 0.0s done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 775B done
+#2 DONE 0.0s
+
+#3 [frontend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 428B done
+#3 DONE 0.0s
+
+#4 [backend internal] load metadata for docker.io/library/python:3.12.5-slim@sha256:c24c34b502635f1f7c4e99dc09a2cbd85d480b7dcfd077198c6b5af138906390
+#4 DONE 0.1s
+
+#5 [frontend internal] load metadata for docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+#5 DONE 0.1s
+
+#6 [frontend internal] load metadata for docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85
+#6 DONE 0.1s
+
+#7 [backend internal] load .dockerignore
+#7 transferring context: 90B done
+#7 DONE 0.1s
+
+#8 [frontend internal] load .dockerignore
+#8 transferring context: 89B done
+#8 DONE 0.1s
+
+#9 [backend internal] load build context
+#9 DONE 0.0s
+
+#10 [frontend internal] load build context
+#10 DONE 0.0s
+
+#11 [backend 1/6] FROM docker.io/library/python:3.12.5-slim@sha256:c24c34b502635f1f7c4e99dc09a2cbd85d480b7dcfd077198c6b5af138906390
+#11 resolve docker.io/library/python:3.12.5-slim@sha256:c24c34b502635f1f7c4e99dc09a2cbd85d480b7dcfd077198c6b5af138906390 0.1s done
+#11 DONE 0.1s
+
+#12 [frontend build 1/6] FROM docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85
+#12 resolve docker.io/library/node:22.23.2-alpine@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85 0.1s done
+#12 DONE 0.1s
+
+#13 [frontend stage-1 1/3] FROM docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+#13 resolve docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 0.1s done
+#13 DONE 0.1s
+
+#9 [backend internal] load build context
+#9 transferring context: 6.01kB 0.0s done
+#9 DONE 0.1s
+
+#14 [backend 2/6] WORKDIR /app
+#14 CACHED
+
+#15 [backend 3/6] COPY requirements.lock .
+#15 CACHED
+
+#16 [backend 4/6] RUN pip install --no-cache-dir --require-hashes -r requirements.lock && pip check
+#16 CACHED
+
+#17 [backend 5/6] COPY . .
+#17 CACHED
+
+#10 [frontend internal] load build context
+#10 transferring context: 3.51kB 0.0s done
+#10 DONE 0.0s
+
+#18 [backend 6/6] RUN groupadd --gid 10001 homeai && useradd --uid 10001 --gid homeai --no-create-home homeai
+#18 CACHED
+
+#19 [backend] exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:42efdc9db0408696247351122e8642b454918b09b490cfc06122d730ec96e9f7
+#19 ...
+
+#20 [frontend stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#20 CACHED
+
+#21 [frontend build 4/6] RUN npm ci
+#21 CACHED
+
+#22 [frontend build 5/6] COPY . .
+#22 CACHED
+
+#23 [frontend build 2/6] WORKDIR /app
+#23 CACHED
+
+#24 [frontend build 3/6] COPY package*.json ./
+#24 CACHED
+
+#25 [frontend build 6/6] RUN npm run lint && npm run build
+#25 CACHED
+
+#26 [frontend stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#26 CACHED
+
+#19 [backend] exporting to image
+#19 exporting manifest sha256:42efdc9db0408696247351122e8642b454918b09b490cfc06122d730ec96e9f7 0.1s done
+#19 exporting config sha256:363c6612f85490688ea0196750b5cad74dc178a1b101f51e900313a88fc1564b
+#19 exporting config sha256:363c6612f85490688ea0196750b5cad74dc178a1b101f51e900313a88fc1564b 0.1s done
+#19 exporting attestation manifest sha256:35f57f237f6de6be411858b2971d1ed2e40c4e9c2741fb605102604868019e62
+#19 exporting attestation manifest sha256:35f57f237f6de6be411858b2971d1ed2e40c4e9c2741fb605102604868019e62 0.1s done
+#19 exporting manifest list sha256:3387e336ca81cb9678a839e130d862965e6d69b9e10280f310b7fdd02f6c2354
+#19 exporting manifest list sha256:3387e336ca81cb9678a839e130d862965e6d69b9e10280f310b7fdd02f6c2354 0.1s done
+#19 naming to docker.io/library/homeai-s8-test-backend:latest
+#19 naming to docker.io/library/homeai-s8-test-backend:latest 0.0s done
+#19 unpacking to docker.io/library/homeai-s8-test-backend:latest 0.0s done
+#19 DONE 0.7s
+
+#27 [frontend] exporting to image
+#27 exporting layers done
+#27 exporting manifest sha256:f47798e1368ce7c78d890cfc98bf0016aaf696f6803b4008c5dcd6f929cc64e1 0.1s done
+#27 exporting config sha256:d634e42208044f5b236844915342634c9df31df8f7950c320e1dad87b9387161 0.1s done
+#27 exporting attestation manifest sha256:618ece42ef793efa43a21b90b9a5aa3e90bc4774736614a9584acfaf2dda204f 0.1s done
+#27 exporting manifest list sha256:d26962e50a99060bace484bd4b9d6f23d658e5f8ed055f5759f2636a0fdedef8 0.1s done
+#27 naming to docker.io/library/homeai-s8-test-frontend:latest 0.0s done
+#27 unpacking to docker.io/library/homeai-s8-test-frontend:latest 0.0s done
+#27 DONE 0.5s
+
+#28 [backend] resolving provenance for metadata file
+#28 DONE 0.0s
+
+#29 [frontend] resolving provenance for metadata file
+#29 DONE 0.0s
+ Image homeai-s8-test-backend Built 
+ Image homeai-s8-test-frontend Built 
+ Container homeai-s8-test-backend-run-b1ad5c22bb30 Creating 
+ Container homeai-s8-test-backend-run-b1ad5c22bb30 Created 
+All checks passed!
+Layer check passed (AST only; responsibility review still required).
+HTTP/WS contracts match source.
+Migration complete (no data reset).
+........................................................................ [ 55%]
+..........................................................               [100%]
+130 passed in 220.41s (0:03:40)
+lint、层检查、MySQL 后端测试及前端 lint/build 已通过。
+端到端需重新启动测试服务后运行 npm run test:e2e；第六阶段 E1 专项可运行 npm run test:e2e -- arbitration.spec.js。

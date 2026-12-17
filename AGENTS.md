@@ -17,6 +17,8 @@
 
 ## 当前状态与默认决策
 
+- 2026-12-14 第八阶段记录。T00～T14 已验收，T02 为授权占位。T15 缺真实模型，T16 的 A27 和 T17 前置验收均阻塞。按课程条件 33/35 通过，另有 N02 本机达标但未测跨机局域网。交付材料含实录和 PPT，仍需真实贡献与评审、成员讲解及计时彩排。见 docs/04、docs/test-reports/T16.md、T17.md、docs/交付/README.md。两份模拟互评只作草稿。以下为历史记录。
+
 - 2026-12-14 第七阶段进度：T00～T14 已验收，T15 阻塞于真实模型接口未配置，T16～T17 待开始。本轮止于 T15。模型传输模拟、关键词降级与真实虚拟设备控制有独立证据，E3 整体尚未验收。见 docs/04、docs/test-reports/T14.md 和 T15.md。两份组员互评均为根据组员分工生成的模拟互评草稿，不能用作正式评审。以下记录保留为历史。
 
 - 2026-12-14 第六阶段进度：T00～T13已验收，T14～T17待开始。本轮只完成 T13，止于第六阶段。证据见 docs/04 和 docs/test-reports/T13.md。docs/reviews/T13-组员互评.md 是根据组员分工生成的模拟互评草稿，不代表正式评审。以下各阶段状态保留为历史。
@@ -64,7 +66,7 @@ docs/{contracts,reviews,test-reports,diagrams}/
 
 更改后运行与风险匹配的检查：纯文档检查链接与口径；算法检查边界；API 检查校验、鉴权和事务；控制检查故障与幂等；页面检查真实后端流程。没有环境时记录准确阻塞，不把未运行写成通过。不要用与实现逐行同构的测试充数。
 
-## 待实现的统一命令
+## 统一命令与原始契约
 
 T01 必须创建并在 README 实测记录以下入口；创建前先检查存在性，不能盲跑不存在的文件。
 
@@ -73,7 +75,7 @@ T01 必须创建并在 README 实测记录以下入口；创建前先检查存�
 | `docker compose up --build -d` | 启动 MySQL、后端、前端；健康检查及迁移完成后可用 |
 | `./start.ps1` / `bash ./start.sh` | 与 Compose 等价的一键入口；不清库 |
 | `./scripts/check.ps1` / `bash ./scripts/check.sh` | lint、层检查、后端测试、前端构建；任一失败返回非零 |
-| `./scripts/demo.ps1 -Profile full` / `bash ./scripts/demo.sh full` | 导入完整演示数据；只允许演示环境，重置前显示目标并要求交互确认 |
+| `./scripts/demo.ps1 -Profile full` / `bash ./scripts/demo.sh full` | 导入完整演示数据；默认独立 .env.demo，只允许演示环境，重置前显示目标并要求交互确认 |
 | `./scripts/demo.ps1 -Profile blank` / `bash ./scripts/demo.sh blank` | 空白空间，保留账号与类型库；同上 |
 | `python backend/scripts/check_layers.py` | 静态依赖检查；默认只读 |
 | `cd backend` 后 `python -m pytest` | 后端领域、契约、集成测试 |

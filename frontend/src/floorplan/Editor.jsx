@@ -21,7 +21,7 @@ export function Editor() {
     if(tool!=='select')return;
     event.stopPropagation();space.select(group,item.id);
     if(!admin||event.button!==0)return;
-    drag.current={group,item,origin:point(event)};svg.current.setPointerCapture(event.pointerId);
+    drag.current={group,item,origin:point(event),client:{x:event.clientX,y:event.clientY}};svg.current.setPointerCapture(event.pointerId);
   }
   function canvasDown(event){
     if(event.button!==0)return;
@@ -46,7 +46,8 @@ export function Editor() {
   }
   function finish(event){
     const current=drag.current;if(!current)return;
-    if(!current.pan){const{group,item,origin}=current,at=snapPoint(point(event),document),dx=at.xCm-origin.xCm,dy=at.yCm-origin.yCm;
+    // A selection must not move an off-grid object or dirty the draft.
+    if(!current.pan && Math.hypot(event.clientX-current.client.x,event.clientY-current.client.y)>2){const{group,item,origin}=current,at=snapPoint(point(event),document),dx=at.xCm-origin.xCm,dy=at.yCm-origin.yCm;
       if(Math.abs(dx)+Math.abs(dy)>2){
         if(group==='walls')space.update(group,item.id,{start:{xCm:item.start.xCm+dx,yCm:item.start.yCm+dy},end:{xCm:item.end.xCm+dx,yCm:item.end.yCm+dy}});
         else space.move(group,item.id,item.xCm+dx,item.yCm+dy);

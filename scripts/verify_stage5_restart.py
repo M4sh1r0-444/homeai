@@ -1,5 +1,6 @@
 """SIGKILL + 75-second downtime. Only .env.test's explicit isolated project is permitted."""
 import http.cookiejar as cookiejar
+import os
 import json
 import subprocess
 import sys
@@ -12,7 +13,7 @@ from uuid import uuid4
 
 def main():
     root=Path(__file__).resolve().parents[1]
-    env_path=root/'.env.test'
+    env_path=root/os.getenv('E2E_ENV_FILE', '.env.test')
     validation=subprocess.run([sys.executable,'-X','utf8',str(root/'scripts/validate_env.py'),str(env_path),'--test'],capture_output=True,check=False)
     if validation.returncode:
         raise SystemExit('拒绝非显式独立测试目标；未连接数据库')
@@ -110,7 +111,7 @@ def main():
     result={'project':env['COMPOSE_PROJECT_NAME'],'database':env['MYSQL_DATABASE'],'signal':'SIGKILL','downtimeSeconds':75,
         'sessionPreserved':True,'pausedTimeAndRandomStatePreserved':True,'thermalRuntimePreserved':True,'controllerPreserved':True,
         'sameRequestReplayNoEffect':True,'executions':results,'before':before,'after':after,'exitCode':0}
-    (root/'docs/test-reports/evidence/t12-restart.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (root/'docs/test-reports/evidence/' / (os.getenv('E2E_EVIDENCE_PREFIX', '')+'t12-restart.json')).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k not in {'before','after','executions'}},ensure_ascii=False,indent=2))
 
 

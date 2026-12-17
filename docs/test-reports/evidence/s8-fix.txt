@@ -1,0 +1,29 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test editor.spec.js layout.spec.js
+
+
+Running 12 tests using 1 worker
+
+(node:9820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chrome-1366] › tests\editor.spec.js:6:1 › T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID (12.6s)
+  ok  2 [chrome-1366] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 (961ms)
+  ok  3 [chrome-1366] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.2s)
+(node:16568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  4 [chrome-1920] › tests\editor.spec.js:6:1 › T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID (12.7s)
+  ok  5 [chrome-1920] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 (1.0s)
+  ok  6 [chrome-1920] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.0s)
+(node:35392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 [msedge-1366] › tests\editor.spec.js:6:1 › T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID (12.6s)
+  ok  8 [msedge-1366] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 (927ms)
+  ok  9 [msedge-1366] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (997ms)
+(node:8288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 10 [msedge-1920] › tests\editor.spec.js:6:1 › T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID (12.7s)
+  ok 11 [msedge-1920] › tests\editor.spec.js:33:1 › T08 搜索交集、列表与图双向定位、加载失败不写空文档 (1.4s)
+  ok 12 [msedge-1920] › tests\layout.spec.js:5:1 › T10 桌面主要入口、关键控件无遮挡与历史三点击路径 (1.8s)
+
+  12 passed (1.1m)

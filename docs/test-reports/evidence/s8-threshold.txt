@@ -1,0 +1,21 @@
+
+> homeai-frontend@0.1.0 test:e2e
+> playwright test threshold.spec.js
+
+
+Running 4 tests using 1 worker
+
+(node:38180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chrome-1366] › tests\threshold.spec.js:4:1 › A28 光照不变，界面调整阈值触发真实自动开灯，恢复原设置 (7.2s)
+(node:17528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chrome-1920] › tests\threshold.spec.js:4:1 › A28 光照不变，界面调整阈值触发真实自动开灯，恢复原设置 (7.3s)
+(node:21044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [msedge-1366] › tests\threshold.spec.js:4:1 › A28 光照不变，界面调整阈值触发真实自动开灯，恢复原设置 (7.7s)
+(node:38492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 [msedge-1920] › tests\threshold.spec.js:4:1 › A28 光照不变，界面调整阈值触发真实自动开灯，恢复原设置 (6.8s)
+
+  4 passed (39.8s)

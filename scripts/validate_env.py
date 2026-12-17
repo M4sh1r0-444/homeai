@@ -1,4 +1,5 @@
 import argparse
+import os
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -36,6 +37,11 @@ if origin.scheme == "https" and values["COOKIE_SECURE"] != "true":
     raise SystemExit("HTTPS 必须启用安全cookie")
 if values["APP_ENV"] == "production" and origin.scheme != "https":
     raise SystemExit("生产环境必须配置HTTPS终止代理")
+if args.test and (os.getenv("COMPOSE_FILE") or any(
+    k in os.environ and os.environ[k] != values[k] for k in
+    ("APP_ENV", "COMPOSE_PROJECT_NAME", "MYSQL_DATABASE", "APP_ORIGIN", "HTTP_PORT")
+)):
+    raise SystemExit("测试环境存在 Compose 目标覆盖，请移除冲突的 shell 环境变量")
 if args.test and (values["APP_ENV"] != "test" or not values["MYSQL_DATABASE"].endswith("_test")
                   or not values["COMPOSE_PROJECT_NAME"].endswith("-test")):
     raise SystemExit("测试必须显式使用 APP_ENV=test、*_test 数据库和 *-test Compose 项目")

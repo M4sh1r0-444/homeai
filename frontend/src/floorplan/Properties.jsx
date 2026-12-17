@@ -4,7 +4,7 @@ export function deleteSelected() {
   const space = useSpace.getState(), selected = space.selected;
   if (!selected) return;
   const projection = useDevices.getState().furniture.find(item => item.id === selected.id);
-  const message = selected.group === 'rooms' ? '删除房间会重新计算物品归属，保留家具。' : projection?.deviceId ? '删除会归档关联设备并保留历史。当前尚无可执行场景动作。已保存删除的撤销将创建新实例。' : '删除选中对象？';
+  const message = selected.group === 'rooms' ? '删除房间会重新计算物品归属，保留家具。' : projection?.deviceId ? '删除会归档关联设备并保留历史。未发送的关联动作将取消，场景和自动化绑定可能需要重新配置。已保存删除的撤销将创建新实例。' : '删除选中对象？';
   if (window.confirm(message)) space.remove();
 }
 export function Properties() {

@@ -1,0 +1,11 @@
+demo.ps1: 
+Line |
+   2 |  … d'}; "no" | ./scripts/demo.ps1 -EnvFile .env.capture -Python $py -Pro …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | The input object cannot be bound to any parameters for the command either because the command does not take pipeline input or the input and its properties do not match any of the parameters that take pipeline input.
+配置校验通过；目标项目=homeai-capture-demo，数据库=homeai_capture_demo
+本机演示目标 homeai-capture-demo/homeai_capture_demo/blank  http://localhost:8097
+将暂停前后端，替换全部当前空间、场景、绑定、策略和模拟输入，归档旧设备，取消未发送动作。
+保留账号、类型库和历史。未保存编辑会丢失，无法撤销。请先备份并关闭页面。
+取消，未连接数据库
+如确认请输入 homeai-capture-demo/homeai_capture_demo/blank 并回车，其他输入退出 > 

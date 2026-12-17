@@ -1,5 +1,6 @@
 """T13 process restart on a paused, explicitly configured synthetic test project."""
 import http.cookiejar as cookiejar
+import os
 import json
 import subprocess
 import sys
@@ -12,7 +13,7 @@ from uuid import uuid4
 
 def main():
     root=Path(__file__).resolve().parents[1]
-    env_path=root/'.env.test'
+    env_path=root/os.getenv('E2E_ENV_FILE', '.env.test')
     validation=subprocess.run([sys.executable,'-X','utf8',str(root/'scripts/validate_env.py'),str(env_path),'--test'],capture_output=True,check=False)
     if validation.returncode:
         raise SystemExit('拒绝非显式独立测试目标；未连接数据库')
@@ -92,7 +93,7 @@ def main():
         assert http(path)['lease'] is None
         evidence={'restart':'SIGKILL','delaySeconds':15,'beforeRestart':'pending','sameLeaseAndConfirmedState':True,
             'finalStatus':action['status'],'reason':action['reason'],'gatewayState':final,'resumeReleased':True}
-        (root/'docs/test-reports/evidence/t13-restart.json').write_text(json.dumps(evidence,indent=2)+'\n',encoding='utf-8')
+        (root/'docs/test-reports/evidence/' / (os.getenv('E2E_EVIDENCE_PREFIX', '')+'t13-restart.json')).write_text(json.dumps(evidence,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(evidence))
     finally:
         http('/scenes/'+scene['id']+'?expectedVersion='+str(scene['version']),method='DELETE')

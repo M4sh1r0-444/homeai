@@ -1,0 +1,67 @@
+[
+  {
+    "arguments": [
+      "exec",
+      "-T",
+      "backend",
+      "python",
+      "-m",
+      "scripts.control_probe"
+    ],
+    "exitCode": 0,
+    "output": "{\"physicalRevision\": 40, \"requests\": {}, \"state\": {\"brightness\": 43, \"color_temp\": 4500, \"power\": false}}\n"
+  },
+  {
+    "arguments": [
+      "kill",
+      "-s",
+      "SIGKILL",
+      "backend"
+    ],
+    "exitCode": 0,
+    "output": " Container homeai-s8-test-backend-1 Killing \n Container homeai-s8-test-backend-1 Killed \n"
+  },
+  {
+    "arguments": [
+      "up",
+      "-d",
+      "--wait",
+      "backend",
+      "frontend"
+    ],
+    "exitCode": 0,
+    "output": " Container homeai-s8-test-frontend-1 Running \n Container homeai-s8-test-mysql-1 Running \n Container homeai-s8-test-mysql-1 Waiting \n Container homeai-s8-test-mysql-1 Healthy \n Container homeai-s8-test-backend-1 Starting \n Container homeai-s8-test-backend-1 Started \n Container homeai-s8-test-backend-1 Waiting \n Container homeai-s8-test-backend-1 Healthy \n Container homeai-s8-test-backend-1 Waiting \n Container homeai-s8-test-frontend-1 Waiting \n Container homeai-s8-test-mysql-1 Waiting \n Container homeai-s8-test-frontend-1 Healthy \n Container homeai-s8-test-mysql-1 Healthy \n Container homeai-s8-test-backend-1 Healthy \n"
+  },
+  {
+    "arguments": [
+      "exec",
+      "-T",
+      "backend",
+      "python",
+      "-m",
+      "scripts.control_probe",
+      "--request",
+      "248c2e6d-7461-40ef-951d-72862fb86bdf",
+      "--request",
+      "537c9b97-de4b-4690-8b1c-ee53a7b86810"
+    ],
+    "exitCode": 0,
+    "output": "{\"physicalRevision\": 42, \"requests\": {\"248c2e6d-7461-40ef-951d-72862fb86bdf\": {\"attempts\": 2, \"commandCount\": 1, \"receiptCount\": 1, \"status\": \"success\"}, \"537c9b97-de4b-4690-8b1c-ee53a7b86810\": {\"attempts\": 3, \"commandCount\": 1, \"receiptCount\": 1, \"status\": \"timeout\"}}, \"state\": {\"brightness\": 27, \"color_temp\": 4500, \"power\": true}}\n"
+  },
+  {
+    "arguments": [
+      "exec",
+      "-T",
+      "backend",
+      "python",
+      "-m",
+      "scripts.control_probe",
+      "--request",
+      "248c2e6d-7461-40ef-951d-72862fb86bdf",
+      "--request",
+      "537c9b97-de4b-4690-8b1c-ee53a7b86810"
+    ],
+    "exitCode": 0,
+    "output": "{\"physicalRevision\": 42, \"requests\": {\"248c2e6d-7461-40ef-951d-72862fb86bdf\": {\"attempts\": 2, \"commandCount\": 1, \"receiptCount\": 1, \"status\": \"success\"}, \"537c9b97-de4b-4690-8b1c-ee53a7b86810\": {\"attempts\": 3, \"commandCount\": 1, \"receiptCount\": 1, \"status\": \"timeout\"}}, \"state\": {\"brightness\": 27, \"color_temp\": 4500, \"power\": true}}\n"
+  }
+]

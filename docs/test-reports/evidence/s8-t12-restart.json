@@ -1,0 +1,2748 @@
+{
+  "project": "homeai-s8-test",
+  "database": "homeai_s8_test",
+  "signal": "SIGKILL",
+  "downtimeSeconds": 75,
+  "sessionPreserved": true,
+  "pausedTimeAndRandomStatePreserved": true,
+  "thermalRuntimePreserved": true,
+  "controllerPreserved": true,
+  "sameRequestReplayNoEffect": true,
+  "executions": {
+    "recover": {
+      "id": "858d85d6-2317-4a70-9beb-5bb67623fd47",
+      "requestId": "ccc7b786-d283-43b5-94a2-c21c3b2c89b8",
+      "sceneId": "cb67ef91-2339-4fb5-97d5-ec913bf68e40",
+      "sceneVersion": 1,
+      "configVersion": 51,
+      "status": "success",
+      "version": 5,
+      "createdAt": "2026-12-14T06:32:03.842326Z",
+      "finishedAt": "2026-12-14T06:33:27.558025Z",
+      "actions": [
+        {
+          "actionId": "a1",
+          "dueAt": "2026-12-14T06:33:13.842326Z",
+          "status": "success",
+          "commandRequestIds": [
+            "b2e87c02-af16-4f52-aff2-0a94fd7da749"
+          ],
+          "reason": "literal",
+          "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+          "capability": "brightness",
+          "value": 23,
+          "strategyRef": null,
+          "configVersion": 51
+        }
+      ],
+      "summary": {
+        "success": 1,
+        "failed": 0,
+        "timeout": 0,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    },
+    "expired": {
+      "id": "7c0827c3-7a49-42ec-a516-693738b2afd5",
+      "requestId": "a1c0b492-8943-492a-9eb0-8edc3db7a914",
+      "sceneId": "14610798-0560-4ee0-8e7c-ba6ed7e8df7d",
+      "sceneVersion": 1,
+      "configVersion": 51,
+      "status": "failed",
+      "version": 3,
+      "createdAt": "2026-12-14T06:32:03.673031Z",
+      "finishedAt": "2026-12-14T06:33:26.646580Z",
+      "actions": [
+        {
+          "actionId": "a1",
+          "dueAt": "2026-12-14T06:32:13.673031Z",
+          "status": "skipped",
+          "commandRequestIds": [],
+          "reason": "expired",
+          "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+          "capability": "power",
+          "value": false,
+          "strategyRef": null,
+          "configVersion": 51
+        }
+      ],
+      "summary": {
+        "success": 0,
+        "failed": 0,
+        "timeout": 0,
+        "skipped": 1,
+        "cancelled": 0
+      }
+    },
+    "superseded": {
+      "id": "ea649035-f6fb-4f81-a454-c41278b84911",
+      "requestId": "b4b68fa7-f93b-40b8-8434-4db9ce4022b5",
+      "sceneId": "4532d6f6-df2d-4bf1-a60b-dd7d40aed2a7",
+      "sceneVersion": 1,
+      "configVersion": 51,
+      "status": "failed",
+      "version": 3,
+      "createdAt": "2026-12-14T06:32:04.001534Z",
+      "finishedAt": "2026-12-14T06:33:26.835318Z",
+      "actions": [
+        {
+          "actionId": "a1",
+          "dueAt": "2026-12-14T06:33:14.001534Z",
+          "status": "skipped",
+          "commandRequestIds": [],
+          "reason": "superseded",
+          "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+          "capability": "position",
+          "value": 55,
+          "strategyRef": null,
+          "configVersion": 51
+        }
+      ],
+      "summary": {
+        "success": 0,
+        "failed": 0,
+        "timeout": 0,
+        "skipped": 1,
+        "cancelled": 0
+      }
+    }
+  },
+  "before": {
+    "fixture": {
+      "hvacId": "b570b218-3de6-4c05-953a-60c125685373",
+      "roomId": "33333333-3333-4333-8333-333333333333",
+      "lightId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+      "curtainId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+      "objectIds": [
+        "9b9df8de-a8f4-4fed-acd4-9aa3073cf442",
+        "c7168879-08ba-48c9-a31b-207efb70a595",
+        "3d12b7ac-90bf-4c9f-8db7-11a18fa57ada",
+        "5a2109e0-3a34-4870-a0c0-bb36571a25d0",
+        "df58feba-5ae4-4f65-98b8-3923b50fe7a6",
+        "1fb4256b-649b-4b11-ba9b-4ab362c732fb",
+        "528d87a0-2c9d-4cb7-a5b6-08e1c2ae6c8c"
+      ],
+      "sensorIds": [
+        "b2607ef0-24fc-4298-8950-7f099cd82304",
+        "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+        "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+        "f9a61dc0-9278-435c-a00a-e191fb4616ae"
+      ],
+      "version": 1
+    },
+    "simulationTime": "2026-07-01T06:02:00+00:00",
+    "paused": true,
+    "randomHash": "52e6a6fda09841c997ebaa10ad7e6c4e3fb96195e5a17ac154cf788fdcaa4037",
+    "runtime": {
+      "automatic": true,
+      "confirmedMode": "dry",
+      "confirmedPower": false,
+      "dehumidifyStarted": false,
+      "lastSwitchSimSeconds": 1782885600.0,
+      "version": 303
+    },
+    "controllers": [
+      {
+        "id": "1079d201-8472-4ff3-891a-252fe00c6288",
+        "fences": {
+          "mode": 96,
+          "power": 150,
+          "fan_speed": 91,
+          "target_temp": 107
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "fe47fcbe-1343-41a9-8cae-f2463fdffe39",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "019ec176-c2f6-4084-b15c-6b14f77ffade",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:21:55.177682+00:00",
+        "executionId": "019ec176-c2f6-4084-b15c-6b14f77ffade",
+        "version": 2
+      },
+      {
+        "id": "2da45a20-adfb-429b-b496-fc352dde97c8",
+        "fences": {
+          "mode": 142,
+          "power": 211,
+          "fan_speed": 135,
+          "target_temp": 155
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "205d2678-b82e-4eb5-94e4-e5829c1ba905",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:26:33.432389+00:00",
+        "executionId": "205d2678-b82e-4eb5-94e4-e5829c1ba905",
+        "version": 2
+      },
+      {
+        "id": "51c317de-c6be-4d7d-ba44-533c8ec8aee1",
+        "fences": {
+          "mode": 5,
+          "power": 7,
+          "fan_speed": 5,
+          "target_temp": 5
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "4cc71a2c-25d5-4ebb-b650-995b09c41e7b",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "b801a42a-f118-4326-9017-4b6eac6e69a7",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:18:13.014796+00:00",
+        "executionId": "b801a42a-f118-4326-9017-4b6eac6e69a7",
+        "version": 2
+      },
+      {
+        "id": "61472e56-d5fc-4550-8b2b-74f601497ad4",
+        "fences": {
+          "mode": 103,
+          "power": 160,
+          "fan_speed": 98,
+          "target_temp": 114
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "42f1da9d-a563-418c-802f-0e85e2ab3861",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "c948b3ef-d587-41b3-8b02-ee13864cd1c6",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:51:31.385804+00:00",
+        "executionId": "c948b3ef-d587-41b3-8b02-ee13864cd1c6",
+        "version": 2
+      },
+      {
+        "id": "66249136-d6c6-41f8-af1e-4e8a995c1cf1",
+        "fences": {
+          "mode": 117,
+          "power": 179,
+          "fan_speed": 112,
+          "target_temp": 128
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "ffe46a1b-cba5-4982-baca-5fccdb726306",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:22:26.539885+00:00",
+        "executionId": "ffe46a1b-cba5-4982-baca-5fccdb726306",
+        "version": 2
+      },
+      {
+        "id": "6befa7b5-e271-4297-9133-d436e9a51eb6",
+        "fences": {
+          "mode": 175,
+          "power": 250,
+          "fan_speed": 166,
+          "target_temp": 190
+        },
+        "reason": null,
+        "status": "active",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "db7f0d67-59ff-4976-a4f2-51d269f9a2ba",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T07:02:02.305235+00:00",
+        "executionId": "db7f0d67-59ff-4976-a4f2-51d269f9a2ba",
+        "version": 1
+      },
+      {
+        "id": "885d9f43-af5c-40dc-ab63-2fd683fe5b2c",
+        "fences": {
+          "mode": 87,
+          "power": 136,
+          "fan_speed": 82,
+          "target_temp": 98
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "474bae18-e8cb-43d7-b8d7-37902453321f",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "9f2a54ed-0f0f-4df2-994c-eaff120dc9d5",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:21:09.076262+00:00",
+        "executionId": "9f2a54ed-0f0f-4df2-994c-eaff120dc9d5",
+        "version": 2
+      },
+      {
+        "id": "98c64cea-1ab9-4a09-b14c-b508a513fe5a",
+        "fences": {
+          "mode": 86,
+          "power": 135,
+          "fan_speed": 81,
+          "target_temp": 97
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "474bae18-e8cb-43d7-b8d7-37902453321f",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "5dbcbc18-fe8e-4531-ad7e-986c23e51c41",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:51:09.076262+00:00",
+        "executionId": "5dbcbc18-fe8e-4531-ad7e-986c23e51c41",
+        "version": 2
+      },
+      {
+        "id": "a7e5f3b2-5dbd-4ccf-9516-7ef4fadadabd",
+        "fences": {
+          "mode": 156,
+          "power": 228,
+          "fan_speed": 148,
+          "target_temp": 170
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "146a5fbd-06cf-4255-8771-7336085db9c6",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:58:39.335142+00:00",
+        "executionId": "146a5fbd-06cf-4255-8771-7336085db9c6",
+        "version": 2
+      },
+      {
+        "id": "bae9d6fa-6754-42f9-904c-96f14f382220",
+        "fences": {
+          "mode": 147,
+          "power": 216,
+          "fan_speed": 140,
+          "target_temp": 160
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "c12d49b6-d4b1-4d8b-acc2-699894c280b9",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:27:01.774220+00:00",
+        "executionId": "c12d49b6-d4b1-4d8b-acc2-699894c280b9",
+        "version": 2
+      },
+      {
+        "id": "bfd250e3-7432-4bcc-b298-95e304445b80",
+        "fences": {
+          "mode": 172,
+          "power": 247,
+          "fan_speed": 163,
+          "target_temp": 187
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "8b0bc798-811d-4cfa-9aa3-2dbff7fd452a",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:31:20.834924+00:00",
+        "executionId": "8b0bc798-811d-4cfa-9aa3-2dbff7fd452a",
+        "version": 2
+      },
+      {
+        "id": "c3445a62-9f1a-4f0d-b13d-306ac36fa150",
+        "fences": {
+          "mode": 162,
+          "power": 234,
+          "fan_speed": 154,
+          "target_temp": 176
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "b3c3201b-ab6f-4a52-adb2-515c98d4ca3d",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:29:32.710759+00:00",
+        "executionId": "b3c3201b-ab6f-4a52-adb2-515c98d4ca3d",
+        "version": 2
+      },
+      {
+        "id": "c669698d-1fdf-419d-aabf-a11ce4e8f854",
+        "fences": {
+          "mode": 171,
+          "power": 246,
+          "fan_speed": 162,
+          "target_temp": 186
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "9c8687ea-42e5-4c46-a38b-edca74e80729",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T07:01:19.322971+00:00",
+        "executionId": "9c8687ea-42e5-4c46-a38b-edca74e80729",
+        "version": 2
+      },
+      {
+        "id": "cb0b1da4-9d79-49ef-ad6f-a9d0a881a5b2",
+        "fences": {
+          "mode": 126,
+          "power": 192,
+          "fan_speed": 120,
+          "target_temp": 138
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "b228d74f-3625-4c3f-8af8-dd6e982c8e29",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:54:10.455379+00:00",
+        "executionId": "b228d74f-3625-4c3f-8af8-dd6e982c8e29",
+        "version": 2
+      },
+      {
+        "id": "cdc6a7f2-004b-4aeb-a8e0-e72a5e62338d",
+        "fences": {
+          "mode": 127,
+          "power": 193,
+          "fan_speed": 121,
+          "target_temp": 139
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "e13226a4-2b7f-4e8f-ad03-c6866d6b70c9",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:24:11.964925+00:00",
+        "executionId": "e13226a4-2b7f-4e8f-ad03-c6866d6b70c9",
+        "version": 2
+      },
+      {
+        "id": "dc28bb6a-73df-41ff-a51b-e8e28fdf59d0",
+        "fences": {
+          "mode": 141,
+          "power": 210,
+          "fan_speed": 134,
+          "target_temp": 154
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "26b96109-278c-4ef3-91e1-2f76d8b85297",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:56:31.384219+00:00",
+        "executionId": "26b96109-278c-4ef3-91e1-2f76d8b85297",
+        "version": 2
+      },
+      {
+        "id": "df975c4e-0345-4678-825f-185a9f7e4768",
+        "fences": {
+          "mode": 132,
+          "power": 198,
+          "fan_speed": 126,
+          "target_temp": 144
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "9c872b05-63d3-4d71-bee0-484c37943388",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:24:41.982795+00:00",
+        "executionId": "9c872b05-63d3-4d71-bee0-484c37943388",
+        "version": 2
+      },
+      {
+        "id": "f2a0c369-1668-4b65-ad5b-5fdabca74e02",
+        "fences": {
+          "mode": 91,
+          "power": 142,
+          "fan_speed": 86,
+          "target_temp": 102
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "b2435bf4-b960-42b7-9eeb-23c3a7165f29",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "4e4bcbef-e32d-463a-8a22-84a22a8ad951",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:51:15.539124+00:00",
+        "executionId": "4e4bcbef-e32d-463a-8a22-84a22a8ad951",
+        "version": 2
+      },
+      {
+        "id": "f3f4545c-f4e2-4dc8-8e3b-58f75f419e5f",
+        "fences": {
+          "mode": 107,
+          "power": 165,
+          "fan_speed": 102,
+          "target_temp": 118
+        },
+        "reason": "resume_auto",
+        "status": "stopped",
+        "userId": "a5ad44c3-39ec-4403-8f9c-157323c2796b",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "5119696b-c19f-4256-8b1a-03b600a912c1",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:51:34.352111+00:00",
+        "executionId": "5119696b-c19f-4256-8b1a-03b600a912c1",
+        "version": 2
+      },
+      {
+        "id": "f5228375-7566-4251-aafd-4529ad915619",
+        "fences": {
+          "mode": 45,
+          "power": 68,
+          "fan_speed": 42,
+          "target_temp": 43
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "091b8f1e-7f71-4a30-9813-a6f8d5ae7e2e",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "df02169b-a035-4998-a180-ce66910cde07",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:19:15.342712+00:00",
+        "executionId": "df02169b-a035-4998-a180-ce66910cde07",
+        "version": 2
+      },
+      {
+        "id": "f62fdade-e81b-48e7-bb7f-b90b1a4b5a77",
+        "fences": {
+          "mode": 157,
+          "power": 229,
+          "fan_speed": 149,
+          "target_temp": 171
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "255127a5-74c9-4618-ad34-ac0b4f208876",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:28:41.351947+00:00",
+        "executionId": "255127a5-74c9-4618-ad34-ac0b4f208876",
+        "version": 2
+      },
+      {
+        "id": "fd7f5939-3146-47ac-9509-166475a38f24",
+        "fences": {
+          "mode": 99,
+          "power": 154,
+          "fan_speed": 94,
+          "target_temp": 110
+        },
+        "reason": "lease_expired",
+        "status": "stopped",
+        "userId": "fe47fcbe-1343-41a9-8cae-f2463fdffe39",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "1ce3f5d5-aee3-4206-8a0f-ee34738eee6d",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:21:55.177682+00:00",
+        "executionId": "1ce3f5d5-aee3-4206-8a0f-ee34738eee6d",
+        "version": 2
+      }
+    ],
+    "physical": {
+      "b570b218-3de6-4c05-953a-60c125685373": {
+        "revision": 158,
+        "state": {
+          "mode": "dry",
+          "power": false,
+          "fan_speed": "auto",
+          "target_temp": 17.0
+        }
+      },
+      "526608b3-bc94-40ff-8f6e-0691386804dd": {
+        "revision": 62,
+        "state": {
+          "power": true,
+          "brightness": 20,
+          "color_temp": 4000
+        }
+      },
+      "8388cc89-ce96-4f5a-87fa-a1b8575e9bba": {
+        "revision": 14,
+        "state": {
+          "position": 42
+        }
+      }
+    },
+    "commandCount": 325,
+    "receiptCount": 323
+  },
+  "after": {
+    "fixture": {
+      "hvacId": "b570b218-3de6-4c05-953a-60c125685373",
+      "roomId": "33333333-3333-4333-8333-333333333333",
+      "lightId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+      "curtainId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+      "objectIds": [
+        "9b9df8de-a8f4-4fed-acd4-9aa3073cf442",
+        "c7168879-08ba-48c9-a31b-207efb70a595",
+        "3d12b7ac-90bf-4c9f-8db7-11a18fa57ada",
+        "5a2109e0-3a34-4870-a0c0-bb36571a25d0",
+        "df58feba-5ae4-4f65-98b8-3923b50fe7a6",
+        "1fb4256b-649b-4b11-ba9b-4ab362c732fb",
+        "528d87a0-2c9d-4cb7-a5b6-08e1c2ae6c8c"
+      ],
+      "sensorIds": [
+        "b2607ef0-24fc-4298-8950-7f099cd82304",
+        "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+        "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+        "f9a61dc0-9278-435c-a00a-e191fb4616ae"
+      ],
+      "version": 1
+    },
+    "simulationTime": "2026-07-01T06:02:00+00:00",
+    "paused": true,
+    "randomHash": "52e6a6fda09841c997ebaa10ad7e6c4e3fb96195e5a17ac154cf788fdcaa4037",
+    "runtime": {
+      "automatic": true,
+      "confirmedMode": "dry",
+      "confirmedPower": false,
+      "dehumidifyStarted": false,
+      "lastSwitchSimSeconds": 1782885600.0,
+      "version": 303
+    },
+    "controllers": [
+      {
+        "id": "1079d201-8472-4ff3-891a-252fe00c6288",
+        "fences": {
+          "mode": 96,
+          "power": 150,
+          "fan_speed": 91,
+          "target_temp": 107
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "fe47fcbe-1343-41a9-8cae-f2463fdffe39",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "019ec176-c2f6-4084-b15c-6b14f77ffade",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:21:55.177682+00:00",
+        "executionId": "019ec176-c2f6-4084-b15c-6b14f77ffade",
+        "version": 2
+      },
+      {
+        "id": "2da45a20-adfb-429b-b496-fc352dde97c8",
+        "fences": {
+          "mode": 142,
+          "power": 211,
+          "fan_speed": 135,
+          "target_temp": 155
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "205d2678-b82e-4eb5-94e4-e5829c1ba905",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:26:33.432389+00:00",
+        "executionId": "205d2678-b82e-4eb5-94e4-e5829c1ba905",
+        "version": 2
+      },
+      {
+        "id": "51c317de-c6be-4d7d-ba44-533c8ec8aee1",
+        "fences": {
+          "mode": 5,
+          "power": 7,
+          "fan_speed": 5,
+          "target_temp": 5
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "4cc71a2c-25d5-4ebb-b650-995b09c41e7b",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "b801a42a-f118-4326-9017-4b6eac6e69a7",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:18:13.014796+00:00",
+        "executionId": "b801a42a-f118-4326-9017-4b6eac6e69a7",
+        "version": 2
+      },
+      {
+        "id": "61472e56-d5fc-4550-8b2b-74f601497ad4",
+        "fences": {
+          "mode": 103,
+          "power": 160,
+          "fan_speed": 98,
+          "target_temp": 114
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "42f1da9d-a563-418c-802f-0e85e2ab3861",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "c948b3ef-d587-41b3-8b02-ee13864cd1c6",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:51:31.385804+00:00",
+        "executionId": "c948b3ef-d587-41b3-8b02-ee13864cd1c6",
+        "version": 2
+      },
+      {
+        "id": "66249136-d6c6-41f8-af1e-4e8a995c1cf1",
+        "fences": {
+          "mode": 117,
+          "power": 179,
+          "fan_speed": 112,
+          "target_temp": 128
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "ffe46a1b-cba5-4982-baca-5fccdb726306",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:22:26.539885+00:00",
+        "executionId": "ffe46a1b-cba5-4982-baca-5fccdb726306",
+        "version": 2
+      },
+      {
+        "id": "6befa7b5-e271-4297-9133-d436e9a51eb6",
+        "fences": {
+          "mode": 175,
+          "power": 250,
+          "fan_speed": 166,
+          "target_temp": 190
+        },
+        "reason": null,
+        "status": "active",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "db7f0d67-59ff-4976-a4f2-51d269f9a2ba",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T07:02:02.305235+00:00",
+        "executionId": "db7f0d67-59ff-4976-a4f2-51d269f9a2ba",
+        "version": 1
+      },
+      {
+        "id": "885d9f43-af5c-40dc-ab63-2fd683fe5b2c",
+        "fences": {
+          "mode": 87,
+          "power": 136,
+          "fan_speed": 82,
+          "target_temp": 98
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "474bae18-e8cb-43d7-b8d7-37902453321f",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "9f2a54ed-0f0f-4df2-994c-eaff120dc9d5",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:21:09.076262+00:00",
+        "executionId": "9f2a54ed-0f0f-4df2-994c-eaff120dc9d5",
+        "version": 2
+      },
+      {
+        "id": "98c64cea-1ab9-4a09-b14c-b508a513fe5a",
+        "fences": {
+          "mode": 86,
+          "power": 135,
+          "fan_speed": 81,
+          "target_temp": 97
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "474bae18-e8cb-43d7-b8d7-37902453321f",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "5dbcbc18-fe8e-4531-ad7e-986c23e51c41",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:51:09.076262+00:00",
+        "executionId": "5dbcbc18-fe8e-4531-ad7e-986c23e51c41",
+        "version": 2
+      },
+      {
+        "id": "a7e5f3b2-5dbd-4ccf-9516-7ef4fadadabd",
+        "fences": {
+          "mode": 156,
+          "power": 228,
+          "fan_speed": 148,
+          "target_temp": 170
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "146a5fbd-06cf-4255-8771-7336085db9c6",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:58:39.335142+00:00",
+        "executionId": "146a5fbd-06cf-4255-8771-7336085db9c6",
+        "version": 2
+      },
+      {
+        "id": "bae9d6fa-6754-42f9-904c-96f14f382220",
+        "fences": {
+          "mode": 147,
+          "power": 216,
+          "fan_speed": 140,
+          "target_temp": 160
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "c12d49b6-d4b1-4d8b-acc2-699894c280b9",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:27:01.774220+00:00",
+        "executionId": "c12d49b6-d4b1-4d8b-acc2-699894c280b9",
+        "version": 2
+      },
+      {
+        "id": "bfd250e3-7432-4bcc-b298-95e304445b80",
+        "fences": {
+          "mode": 172,
+          "power": 247,
+          "fan_speed": 163,
+          "target_temp": 187
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "8b0bc798-811d-4cfa-9aa3-2dbff7fd452a",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:31:20.834924+00:00",
+        "executionId": "8b0bc798-811d-4cfa-9aa3-2dbff7fd452a",
+        "version": 2
+      },
+      {
+        "id": "c3445a62-9f1a-4f0d-b13d-306ac36fa150",
+        "fences": {
+          "mode": 162,
+          "power": 234,
+          "fan_speed": 154,
+          "target_temp": 176
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "b3c3201b-ab6f-4a52-adb2-515c98d4ca3d",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:29:32.710759+00:00",
+        "executionId": "b3c3201b-ab6f-4a52-adb2-515c98d4ca3d",
+        "version": 2
+      },
+      {
+        "id": "c669698d-1fdf-419d-aabf-a11ce4e8f854",
+        "fences": {
+          "mode": 171,
+          "power": 246,
+          "fan_speed": 162,
+          "target_temp": 186
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "9c8687ea-42e5-4c46-a38b-edca74e80729",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T07:01:19.322971+00:00",
+        "executionId": "9c8687ea-42e5-4c46-a38b-edca74e80729",
+        "version": 2
+      },
+      {
+        "id": "cb0b1da4-9d79-49ef-ad6f-a9d0a881a5b2",
+        "fences": {
+          "mode": 126,
+          "power": 192,
+          "fan_speed": 120,
+          "target_temp": 138
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "b228d74f-3625-4c3f-8af8-dd6e982c8e29",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:54:10.455379+00:00",
+        "executionId": "b228d74f-3625-4c3f-8af8-dd6e982c8e29",
+        "version": 2
+      },
+      {
+        "id": "cdc6a7f2-004b-4aeb-a8e0-e72a5e62338d",
+        "fences": {
+          "mode": 127,
+          "power": 193,
+          "fan_speed": 121,
+          "target_temp": 139
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "e13226a4-2b7f-4e8f-ad03-c6866d6b70c9",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:24:11.964925+00:00",
+        "executionId": "e13226a4-2b7f-4e8f-ad03-c6866d6b70c9",
+        "version": 2
+      },
+      {
+        "id": "dc28bb6a-73df-41ff-a51b-e8e28fdf59d0",
+        "fences": {
+          "mode": 141,
+          "power": 210,
+          "fan_speed": 134,
+          "target_temp": 154
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "26b96109-278c-4ef3-91e1-2f76d8b85297",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:56:31.384219+00:00",
+        "executionId": "26b96109-278c-4ef3-91e1-2f76d8b85297",
+        "version": 2
+      },
+      {
+        "id": "df975c4e-0345-4678-825f-185a9f7e4768",
+        "fences": {
+          "mode": 132,
+          "power": 198,
+          "fan_speed": 126,
+          "target_temp": 144
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "9c872b05-63d3-4d71-bee0-484c37943388",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:24:41.982795+00:00",
+        "executionId": "9c872b05-63d3-4d71-bee0-484c37943388",
+        "version": 2
+      },
+      {
+        "id": "f2a0c369-1668-4b65-ad5b-5fdabca74e02",
+        "fences": {
+          "mode": 91,
+          "power": 142,
+          "fan_speed": 86,
+          "target_temp": 102
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "b2435bf4-b960-42b7-9eeb-23c3a7165f29",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "4e4bcbef-e32d-463a-8a22-84a22a8ad951",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:51:15.539124+00:00",
+        "executionId": "4e4bcbef-e32d-463a-8a22-84a22a8ad951",
+        "version": 2
+      },
+      {
+        "id": "f3f4545c-f4e2-4dc8-8e3b-58f75f419e5f",
+        "fences": {
+          "mode": 107,
+          "power": 165,
+          "fan_speed": 102,
+          "target_temp": 118
+        },
+        "reason": "resume_auto",
+        "status": "stopped",
+        "userId": "a5ad44c3-39ec-4403-8f9c-157323c2796b",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "5119696b-c19f-4256-8b1a-03b600a912c1",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:51:34.352111+00:00",
+        "executionId": "5119696b-c19f-4256-8b1a-03b600a912c1",
+        "version": 2
+      },
+      {
+        "id": "f5228375-7566-4251-aafd-4529ad915619",
+        "fences": {
+          "mode": 45,
+          "power": 68,
+          "fan_speed": 42,
+          "target_temp": 43
+        },
+        "reason": "manual_override",
+        "status": "stopped",
+        "userId": "091b8f1e-7f71-4a30-9813-a6f8d5ae7e2e",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "df02169b-a035-4998-a180-ce66910cde07",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:19:15.342712+00:00",
+        "executionId": "df02169b-a035-4998-a180-ce66910cde07",
+        "version": 2
+      },
+      {
+        "id": "f62fdade-e81b-48e7-bb7f-b90b1a4b5a77",
+        "fences": {
+          "mode": 157,
+          "power": 229,
+          "fan_speed": 149,
+          "target_temp": 171
+        },
+        "reason": "superseded",
+        "status": "stopped",
+        "userId": "56912291-f0c5-4657-9ce0-1c93e16cc3bf",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "255127a5-74c9-4618-ad34-ac0b4f208876",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T14:28:41.351947+00:00",
+        "executionId": "255127a5-74c9-4618-ad34-ac0b4f208876",
+        "version": 2
+      },
+      {
+        "id": "fd7f5939-3146-47ac-9509-166475a38f24",
+        "fences": {
+          "mode": 99,
+          "power": 154,
+          "fan_speed": 94,
+          "target_temp": 110
+        },
+        "reason": "lease_expired",
+        "status": "stopped",
+        "userId": "fe47fcbe-1343-41a9-8cae-f2463fdffe39",
+        "binding": {
+          "hvac": {
+            "modeKey": "mode",
+            "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+            "dryValue": "dry",
+            "powerKey": "power",
+            "coolValue": "cool",
+            "heatValue": "heat",
+            "targetKey": "target_temp"
+          },
+          "lights": [
+            {
+              "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+              "powerKey": "power"
+            }
+          ],
+          "roomId": "33333333-3333-4333-8333-333333333333",
+          "curtain": {
+            "deviceId": "8388cc89-ce96-4f5a-87fa-a1b8575e9bba",
+            "positionKey": "position"
+          },
+          "sensors": {
+            "humidity": {
+              "deviceId": "6ff849f6-db1a-40ed-ba56-eecd36fe7e17",
+              "capability": "humidity"
+            },
+            "presence": {
+              "deviceId": "f9a61dc0-9278-435c-a00a-e191fb4616ae",
+              "capability": "presence"
+            },
+            "illuminance": {
+              "deviceId": "7cf6abc7-122a-40af-a450-9047c2e9f10e",
+              "capability": "illuminance"
+            },
+            "temperature": {
+              "deviceId": "b2607ef0-24fc-4298-8950-7f099cd82304",
+              "capability": "temperature"
+            }
+          }
+        },
+        "ownerId": "1ce3f5d5-aee3-4206-8a0f-ee34738eee6d",
+        "deviceId": "b570b218-3de6-4c05-953a-60c125685373",
+        "expiresAt": "2026-12-14T06:21:55.177682+00:00",
+        "executionId": "1ce3f5d5-aee3-4206-8a0f-ee34738eee6d",
+        "version": 2
+      }
+    ],
+    "physical": {
+      "b570b218-3de6-4c05-953a-60c125685373": {
+        "revision": 158,
+        "state": {
+          "mode": "dry",
+          "power": false,
+          "fan_speed": "auto",
+          "target_temp": 17.0
+        }
+      },
+      "526608b3-bc94-40ff-8f6e-0691386804dd": {
+        "revision": 63,
+        "state": {
+          "power": true,
+          "brightness": 23,
+          "color_temp": 4000
+        }
+      },
+      "8388cc89-ce96-4f5a-87fa-a1b8575e9bba": {
+        "revision": 14,
+        "state": {
+          "position": 42
+        }
+      }
+    },
+    "commandCount": 326,
+    "receiptCount": 324
+  },
+  "exitCode": 0
+}

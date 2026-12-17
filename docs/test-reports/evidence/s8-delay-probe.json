@@ -1,0 +1,51 @@
+{
+  "scene": "观影模式·chrome-1920·1797238614595",
+  "execution": {
+    "id": "8b5e72ad-8e91-488c-adf5-8243b8320aef",
+    "requestId": "40e4eeed-60e9-4476-bfce-17d026353a63",
+    "sceneId": "eba091a8-6bf3-4277-a48a-e0486aae1a5b",
+    "sceneVersion": 1,
+    "configVersion": 65,
+    "status": "success",
+    "version": 5,
+    "createdAt": "2026-12-14T08:56:54.922153Z",
+    "finishedAt": "2026-12-14T08:56:59.205133Z",
+    "actions": [
+      {
+        "actionId": "e23418d9-04b2-4b27-822a-880868960597",
+        "dueAt": "2026-12-14T08:56:57.922153Z",
+        "status": "success",
+        "commandRequestIds": [
+          "f0274bd8-5a0b-4449-90bc-9b47bd593598"
+        ],
+        "reason": "literal",
+        "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+        "capability": "brightness",
+        "value": 20,
+        "strategyRef": null,
+        "configVersion": 65
+      }
+    ],
+    "summary": {
+      "success": 1,
+      "failed": 0,
+      "timeout": 0,
+      "skipped": 0,
+      "cancelled": 0
+    }
+  },
+  "command": {
+    "requestId": "f0274bd8-5a0b-4449-90bc-9b47bd593598",
+    "capability": "brightness",
+    "value": 20,
+    "deviceId": "526608b3-bc94-40ff-8f6e-0691386804dd",
+    "source": "scene",
+    "status": "success",
+    "attempts": 1,
+    "version": 3,
+    "createdAt": "2026-12-14T08:56:58.663088Z",
+    "sentAt": "2026-12-14T08:56:58.720825Z",
+    "finishedAt": "2026-12-14T08:56:58.879977Z",
+    "errorCode": null
+  }
+}

@@ -55,7 +55,7 @@ test('T13 设置绑定、睡眠保护、手动倒计时、恢复自动与到期'
       (await read('/automation-bindings')).rooms.find((b) => b.roomId === room.roomId).sensors.humidity,
     ).toEqual(sensor);
     await page.screenshot({
-      path: `../docs/test-reports/evidence/t13-settings-${info.project.name}.png`,
+      path: `../docs/test-reports/evidence/${process.env.E2E_EVIDENCE_PREFIX||''}t13-settings-${info.project.name}.png`,
       fullPage: true,
     });
     const s = await read('/simulator');
@@ -98,7 +98,7 @@ test('T13 设置绑定、睡眠保护、手动倒计时、恢复自动与到期'
       '场景接管，外来环境动作让位',
     );
     await page.screenshot({
-      path: `../docs/test-reports/evidence/t13-explanation-${info.project.name}.png`,
+      path: `../docs/test-reports/evidence/${process.env.E2E_EVIDENCE_PREFIX||''}t13-explanation-${info.project.name}.png`,
       fullPage: true,
     });
     await expect
@@ -120,7 +120,7 @@ test('T13 设置绑定、睡眠保护、手动倒计时、恢复自动与到期'
     expect(await page.getByTestId('lease-countdown').textContent()).not.toBe(start);
     expect((await read('/devices/' + hvac)).state[room.hvac.powerKey]).toBe(false);
     await page.screenshot({
-      path: `../docs/test-reports/evidence/t13-countdown-${info.project.name}.png`,
+      path: `../docs/test-reports/evidence/${process.env.E2E_EVIDENCE_PREFIX||''}t13-countdown-${info.project.name}.png`,
       fullPage: true,
     });
     await page.getByRole('button', { name: '恢复自动', exact: true }).click();

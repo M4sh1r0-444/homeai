@@ -8,7 +8,7 @@ test('家庭助手 · 关键词、澄清、确认与真实回执', async ({ page
   const bindings = await (await page.request.get('/api/automation-bindings')).json();
   const room = bindings.rooms.find(b => b.hvac && b.lights.length);
   const hvac = room.hvac.deviceId, light = room.lights[0].deviceId;
-  const capture = name => page.screenshot({ path: '../docs/test-reports/evidence/t14-' + name + '-' + info.project.name + '.png', fullPage: true });
+  const capture = name => page.screenshot({ path: '../docs/test-reports/evidence/' + (process.env.E2E_EVIDENCE_PREFIX || '') + 't14-' + name + '-' + info.project.name + '.png', fullPage: true });
   await page.getByRole('link', {name:'家庭助手'}).click();
   const send = async text => {
     await page.getByLabel('控制指令').fill(text);

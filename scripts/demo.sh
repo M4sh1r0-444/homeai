@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
-echo 'T16 demo import/reset is not implemented. No database was connected or modified.' >&2
-exit 2
+cd "$(dirname "$0")/.."
+exec "${PYTHON:-python3}" -X utf8 scripts/demo.py "${1:-}" --env-file "${2:-.env.demo}"

@@ -1,0 +1,17 @@
+{
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 1440,
+            "height": 1012,
+            "r_frame_rate": "12/1",
+            "duration": "215.583333",
+            "nb_frames": "2587",
+            "side_data_list": [
+                {
+
+                }
+            ]
+        }
+    ]
+}

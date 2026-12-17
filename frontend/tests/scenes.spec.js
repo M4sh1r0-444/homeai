@@ -45,13 +45,13 @@ test('三个场景、离家阻止、界面新增观影模式、离页恢复与�
   await expect(page.getByRole('button',{name:'执行'+name,exact:true})).toBeVisible();
   const execution=await run(name);
   await page.getByRole('link',{name:'环境与温控',exact:true}).click();
-  await expect.poll(async()=>{const e=await(await page.request.get('/api/scene-executions/'+execution)).json();return e.status;}).toBe('success');
+  await expect.poll(async()=>{const e=await(await page.request.get('/api/scene-executions/'+execution)).json();return e.status;},{intervals:[200],timeout:5000}).toBe('success');
   expect((await(await page.request.get('/api/devices/'+light.id)).json()).state.brightness).toBe(20);
   await page.getByRole('link',{name:'场景与执行',exact:true}).click();
   await page.getByLabel('执行记录',{exact:true}).selectOption(execution);
   await expect(page.getByTestId('execution-status')).toHaveText('成功');
   await page.getByRole('heading',{name:'执行记录与逐动作进度',exact:true}).scrollIntoViewIfNeeded();
-  await page.screenshot({path:`../docs/test-reports/evidence/t12-${info.project.name}.png`});
+  await page.screenshot({path:`../docs/test-reports/evidence/${process.env.E2E_EVIDENCE_PREFIX||''}t12-${info.project.name}.png`});
   await page.getByRole('button',{name:'编辑'+name,exact:true}).click();
   await page.getByLabel('延时真实秒1',{exact:true}).fill('30');
   await page.getByRole('button',{name:'保存场景',exact:true}).click();

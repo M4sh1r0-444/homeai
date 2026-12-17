@@ -1,0 +1,27 @@
+{
+  "sha256": {
+    "智能家居系统答辩.pptx": "3f533fc4d5c236c6b313828f4f2428de569e25842b39349c5c9afc51b6070bca",
+    "智能家居系统演示.mp4": "29e8e440168ef2f60b56a0e24e008374ba05997556c3d0b5b3a9de29f1124ca7"
+  },
+  "pptx": {
+    "slides": 11,
+    "packageFindings": 0,
+    "geometryFindings": 0,
+    "fontPolicy": true,
+    "import": true,
+    "notesSources": 11,
+    "renderSha256": {
+      "1": "35964f88c73b9238977ef8cc40b588a0cccb98790570f71606cb38714686abe2",
+      "2": "4c3f160057d43ea1b08430dc3b4077f9dac64f8f9e62ba0041172274ddbc9bba",
+      "3": "7aefc385759bf55d218c4f6e5edbcb6fe9ea3c4f0f2194ee0f62a36c101df939",
+      "4": "420a93ceac3e806255abe47b0724c1de6adf2d3066a7b3810c14278deb1827da",
+      "5": "5478cd1ec4675383c4988c1bb375abfe80fdd51c3c82a3b825af544182543029",
+      "6": "0526343d1c08fa86d95c5e3ede668da15baee80f8a9b3abff55ea04ab762a672",
+      "7": "c30df568e5f6226c2649579df72bac9b2ff98897fd8f89d72f0df01874c8f6d1",
+      "8": "51fd97ee0bd15ec1445439de504d6469be8ef4a2a91a7d229ad57c4231609aed",
+      "9": "a012fdd884e283c47cafd74fd2d977ea281396178de911a7eef7bc5e6800c702",
+      "10": "59ed1eb63d923e4d636da2447e5d06f5374677759e3ca806caac2374bae21739",
+      "11": "fff0fbcc27de53d0be4091f8c1387772686b87bdb31fef6f89a3389b3939d9af"
+    }
+  }
+}

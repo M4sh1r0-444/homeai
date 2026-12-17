@@ -1,3 +1,8 @@
-param([ValidateSet("full", "blank")][string]$Profile)
-Write-Error "T16 演示导入/重置尚未实现。未连接数据库，未修改数据。"
-exit 2
+param([Parameter(Mandatory)][ValidateSet("full", "blank")][string]$Profile,
+      [string]$EnvFile = ".env.demo", [string]$Python = "python")
+$ErrorActionPreference = "Stop"
+Push-Location (Split-Path $PSScriptRoot)
+try {
+    & $Python -X utf8 scripts/demo.py $Profile --env-file $EnvFile
+    exit $LASTEXITCODE
+} finally { Pop-Location }

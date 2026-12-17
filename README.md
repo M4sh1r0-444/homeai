@@ -1,6 +1,28 @@
 # 智能家居系统
 
-第七阶段已实现家庭助手。T00～T14 已验收，T15 缺少真实模型验证，E3 尚未整体验收。T02 开发门沿用用户授权的占位通过，模拟互评不代表真实课程评审。
+单家庭桌面 Web 应用。支持二维建图、类型配置、物品管理、虚拟设备控制与历史、场景、环境联动和家庭助手。[交付索引](docs/交付/README.md) · [用户手册](docs/交付/06-用户手册.md) · [T16 验收](docs/test-reports/T16.md) · [T17 交付核对](docs/test-reports/T17.md)
+
+T00～T14 已验收。T02 为占位授权。T15 缺真实模型实测，T16 和 T17 保留前置门，均阻塞。按课程条件 33/35 项通过。A27 的真实提供方路径未执行，N02 在本机达标，缺独立局域网客户端。模拟互评不能代替课程评审。
+
+## 快速演示
+
+在仓库根目录用 PowerShell，预先启动 Docker Desktop 的 Linux 引擎。需要 Docker Compose 和 Python 3.12。`$py` 指向本机实际解释器。默认演示使用独立项目 homeai-demo、库 homeai_demo 和本地端口 8082。运行前确认 Docker 指向本机，确认目标端口及项目名未被其它服务占用。
+
+```powershell
+Set-Location D:\homeai
+$py = "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"
+# 仅首次生成。已有文件时先检查目标，跳过生成
+& $py -X utf8 scripts/configure.py --demo
+./start.ps1 -EnvFile .env.demo -Python $py
+# 仅在明确要替换演示内容时执行
+./scripts/demo.ps1 -Profile full -EnvFile .env.demo -Python $py
+```
+
+**导入会替换当前演示空间、场景、绑定、策略和仿真输入，归档旧设备并取消未发送动作。保留账号、类型库和历史。未保存修改会丢失，操作无法撤销。** 先备份、关闭编辑页。核对打印的项目、库、档位和地址，逐字输入现场显示的确认串。其他输入或 EOF 取消。前后端短暂停止，成功后等待服务恢复。仅接受本机 development、DEMO_MODE=true、项目名以 `-demo` 结尾且库名以 `_demo` 结尾的独立目标。启动、迁移和测试均不调用导入。
+
+- `full` 创建合成客厅、墙、沙发、灯、空调、窗帘、四种传感器、绑定和三个场景。打开 [演示台](http://localhost:8082)，以 admin 登录，使用本机 .env.demo 的初始化口令。普通成员是 member。先看“实时连接”，再按 [现场步骤](docs/交付/08-答辩与现场演示.md) 运行。不同 localhost 端口共享同名 cookie，请分开浏览器配置。
+- 从零建图时另行执行 `./scripts/demo.ps1 -Profile blank -Python $py` 并再次核对影响。已有空间时改用“绘制房间”。Bash 可用 `bash ./start.sh .env.demo`、`bash ./scripts/demo.sh full .env.demo` 或 `bash ./scripts/demo.sh blank .env.demo`，用 PYTHON 指定解释器。
+- 日常恢复只运行 `docker compose --env-file .env.demo up -d --wait`。用 `docker compose --env-file .env.demo ps` 和 [健康检查](http://localhost:8082/api/health) 确认，登录后核对版本及历史。停用时 `docker compose --env-file .env.demo stop`。不要删除卷。误重置须从事前的卷备份在独立项目恢复，空间导出无法还原历史和场景。完整卷恢复未实测。
 
 单房间、单灯的真实链路为页面→API→策略→控制→进程内虚拟设备→MySQL→WebSocket→页面。平面图、设备列表、面板共享deviceStore，确认值与pending分开；HTTP202仅受理。支持灯的开关/亮度/色温、持久requestId幂等、每设备串行、三次实际下发、超时、迟到ACK、断线轮询、未完成命令刷新与后端恢复。
 
@@ -15,9 +37,9 @@ Set-Location D:\homeai
 ./start.ps1 -Python 'C:\Users\21279\AppData\Local\Programs\Python\Python312\python.exe'
 ```
 
-本目录已有本地.env，不必再次生成。打开[家居控制台](http://localhost:8080)，账号名默认admin/member；密码仅在本地被Git忽略的.env的BOOTSTRAP_*_PASSWORD中查看，没有固定默认口令。登录、刷新恢复与退出均由服务端会话验证。
+本地已有 .env 时跳过生成。打开[家居控制台](http://localhost:8080)，账号名默认admin/member；密码仅在本地被Git忽略的.env的BOOTSTRAP_*_PASSWORD中查看，没有固定默认口令。登录、刷新恢复与退出均由服务端会话验证。
 
-首次演示：在本地.env设置DEMO_MODE=true（只用于非生产虚拟演示），再运行以下两步。种子命令独立于启动，只在没有home空间时创建；已有空间全部保留，不重置、不导入full/blank。
+旧单灯最小示例仅限另建的合成环境。在本地.env设置DEMO_MODE=true（只用于非生产虚拟演示），再运行以下两步。种子命令独立于启动，只在没有home空间时创建；已有空间全部保留，不重置、不导入full/blank。
 
 ```powershell
 docker compose up --build -d --wait
@@ -86,11 +108,19 @@ docker compose exec -T backend python -m scripts.stage5_fixture
 ./scripts/check.ps1 -Python 'C:\Users\21279\AppData\Local\Programs\Python\Python312\python.exe'
 # 检查会停测试项目的在线worker，避免与pytest重复运行模拟器；随后重启测试服务。
 ./start.ps1 -EnvFile .env.test -Python 'C:\Users\21279\AppData\Local\Programs\Python\Python312\python.exe'
-cd frontend
-npm run test:e2e
+# 检查创建了独立单灯样本，浏览器用例还需追加合成设备与绑定
+docker compose --env-file .env.test exec -T backend python -m scripts.stage5_fixture
+$env:E2E_ENV_FILE = '.env.test'
+$env:E2E_EVIDENCE_PREFIX = 'local-' + (Get-Date -Format yyyyMMddHHmmss)
+Set-Location frontend
+npm.cmd ci
+npm.cmd run test:e2e
+Set-Location ..
 ```
 
-本目录已有.env.test并已显式启用DEMO_MODE=true，已有配置不覆盖。统一检查先拒绝非test/*_test/*-test目标，再检查ruff、AST、生成契约是否同步、增量迁移、pytest、前端lint/build，任一失败返回非零。测试只添加合成账号/命令，没有drop/truncate或演示重置。测试fixture只恢复独立测试设备自己的故障配置；不删除测试记录。
+首次验证请使用新建的专用测试项目，已有 .env.test 不覆盖。需要本机 Node 22、npm、Chrome 和 Edge。可设置 CHROME_FOR_TESTING 为受信任的独立 Chrome 可执行文件路径。统一检查拒绝非 test/*_test/*-test 目标，在隔离库上运行 Ruff、层检查、契约对比、迁移、pytest 和前端 lint/build。测试及夹具会增改合成账号、空间、场景、命令和历史，可能改变仿真和接管，不清库，不允许指向日常空间。使用自定义配置时各命令的 EnvFile、--env-file 和 E2E_ENV_FILE 须一致。
+
+复测性能仅使用可替换的、刚导入 full 的独立合成演示项目。先备份报告文件，在 frontend 运行 `node acceptance.mjs .env.demo --synthetic-only`，写入 docs/test-reports/evidence/s8-performance.json（指定 CHROME_FOR_TESTING 时写 s8-performance-stable.json）。会临时加至 50 件、发送控制并留下历史。正常结束恢复空间，异常时检查现场再决定是否显式重导，禁止借用主库。
 
 `python backend/scripts/check_layers.py`默认只读。后端依赖用requirements.lock完整哈希锁定，`python -m pytest`需在backend目录且已显式配置独立测试环境；未配置则拒绝连接。Compose容器内是已验收运行方式。本机后端开发需独立Python3.12环境安装锁文件，显式设置APP_ENV/APP_ORIGIN/COOKIE_SECURE/DB_HOST/DB_PORT/MYSQL_*与初始化账号变量，不猜测数据库。
 
@@ -100,7 +130,7 @@ Bash统一入口为`bash ./scripts/check.sh .env.test`，可用PYTHON指定解�
 
 ## 契约、迁移与可靠性实验
 
-[OpenAPI](docs/contracts/openapi.json)覆盖60个HTTP操作，57个已实现，x-implemented=false的3个后续操作返回501；权限仍先检查。[WS schema](docs/contracts/events.schema.json)包含9种事件，含场景、环境及设置更新。认证、健康和错误响应也有明确schema与示例；UUID和RFC3339格式检查显式启用。
+[OpenAPI](docs/contracts/openapi.json)标注 61 个 HTTP 操作已实现。契约标志只说明接口实现，真实模型分支仍待验证。[WS schema](docs/contracts/events.schema.json)包含9种事件，含场景、环境及设置更新。认证、健康和错误响应也有明确schema与示例；UUID和RFC3339格式检查显式启用。
 
 重新生成契约（从根目录，使用当前后端镜像）：
 
@@ -126,7 +156,7 @@ docker compose --env-file .env.migration.test run --rm --no-deps --build backend
 & 'C:\Users\21279\AppData\Local\Programs\Python\Python312\python.exe' -X utf8 scripts/verify_stage3_restart.py
 ```
 
-full/blank演示重置脚本仍明确返回2，留待T16；启动、测试和迁移不调用它们。
+另可在相同测试环境依次执行 `scripts/verify_stage5_restart.py`、`scripts/verify_stage6_restart.py` 复测延时与授权。三个脚本都会中断测试后端并写入合成数据，勿与其他检查并发运行。
 
 ## 证据、互评与范围
 
@@ -158,7 +188,7 @@ full/blank演示重置脚本仍明确返回2，留待T16；启动、测试和迁
 
 专项测试使用已核对的独立 `.env.test` 和合成数据，模型变量留空。后端测试时停止该测试项目的在线 worker，详见 [T14 报告](docs/test-reports/T14.md)。测试服务启动后在 frontend 运行 `$env:E2E_EVIDENCE_PREFIX='stage7-browser'; npm.cmd run test:e2e -- assistant.spec.js`。每个账号每分钟最多 10 次新解析，短时间重复运行需要等窗口释放。浏览器测试操作合成设备并释放接管，保留确认状态和历史。
 
-[设计](docs/14-第七阶段详细设计.md) · [使用说明](docs/12-用户手册初稿.md) · [模型与降级证据](docs/test-reports/T15.md)。本轮止于 T15。
+[设计](docs/14-第七阶段详细设计.md) · [使用说明](docs/12-用户手册初稿.md) · [模型与降级证据](docs/test-reports/T15.md)。
 
 ## 配置、安全与来源
 
