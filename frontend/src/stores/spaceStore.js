@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { spacesApi } from '../api/spaces';
-import { spaceDocument, newObject, snap } from '../floorplan/adapter';
+import { spaceDocument, newObject } from '../floorplan/adapter';
 import { useDevices } from './deviceStore';
 import { useAuth } from './authStore';
 let timer;
@@ -61,7 +61,6 @@ export const useSpace = create((set, get) => ({
     get().edit(doc => doc.rooms.push(room)); get().select('rooms', room.id);
   },
   update: (group, id, patch) => get().edit(doc => { doc[group] = doc[group].map(item => item.id === id ? {...item, ...patch} : item); }),
-  move: (group, id, x, y) => get().update(group, id, {xCm: snap(x), yCm: snap(y)}),
   remove: () => {
     const selected = get().selected; if (!selected) return;
     get().edit(doc => { doc[selected.group] = doc[selected.group].filter(item => item.id !== selected.id); }); set({selected: null});

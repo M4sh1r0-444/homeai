@@ -1,4 +1,5 @@
 import { useDevices } from '../stores/deviceStore';
+import { formatValue } from '../formatValue';
 
 const labels = {
   automatic_lighting: '低光照自动照明',
@@ -50,7 +51,7 @@ const values = {
 };
 function reading(key, r) {
   const [name, unit] = metrics[key] || [key, ''];
-  const value = typeof r.value === 'boolean' ? (r.value ? '有人' : '无人') : r.value + unit;
+  const value = typeof r.value === 'boolean' ? (r.value ? '有人' : '无人') : formatValue(r.value) + unit;
   return name + ' ' + (r.valid ? value : '无效（' + label(r.reason) + '）');
 }
 const time = (t) => new Date(t).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
@@ -61,7 +62,7 @@ function Decision({ record, device, type }) {
     list
       ?.map(([k, v]) => {
         const cap = type?.capabilities.find((c) => c.key === k);
-        const val = typeof v === 'boolean' ? (v ? '开启' : '关闭') : (values[v] ?? v) + (cap?.unit || '');
+        const val = typeof v === 'boolean' ? (v ? '开启' : '关闭') : (values[v] ?? formatValue(v)) + (cap?.unit || '');
         return (cap?.label || k) + ' ' + val;
       })
       .join('，') || '保持确认状态';
@@ -88,9 +89,9 @@ function Decision({ record, device, type }) {
       )}
       {d.Tin != null && (
         <p>
-          温控　室内 {d.Tin}℃ / 室外 {d.Tout}℃ / 湿度 {d.H}% · {values[d.season] || d.season}（
-          {values[d.seasonSource] || d.seasonSource}） · raw={d.raw ?? '—'}℃ → Tset={d.Tset ?? '—'}℃ ·
-          间隔剩余 {d.remainingSimSeconds ?? 0} 仿真秒
+          温控　室内 {formatValue(d.Tin)}℃ / 室外 {formatValue(d.Tout)}℃ / 湿度 {formatValue(d.H)}% · {values[d.season] || d.season}（
+          {values[d.seasonSource] || d.seasonSource}） · raw={formatValue(d.raw)}℃ → Tset={formatValue(d.Tset)}℃ ·
+          间隔剩余 {formatValue(d.remainingSimSeconds ?? 0)} 仿真秒
         </p>
       )}
       <p>命中规则　{matchedRules.map(label).join('、') || '无'}</p>

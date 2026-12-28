@@ -1,6 +1,45 @@
 import { test, expect } from '@playwright/test';
 import { login, headersFor } from './helpers';
 
+test('T06 仅离开编辑页时确认新草稿，保留后跨页不重复提醒', async ({page}) => {
+  await login(page);
+  const go = name => page.getByRole('link', {name, exact: true}).click();
+  const name = page.getByLabel('物品名称', {exact: true});
+  const original = await name.inputValue();
+  await page.route('**/api/floorplans/home', route => route.request().method() === 'PUT' ? route.abort() : route.continue());
+  await name.fill(original + '草稿');
+  await expect(page.getByTestId('save-status')).toContainText('保存失败');
+  const prompts = [];
+  let accept = false;
+  page.on('dialog', async dialog => {
+    prompts.push(dialog.message());
+    if (accept) await dialog.accept();
+    else await dialog.dismiss();
+  });
+  await go('空间与控制');
+  expect(prompts).toHaveLength(0);
+  await go('环境与温控');
+  expect(prompts).toHaveLength(1);
+  await expect(name).toHaveValue(original + '草稿');
+  accept = true;
+  await go('环境与温控');
+  await expect(page.getByRole('heading', {name:'环境与动态温控'})).toBeVisible();
+  await go('设备与历史');
+  await go('场景与执行');
+  await go('物品管理');
+  await expect(name).toHaveValue(original + '草稿');
+  await go('空间与控制');
+  await go('策略与绑定');
+  expect(prompts).toHaveLength(2);
+  await go('物品管理');
+  await name.fill(original + '再次修改');
+  await go('家庭助手');
+  expect(prompts).toHaveLength(3);
+  await go('空间与控制');
+  await expect(name).toHaveValue(original + '再次修改');
+  await expect(page.getByTestId('save-status')).toContainText('保存失败');
+});
+
 test('T06 布放、保存、移动刷新和服务器冲突保留草稿', async ({page}) => {
   await login(page);
   await expect(page.getByTestId('save-status')).toHaveText('已保存');

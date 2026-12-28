@@ -1,5 +1,11 @@
 import {test,expect} from '@playwright/test';
 import {login,headersFor} from './helpers';
+import {formatValue} from '../src/formatValue';
+
+test('读数最多两位小数，整数、空值、枚举与接近零的负数显示正确',()=>{
+  expect([23.45678,65.125,1000,0,-0.002,null,'auto'].map(formatValue))
+    .toEqual(['23.46','65.13','1000','0','0','—','auto']);
+});
 
 test('环境仿真、暂停、倍速、无效读数与恢复',async({page,browser},info)=>{
   info.annotations.push({type:'browserVersion',description:browser.version()});
@@ -22,6 +28,13 @@ test('环境仿真、暂停、倍速、无效读数与恢复',async({page,browse
   await expect(page.getByTestId('env-presence')).toContainText('有效');
   await page.getByLabel('趋势指标',{exact:true}).selectOption('temperature');
   await expect(page.getByRole('img',{name:'环境真实历史曲线'})).toBeVisible({timeout:12000});
+  const longDecimal=/\d+\.\d{3,}/;
+  await expect(page.getByTestId('env-temperature').locator('strong')).toHaveText(/^-?\d+(\.\d{1,2})?\s*℃$/);
+  await expect(page.getByTestId('env-humidity').locator('strong')).toHaveText(/^\d+(\.\d{1,2})?\s*%$/);
+  const readings=page.locator('.automation-page details table tbody');
+  await expect(readings).toContainText('℃');
+  await expect(readings).not.toContainText(longDecimal);
+  await expect(page.getByTestId('decision-explanation').locator('p').filter({hasText:longDecimal})).toHaveCount(0);
   await page.screenshot({path:`../docs/test-reports/evidence/${process.env.E2E_EVIDENCE_PREFIX||''}t11-${info.project.name}.png`,fullPage:true});
   await page.getByRole('button',{name:'暂停仿真',exact:true}).click();
   await expect(page.getByRole('button',{name:'继续仿真',exact:true})).toBeVisible();

@@ -3,6 +3,7 @@ import { api } from '../api/client';
 import { useAuth } from '../stores/authStore';
 import { useSpace } from '../stores/spaceStore';
 import { DecisionExplanation } from '../components/DecisionExplanation';
+import { formatValue } from '../formatValue';
 
 const metrics = {
   temperature: ['室温', '℃'],
@@ -160,7 +161,7 @@ export function EnvironmentPage() {
                     <small>{label}</small>
                     <strong>
                       {typeof current[m].value === 'number'
-                        ? current[m].value.toFixed(2)
+                        ? formatValue(current[m].value)
                         : current[m].value === null
                           ? '—'
                           : current[m].value
@@ -354,7 +355,7 @@ export function EnvironmentPage() {
                     <td>{local(r.observedAt)}</td>
                     <td>{local(r.simulationAt)}</td>
                     <td>
-                      {String(r.value)} {metrics[metric][1]}
+                      {formatValue(r.value)} {metrics[metric][1]}
                     </td>
                     <td>{r.valid ? '有效' : r.reason}</td>
                   </tr>

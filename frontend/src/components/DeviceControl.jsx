@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useDevices } from '../stores/deviceStore';
 
-export const showValue = (value) => typeof value === 'boolean' ? (value ? '开启' : '关闭') : value === undefined ? '—' : String(value);
+import { formatValue } from '../formatValue';
+
+export const showValue = (value) => typeof value === 'boolean' ? (value ? '开启' : '关闭') : formatValue(value);
 
 export function CapabilityControl({device, capability}) {
   const {pending, connection, controlAvailable, submit} = useDevices();

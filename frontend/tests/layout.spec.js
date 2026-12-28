@@ -1,5 +1,20 @@
 import { test,expect } from '@playwright/test';
 import { login } from './helpers';
+
+test('侧栏仅保留页面导航，两个设备页面仍提供列表和控制面板',async({page})=>{
+  await login(page);
+  const sidebar=page.locator('aside');
+  for(const name of ['空间与控制','设备与历史']){
+    await sidebar.getByRole('link',{name,exact:true}).click();
+    await expect(sidebar.locator('[aria-current=page]')).toHaveText(name);
+    for(const title of ['设备列表','控制面板']){
+      await expect(sidebar.getByRole('link',{name:title,exact:true})).toHaveCount(0);
+      await expect(page.getByRole('heading',{name:title,exact:true})).toBeVisible();
+    }
+    await expect(page.locator('#devices').getByRole('button',{name:'选择设备'}).first()).toBeVisible();
+    await expect(page.locator('#panel').getByTestId('panel-power')).toBeVisible();
+  }
+});
 async function clearTarget(locator){await locator.scrollIntoViewIfNeeded();expect(await locator.evaluate(el=>{const r=el.getBoundingClientRect(),top=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return r.width>0&&r.height>0&&r.x>=0&&r.right<=innerWidth&&r.y>=0&&r.bottom<=innerHeight&&(el===top||el.contains(top));})).toBe(true);}
 
 test('T10 桌面主要入口、关键控件无遮挡与历史三点击路径',async({page,browser},info)=>{
