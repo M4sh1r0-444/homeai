@@ -1,197 +1,267 @@
 # 智能家居系统
 
-单家庭桌面 Web 应用。支持二维建图、类型配置、物品管理、虚拟设备控制与历史、场景、环境联动和家庭助手。[交付索引](docs/交付/README.md) · [用户手册](docs/交付/06-用户手册.md) · [T16 验收](docs/test-reports/T16.md) · [T17 交付核对](docs/test-reports/T17.md)
+一套面向单个家庭的桌面端智能家居 Web 系统。你可以在浏览器中绘制二维户型图、摆放家具与智能设备、实时查看和控制设备状态，并体验动态温控、一键场景、环境自动联动以及自然语言“家庭助手”。
 
-T00～T14 已验收。T02 为占位授权。T15 缺真实模型实测，T16 和 T17 保留前置门，均阻塞。按课程条件 33/35 项通过。A27 的真实提供方路径未执行，N02 在本机达标，缺独立局域网客户端。模拟互评不能代替课程评审。
+系统内置虚拟设备与环境模拟器，无需连接真实硬件即可在本地完整运行。
 
-## 快速演示
+> 更多使用细节可查看 [用户手册](docs/交付/06-用户手册.md) · [现场演示指南](docs/交付/08-答辩与现场演示.md) · [文档总览](docs/交付/README.md)
 
-在仓库根目录用 PowerShell，预先启动 Docker Desktop 的 Linux 引擎。需要 Docker Compose 和 Python 3.12。`$py` 指向本机实际解释器。默认演示使用独立项目 homeai-demo、库 homeai_demo 和本地端口 8082。运行前确认 Docker 指向本机，确认目标端口及项目名未被其它服务占用。
+---
+
+## 核心功能一览
+
+- **二维户型绘制与物品管理**：在 2D 画布上画房间、画墙、拖拽和旋转家具（支持 20cm 网格吸附与端点捕捉、撤销/重做、自动保存）；支持按房间/类别/关键字筛选物品、列表与平面图双向定位，以及空间配置 JSON 的批量导入导出。
+- **配置驱动的类型扩展**：管理员可在界面中新增自定义设备类型（如加湿器）、设置开关/数值/枚举能力并创建家具模板；拖入平面图后，控制面板会自动生成对应控件，无需修改代码。
+- **设备实时控制与历史追踪**：支持灯、空调、窗帘等设备的实时控制，平面图、设备列表和控制面板三处状态实时同步；支持查看设备状态历史曲线、断线自动重连/轮询降级，以及管理员侧的模拟故障注入（离线、慢响应、失败）。
+- **环境仿真与动态舒适温控**：内置温度、湿度、光照、人体存在四类虚拟传感器和室外温度模型，支持倍速仿真与读数注入；空调目标温度根据季节、室内外温度与湿度动态计算，配合滞回区间和最短启停保护避免频繁开关。
+- **一键场景与冲突仲裁**：内置“回家”“离家”“睡眠”三种场景，并支持可视化新建自定义场景（含前置条件、延时动作与持续温控）。当多个指令冲突时，系统按 **安全 > 手动控制 > 一键场景 > 环境自动** 的优先级自动仲裁，提供手动接管倒计时、“恢复自动”按钮以及透明的决策日志。
+- **家庭助手（自然语言控制）**：用日常中文控制设备或触发场景（例如“把客厅空调调到26度”“执行睡眠模式”）。默认内置本地关键词解析，也支持在后端接入 OpenAI 兼容大模型；遇到歧义会自动追问澄清，涉及多台设备或边界温度时会弹出预览并要求二次确认。
+
+---
+
+## 快速开始
+
+### 环境准备
+
+- **Docker Desktop**（开启 Linux 容器引擎，自带 Docker Compose）
+- **Python 3.12**（用于运行本地配置生成与启动校验脚本）
+
+> **提示**：如果本机默认的 `python` 命令不是 Python 3.12（例如指向其他软件自带的 Python），在下面的 PowerShell 命令中加上 `-Python <你的Python3.12路径>`，或在 Bash 中设置 `PYTHON=<你的Python3.12路径>` 即可。
+
+### 方式一：一键体验完整演示环境（推荐）
+
+演示环境使用独立的 Docker Compose 项目 `homeai-demo`、独立数据库 `homeai_demo` 和本地端口 **`8082`**，默认开启虚拟演示与故障模拟功能，不会影响其他环境。
+
+**Windows (PowerShell)：**
 
 ```powershell
-Set-Location D:\homeai
-$py = "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"
-# 仅首次生成。已有文件时先检查目标，跳过生成
-& $py -X utf8 scripts/configure.py --demo
-./start.ps1 -EnvFile .env.demo -Python $py
-# 仅在明确要替换演示内容时执行
-./scripts/demo.ps1 -Profile full -EnvFile .env.demo -Python $py
+# 1. 首次运行：生成本地演示配置 .env.demo（自动生成随机密码，不覆盖已有文件）
+python -X utf8 scripts/configure.py --demo
+
+# 2. 构建并启动 MySQL、后端和前端服务
+./start.ps1 -EnvFile .env.demo
+
+# 3. 导入完整演示数据（包含客厅户型、7 台设备、传感器绑定与 3 个内置场景）
+./scripts/demo.ps1 -Profile full -EnvFile .env.demo
 ```
 
-**导入会替换当前演示空间、场景、绑定、策略和仿真输入，归档旧设备并取消未发送动作。保留账号、类型库和历史。未保存修改会丢失，操作无法撤销。** 先备份、关闭编辑页。核对打印的项目、库、档位和地址，逐字输入现场显示的确认串。其他输入或 EOF 取消。前后端短暂停止，成功后等待服务恢复。仅接受本机 development、DEMO_MODE=true、项目名以 `-demo` 结尾且库名以 `_demo` 结尾的独立目标。启动、迁移和测试均不调用导入。
+**macOS / Linux / Git Bash：**
 
-- `full` 创建合成客厅、墙、沙发、灯、空调、窗帘、四种传感器、绑定和三个场景。打开 [演示台](http://localhost:8082)，以 admin 登录，使用本机 .env.demo 的初始化口令。普通成员是 member。先看“实时连接”，再按 [现场步骤](docs/交付/08-答辩与现场演示.md) 运行。不同 localhost 端口共享同名 cookie，请分开浏览器配置。
-- 从零建图时另行执行 `./scripts/demo.ps1 -Profile blank -Python $py` 并再次核对影响。已有空间时改用“绘制房间”。Bash 可用 `bash ./start.sh .env.demo`、`bash ./scripts/demo.sh full .env.demo` 或 `bash ./scripts/demo.sh blank .env.demo`，用 PYTHON 指定解释器。
-- 日常恢复只运行 `docker compose --env-file .env.demo up -d --wait`。用 `docker compose --env-file .env.demo ps` 和 [健康检查](http://localhost:8082/api/health) 确认，登录后核对版本及历史。停用时 `docker compose --env-file .env.demo stop`。不要删除卷。误重置须从事前的卷备份在独立项目恢复，空间导出无法还原历史和场景。完整卷恢复未实测。
-
-单房间、单灯的真实链路为页面→API→策略→控制→进程内虚拟设备→MySQL→WebSocket→页面。平面图、设备列表、面板共享deviceStore，确认值与pending分开；HTTP202仅受理。支持灯的开关/亮度/色温、持久requestId幂等、每设备串行、三次实际下发、超时、迟到ACK、断线轮询、未完成命令刷新与后端恢复。
-
-## 启动与显式单灯种子
-
-前置：Docker Desktop Linux引擎、Compose。后端Python3.12单worker，前端React19/Vite/JavaScript/Zustand；MySQL8.0.44。本机PATH的python属于LibreOffice，以下使用实测独立解释器，不改变全局PATH。
-
-```powershell
-Set-Location D:\homeai
-# 仅在没有.env时运行；生成随机配置，不输出口令，不覆盖已有文件。
-& 'C:\Users\21279\AppData\Local\Programs\Python\Python312\python.exe' -X utf8 scripts/configure.py
-./start.ps1 -Python 'C:\Users\21279\AppData\Local\Programs\Python\Python312\python.exe'
+```bash
+python3 -X utf8 scripts/configure.py --demo
+bash ./start.sh .env.demo
+bash ./scripts/demo.sh full .env.demo
 ```
 
-本地已有 .env 时跳过生成。打开[家居控制台](http://localhost:8080)，账号名默认admin/member；密码仅在本地被Git忽略的.env的BOOTSTRAP_*_PASSWORD中查看，没有固定默认口令。登录、刷新恢复与退出均由服务端会话验证。
+启动完成后，在浏览器打开 **`http://localhost:8082`** 登录即可体验：
 
-旧单灯最小示例仅限另建的合成环境。在本地.env设置DEMO_MODE=true（只用于非生产虚拟演示），再运行以下两步。种子命令独立于启动，只在没有home空间时创建；已有空间全部保留，不重置、不导入full/blank。
+- **默认账号**：管理员为 `admin`，普通成员为 `member`。
+- **登录密码**：出于安全考虑，没有固定默认密码。请在项目根目录打开本地生成的 `.env.demo` 文件，查看 `BOOTSTRAP_ADMIN_PASSWORD` 和 `BOOTSTRAP_MEMBER_PASSWORD`。
+- **连接确认**：登录后看顶部状态栏显示“实时连接”，即可开始操作或参考 [现场演示指南](docs/交付/08-答辩与现场演示.md) 逐步体验。
+
+### 方式二：日常独立启动（从空白空间开始）
+
+如果你想从零搭建自己的家庭空间，可以使用默认应用配置（独立数据库 `homeai_app`、本地端口 **`8080`**，默认关闭演示故障注入）：
 
 ```powershell
-docker compose up --build -d --wait
-docker compose exec -T backend python -m scripts.seed_single_light
+# 1. 首次运行：生成本地配置 .env
+python -X utf8 scripts/configure.py
+
+# 2. 启动服务（与 docker compose up --build -d 等价）
+./start.ps1
 ```
 
-启动等价入口是`docker compose up --build -d`、`./start.ps1`或`bash ./start.sh`。迁移和账号初始化只增量执行；已有密码/角色/会话不覆盖。只有前端绑定127.0.0.1:8080，MySQL/后端不发布主机端口。`docker compose stop`保留持久卷。不要删除卷排查普通启动问题，也不要修改已有库的连接口令来尝试初始化。
+> Bash 用户可执行 `bash ./start.sh`。启动后访问 **`http://localhost:8080`**，密码在本地 `.env` 中查看。登录后点击“创建空白空间”即可开始绘图。
 
-APP_ORIGIN必须是浏览器实际访问的单一origin，如http://localhost:8080，不带末尾斜杠；改用127.0.0.1或改端口须同步该值。HTTPS必须COOKIE_SECURE=true，production拒绝HTTP。实际TLS部署尚未验证。
+### 切换演示预设与日常启停
 
-## 第六阶段 E1 仲裁与接管
+- **导入演示预设（仅限独立演示环境 `.env.demo`）**：
+  - 导入完整客厅样例：`./scripts/demo.ps1 -Profile full`（Bash：`bash ./scripts/demo.sh full`）
+  - 切换为空白画布（保留账号和类型库，适合演示从零建图）：`./scripts/demo.ps1 -Profile blank`（Bash：`bash ./scripts/demo.sh blank`）
+  - **注意**：导入预设会替换当前演示环境的空间布局、场景、绑定、策略与仿真输入，归档旧设备并取消未发送动作，同时保留账号、类型库和历史记录。操作前请先关闭编辑页面，脚本会打印目标项目并要求**逐字输入确认串**后才执行，普通启动和迁移永远不会自动清空或重置数据。
+- **日常重启与停止**：
+  - 恢复运行：`docker compose --env-file .env.demo up -d --wait`（普通环境省略 `--env-file .env.demo`）
+  - 检查状态：`docker compose --env-file .env.demo ps`，或访问 `http://localhost:8082/api/health`
+  - 安全停止：`docker compose --env-file .env.demo stop`（**保留数据库卷**，排查常规启动问题时请不要删除数据卷）
+- **浏览器 Cookie 提示**：浏览器在同一 `localhost` 域名下会跨端口共享同名会话 Cookie。如果同时打开 `8080` 和 `8082` 等多个本地环境，请使用不同的浏览器配置文件或无痕/隐私窗口。
 
-沿用下方环境与场景演示数据，或由管理员在「策略与绑定」为房间选择受控设备、能力和传感器。普通成员可以查看配置、操作设备及恢复自动。保存阈值后下一轮生效。修改绑定需等待新读数，移动设备后请核对失效提示并重新保存。
+---
 
-- 在「环境与温控」注入有人和 0 lx，执行「睡眠」，查看照明命中和场景接管的抑制原因。
-- 夏季室温 26℃、室外 30℃、湿度 80% 时手动关闭空调，在设备面板查看真实时间倒计时。点击「恢复自动」后按新读数判断，最短启停间隔结束前仍会等待。
-- 在「环境与温控」筛选设备，查看最近 12 次决策变化。设备最终状态以确认回写为准。
+## 页面导览与上手体验
 
-参见[第六阶段设计](docs/13-第六阶段详细设计.md)、[操作手册](docs/12-用户手册初稿.md)、[T13 验收证据](docs/test-reports/T13.md)和[模拟互评](docs/reviews/T13-组员互评.md)。使用原有 0005 迁移，无新增环境变量。独立测试服务就绪后在 frontend 执行 `npm run test:e2e -- arbitration.spec.js`，先将环境变量 `E2E_EVIDENCE_PREFIX` 设为 `t13-browser`，避免覆盖旧报告。该测试会修改独立库的仿真输入和设备状态，结束时恢复配置并暂停仿真。
+系统提供管理员（`admin`）和普通成员（`member`）两种角色：普通成员可以查看所有页面、手动控制设备、触发场景、使用家庭助手和恢复自动；管理员额外拥有编辑户型、管理类型、配置场景/阈值、调整环境仿真和注入模拟故障的权限。
 
-## 第五阶段环境与场景演示
+| 页面入口 | 路径 | 主要用途与体验建议 |
+|---|---|---|
+| **空间与控制** | `/home` | 主工作台。左侧为家具/设备类型库，中间为 2D 平面图画布，右侧为属性与控制面板。可画房间/画墙、拖入家具、点击设备实时调节开关/亮度/色温/温度/窗帘开合度。 |
+| **物品管理** | `/items` | 以列表形式查看全部家具与设备，支持按房间、类别、关键字筛选及在平面图中快速定位；支持完整空间 JSON 导出与“校验 → 预览 → 确认提交”的批量追加导入。 |
+| **设备与历史** | `/devices` | 集中查看设备在线状态、当前确认值、最近更新时间与历史记录（数值能力展示折线图，开关/枚举展示事件记录），可勾选查看已归档设备的历史。 |
+| **类型管理** | `/types` | 管理员可注册新设备类型与能力（如新增带 `power` 和 `humidity_target` 的加湿器）并创建家具模板，保存后回到首页即可拖放和控制，无需改动代码。 |
+| **场景与执行** | `/scenes` | 一键执行“回家”“离家”“睡眠”或新建“观影模式”等自定义场景，实时追踪每个动作的进度与结果，支持取消尚未发出的延时动作。离家模式会自动检查是否全屋无人。 |
+| **环境与温控** | `/environment` | 查看各房间温湿度、光照、人体存在及室外温度，支持暂停、1/10/60 倍速仿真、载入高温高湿/睡眠冲突场景和临时读数注入；下方提供清晰的规则命中与仲裁决策日志。 |
+| **家庭助手** | `/assistant` | 输入自然语言下发指令，例如“打开客厅灯”“把客厅空调调到26度”“把空调调到17度，把窗帘开合40%”。可随时切换“自动”或“仅关键词”模式。 |
+| **策略与绑定** | `/settings` | 管理员配置温控参数、光照/湿度阈值、接管时长、规则优先级，以及每个房间对应的灯、空调、窗帘和传感器绑定；修改保存后下一轮求值立即生效，无需重启。 |
 
-现有单灯空间可显式追加合成配置（DEMO_MODE=true，非生产；无空间/房间则先建立）：
+> **小知识——为什么点击开关后会先显示“发送中”？**  
+> 本系统坚持以服务端确认状态为准。点击按钮后，后端会先返回受理凭证（HTTP 202），界面在控件旁显示目标值与“发送中”，原确认状态保持不变；待虚拟设备回执写入数据库并通过 WebSocket 推送后，平面图、设备列表和控制面板三处才同步更新。管理员可在右上角故障模拟器中测试“离线 / 失败 / 慢响应”，观察超时、重试、迟到回执和断网轮询的完整反馈。
+
+---
+
+## 可选配置：为家庭助手接入大模型
+
+家庭助手默认工作在“自动”模式：当未配置外部模型时，会自动降级到本地**关键词解析**并明确提示原因，开箱即可离线使用；用户也可以在页面中手动切换为“仅关键词”模式。
+
+如果你有可用的 OpenAI 兼容大模型接口，只需在本地 `.env` 或 `.env.demo` 中填入以下三个环境变量（均为后端私有配置，不会写入数据库或前端代码）：
+
+| 环境变量 | 说明 |
+|---|---|
+| `NL_MODEL_URL` | OpenAI 兼容的完整 `https://` Chat Completions 接口地址（含路径，不带查询参数和用户信息） |
+| `NL_MODEL_KEY` | 接口提供方签发的 Bearer API 密钥（仅填密钥本身） |
+| `NL_MODEL_NAME` | 模型 ID（需支持返回 JSON 对象） |
+
+修改配置后，重新构建并启动前后端容器即可生效（保留原有数据库卷）：
 
 ```powershell
-docker compose exec -T backend python -m scripts.stage5_fixture
+docker compose --env-file .env.demo up -d --build --wait backend frontend
 ```
 
-该命令仅向第一个现有房间追加标注“第五阶段演示”的灯、空调、窗帘与四类传感器，保存语义绑定和三个内置场景；重复运行保留既有配置，不清库，不改已有物品或其状态。其他房间缺人体绑定时离家仍阻止；可在「策略与绑定」为其他房间补充人体传感器。
+**安全与降级说明**：
+- 模型仅负责将自然语言解析为结构化意图，不能直接控制设备或执行代码；所有动作仍由后端统一完成实体匹配、权限校验、参数范围检查与风险二次确认。
+- 请求总超时为 3 秒，不重试、不跟随重定向；配置缺失、网络错误、超时或输出不合规范时自动降级到关键词模式。
+- 启用外部模型时会向接口发送当前指令及房间名、设备名、能力列表和场景名称，请使用合成数据演示，避免输入个人隐私。
+- 提示：本仓库默认不附带外部模型密钥，真实第三方模型接口的解析效果需由使用者配置自身凭据后实测验证。
 
-合成布放会避开已有图元及编辑器的标签点击区域；如果沿用本轮早期的密集演示布局，可显式加`--repair-layout`，仅重排这7个仍带原演示名称的合成实例，保持ID、设备关联和状态。它仍走FloorplanService，不改变允许家具重叠的业务规则。
+---
 
-1. 一级“环境与温控”：暂停→高温高湿配置（seed42）→60倍→继续。检查室温、湿度、环境光、人体、室外温度及有效性；真实时间/仿真时间独立显示。历史来自MySQL，主要解释含raw、最终合法Tset、季节来源、滞回与间隔。完整[升温开机→降温关机轨迹](docs/test-reports/evidence/t11-curve.png)来自固定时钟+真实虚拟Gateway ACK实验，不是实测房屋。
-2. 一级“场景与执行”：分别执行回家、睡眠、离家，观察执行号与逐动作进度。离家有人或人体无效会拒绝；演示时在环境页明确注入有效无人读数，持续60真实秒。执行不依赖页面停留。
-3. 管理员“新增场景”：名称观影模式，灯亮度20%、power=true，窗帘position=0；可加AND条件、0～3600真实秒延时或动态舒适温控引用。保存后立即执行，无需重启。编辑不改变已接受执行的快照。
-4. 选择执行记录可恢复动作、参数、实际配置版本、状态、原因与命令号。“取消未发送动作”不撤销在途命令。场景温控在执行结束后继续至自身租约到期；手动、新场景或恢复自动终止旧控制器，后续温控输出不续租。
-5. 只在独立测试服务上运行`python -X utf8 scripts/verify_stage5_restart.py`，验证真实SIGKILL、75秒停机、延时恢复/expired/superseded、暂停时钟/随机状态/runtime/controller保留及同号无副作用。脚本拒绝非显式测试目标。
+## 技术栈与项目结构
 
-结果见[T11报告](docs/test-reports/T11.md)、[T12报告](docs/test-reports/T12.md)、[第五阶段详细设计](docs/11-第五阶段详细设计.md)和[用户手册初稿](docs/12-用户手册初稿.md)。[T11互评](docs/reviews/T11-组员互评.md)、[T12互评](docs/reviews/T12-组员互评.md)均为“根据组员分工生成的模拟互评草稿”。
+### 技术栈
 
-## 第四阶段完整演示（仍适用）
+| 模块 | 选型 | 说明 |
+|---|---|---|
+| 前端 | React 19 + Vite 8 + JavaScript + Zustand | 单一 `deviceStore` 管理设备实时状态，保证多视图一致 |
+| 平面图 | 自研 SVG 2D 编辑器 | 厘米坐标系、网格/端点捕捉、实时状态叠加，不混入设备运行态 |
+| 后端 | Python 3.12 + FastAPI + SQLAlchemy + Pydantic | 异步单 worker 服务，同时运行调度器与虚拟设备仿真 |
+| 数据库 | MySQL 8.0 + Alembic | 统一增量迁移脚本，持久化空间、设备状态、命令与决策日志 |
+| 实时通信 | WebSocket (`/ws/state`) + 轮询降级 | 推送设备、命令、场景、环境与配置变更，断线自动重连并全量对齐 |
+| 部署 | Docker Compose + Nginx 同源代理 | 前端静态资源与 `/api`、`/ws` 同源代理，仅前端监听本机端口 |
 
-1. 登录后进入“空间与控制”。新安装若尚无空间，可显式“创建空白空间”；已有home不会覆盖。画房间和墙，支持20cm网格、端点捕捉；默认单灯空间如已占满房间范围，应编辑/删除原房间后再绘制新房间，删除房间保留家具。
-2. 从本地类型卡拖入灯/空调/窗帘/普通家具/只读传感器，或用布放类型下拉。拖动、旋转、属性编辑后等待800ms自动保存；顶部显示状态。刷新恢复。静态属性和房间归属不含设备实时状态。
-3. “物品管理”可搜索、按房间/类别取交集，新增、编辑、删除及在图中定位；图选中也高亮物品行。删除关联设备会归档并保留历史；已保存删除的撤销恢复为新图元和新设备，界面提示。
-4. “类型管理”先注册加湿器设备类型：power布尔、humidity_target数值，例如20～80、步长5、默认50；再创建关联家具模板，选generic本地图。回首页布放，面板自动生成开关和滑块/输入，设55，收到真实ACK后刷新仍55。无需改通用代码。已使用能力结构不允许改，归档保留旧实例。
-5. “物品管理”上传JSON→校验并预览→核对新增数量→确认提交。仅追加、同尺寸；任一错误整体拒绝。完整导出按钮下载homeai-space.json，不含实时状态/历史/凭据。现有600×500空间可先上传[合成追加样例](docs/examples/stage4-追加导入样例.json)演示成功预览和提交；同一文件重复导入会因ID冲突拒绝。向同一空间直接导回会因ID冲突拒绝；应使用独立空白同尺寸空间。冲突时“导出本地草稿”用于恢复本地几何，格式不同于可移植完整导出。
-6. 控制面板点“查看历史”（首页1次点击），或一级“设备与历史”。数值来自真实ACK变化记录；布尔/枚举为事件表，空历史有说明；可按能力/上海时间/页查询。勾选“包含归档设备”可查旧设备历史。离线显示最后确认值并禁用控制，故障功能明确是虚拟演示。
-7. 用两个标签编辑同一空间：一个保留草稿，另一个先保存，旧版本返回409。草稿可导出或明确选择重新加载。断网保存失败保留草稿，恢复后重试；首次读取失败不会提交空图。
+### 目录结构与分层架构
 
-## 控制与故障演示
+```text
+.
+├── frontend/                   前端应用
+│   ├── src/
+│   │   ├── pages/              各业务页面
+│   │   ├── components/         通用控件、控制面板、弹窗等组件
+│   │   ├── floorplan/          自研 SVG 2D 平面图模块
+│   │   ├── stores/             前端状态管理（含共享 deviceStore）
+│   │   └── api/                集中式 HTTP / WebSocket 客户端
+│   └── tests/                  Playwright 端到端测试套件
+├── backend/                    后端应用
+│   ├── app/
+│   │   ├── api/                接口层：HTTP 路由、WebSocket、登录鉴权与协议转换
+│   │   ├── services/
+│   │   │   ├── strategy/       策略层：场景求值、动态温控、冲突仲裁、意图解析
+│   │   │   ├── control/        控制层：指令编排、延时调度、串行队列、重试与状态回写
+│   │   │   ├── device/         设备层：DeviceGateway 抽象、虚拟设备与环境模拟器
+│   │   │   └── catalog/        管理用例：FloorplanService 空间唯一写入口、类型与认证管理
+│   │   ├── data/               数据层：Repository 协议与 ORM 实现、事务与 Alembic 迁移
+│   │   ├── models/             领域 DTO 与 Pydantic 报文模型（不依赖 ORM）
+│   │   └── core/               环境配置、安全原语、事件总线与依赖装配
+│   ├── scripts/                静态层检查、契约导出、数据库迁移等工具脚本
+│   └── tests/                  pytest 单元、契约与集成测试
+├── scripts/                    配置生成、环境校验、演示切换与统一检查脚本
+├── sql/                        数据库表结构与迁移说明
+├── docs/                       接口契约、架构图、用户手册与课程文档
+├── docker-compose.yml          容器编排定义
+├── start.ps1 / start.sh        一键启动脚本（PowerShell / Bash）
+└── .env.example                环境变量模板
+```
 
-1. 登录，等待“实时连接”；选择客厅灯，点“开关：开启/关闭”。pending显示目标和requestId，三处仍为旧确认值；执行确认后三处一致，刷新保留。
-2. 设置亮度/色温。控件来自能力元数据；同能力pending期间禁用重复提交。失败后再次点击使用新requestId，自动重试沿用原号。
-3. 管理员在“模拟器·故障注入”选择离线、失败、慢响应（60秒），结束后点“清除模拟故障”。离线禁用新控制；明确失败与超时分别显示。慢响应在约900ms ACK预算后timeout，迟到ACK仍可更新真实设备状态，命令仍保留timeout。
-4. 网络断开时显示重连；两次WS失败后每2秒轮询，恢复快照后回到实时。命令详情独立查询，不按物理目标值猜成功。超过8秒尚无终态时改为“结果待核对”，不会无限显示发送中。
-5. 刷新会查询自己的未完成请求并继续追踪原requestId，不重新提交。后端重启恢复pending/sent，状态和命令版本不重置。
+**五层单向依赖规则**：所有设备控制（手动操作、一键场景、环境自动联动、家庭助手）都经由统一入口单向流动：
 
-## 独立测试与统一检查
+```text
+前端页面 ──▶ api（接口层） ──▶ strategy（策略层） ──▶ control（控制层） ──▶ device（设备层）
+```
 
-测试与应用使用不同项目、网络、数据库和卷：应用homeai-stage2/homeai_app/8080，常规测试homeai-stage2-test/homeai_test/8081，空库迁移homeai-migration-test/homeai_migration_test。不能借用主机MySQL80，也不能清理用户或演示库。
+- 空间与类型修改统一经过 `FloorplanService`（`catalog`），在同一数据库事务内同步平面图文档与物品/设备关联，不把实时设备状态写入平面图文档。
+- 业务服务通过抽象协议访问数据层，禁止直接导入 ORM 实体或跨层调用；依赖约束由 `backend/scripts/check_layers.py` 自动检查。
+
+---
+
+## 开发与测试命令
+
+为防止测试误改日常数据或演示数据，测试使用独立的配置文件 `.env.test`（独立 Compose 项目与测试数据库 `homeai_test`、本地端口 **`8081`**），检查脚本会自动拒绝非测试环境目标。
+
+### 常用命令速查
+
+| 场景 | Windows (PowerShell) | macOS / Linux / Git Bash |
+|---|---|---|
+| 一键启动（日常） | `./start.ps1` 或 `docker compose up --build -d` | `bash ./start.sh` 或 `docker compose up --build -d` |
+| 一键启动（演示） | `./start.ps1 -EnvFile .env.demo` | `bash ./start.sh .env.demo` |
+| 导入完整演示数据 | `./scripts/demo.ps1 -Profile full` | `bash ./scripts/demo.sh full` |
+| 重置为空白演示画布 | `./scripts/demo.ps1 -Profile blank` | `bash ./scripts/demo.sh blank` |
+| 一键代码检查与后端测试 | `./scripts/check.ps1` | `bash ./scripts/check.sh` |
+| 静态分层依赖检查 | `python backend/scripts/check_layers.py` | `python3 backend/scripts/check_layers.py` |
+| 单独运行后端测试 | `cd backend` 后 `python -m pytest`（需先配置独立测试库环境） | 同左 |
+| 前端安装 / 检查 / 构建 | `cd frontend` 后依次 `npm ci`、`npm run lint`、`npm run build` | 同左 |
+| 端到端浏览器测试 | `cd frontend` 后 `npm run test:e2e`（需先启动测试服务） | 同左 |
+
+### 运行自动化检查与端到端测试
+
+端到端测试需要本机安装 **Node 22**、**npm**、**Chrome** 和 **Edge**。
 
 ```powershell
-# 仅首次：生成独立测试配置，显式开启测试用模拟故障。
-& 'C:\Users\21279\AppData\Local\Programs\Python\Python312\python.exe' -X utf8 scripts/configure.py --test
-./scripts/check.ps1 -Python 'C:\Users\21279\AppData\Local\Programs\Python\Python312\python.exe'
-# 检查会停测试项目的在线worker，避免与pytest重复运行模拟器；随后重启测试服务。
-./start.ps1 -EnvFile .env.test -Python 'C:\Users\21279\AppData\Local\Programs\Python\Python312\python.exe'
-# 检查创建了独立单灯样本，浏览器用例还需追加合成设备与绑定
+# 1. 首次运行：生成独立测试配置 .env.test（端口 8081，不覆盖已有文件）
+python -X utf8 scripts/configure.py --test
+
+# 2. 运行统一检查（依次执行 Ruff、分层检查、契约校验、数据库迁移、pytest、前端 lint 与 build）
+./scripts/check.ps1
+
+# 3. 启动测试服务（统一检查期间会暂停在线测试 worker，运行 E2E 前需重新拉起）
+./start.ps1 -EnvFile .env.test
+
+# 4. 向测试库补充自动化场景与传感器的虚拟测试样本（幂等追加，不清空库）
 docker compose --env-file .env.test exec -T backend python -m scripts.stage5_fixture
-$env:E2E_ENV_FILE = '.env.test'
-$env:E2E_EVIDENCE_PREFIX = 'local-' + (Get-Date -Format yyyyMMddHHmmss)
+
+# 5. 运行 Playwright 端到端测试
+$env:E2E_ENV_FILE = ".env.test"
+$env:E2E_EVIDENCE_PREFIX = "local-" + (Get-Date -Format yyyyMMddHHmmss)
 Set-Location frontend
-npm.cmd ci
-npm.cmd run test:e2e
+npm ci
+npm run test:e2e
 Set-Location ..
 ```
 
-首次验证请使用新建的专用测试项目，已有 .env.test 不覆盖。需要本机 Node 22、npm、Chrome 和 Edge。可设置 CHROME_FOR_TESTING 为受信任的独立 Chrome 可执行文件路径。统一检查拒绝非 test/*_test/*-test 目标，在隔离库上运行 Ruff、层检查、契约对比、迁移、pytest 和前端 lint/build。测试及夹具会增改合成账号、空间、场景、命令和历史，可能改变仿真和接管，不清库，不允许指向日常空间。使用自定义配置时各命令的 EnvFile、--env-file 和 E2E_ENV_FILE 须一致。
+> **提示**：
+> - 如需在测试容器外单独运行 `cd backend` + `python -m pytest`，请先在独立的 Python 3.12 虚拟环境中按 `backend/requirements.lock` 安装依赖，并显式设置独立的测试数据库环境变量（未显式配置时测试会拒绝连接）。
+> - 修改后端 API 报文或路由后，可使用下述命令同步更新接口契约（在项目根目录执行）：
+>   ```powershell
+>   docker compose --env-file .env.test run --rm --no-deps --volume "$((Get-Location).Path -replace '\\','/')/docs/contracts:/contracts" backend python -m scripts.export_contracts --output /contracts
+>   ```
+> - 前端本地热更新开发可执行 `cd frontend && npm run dev`，开发代理默认指向 `http://127.0.0.1:8000`，需同时启动对应 `APP_ORIGIN` 的本地后端。
 
-复测性能仅使用可替换的、刚导入 full 的独立合成演示项目。先备份报告文件，在 frontend 运行 `node acceptance.mjs .env.demo --synthetic-only`，写入 docs/test-reports/evidence/s8-performance.json（指定 CHROME_FOR_TESTING 时写 s8-performance-stable.json）。会临时加至 50 件、发送控制并留下历史。正常结束恢复空间，异常时检查现场再决定是否显式重导，禁止借用主库。
+---
 
-`python backend/scripts/check_layers.py`默认只读。后端依赖用requirements.lock完整哈希锁定，`python -m pytest`需在backend目录且已显式配置独立测试环境；未配置则拒绝连接。Compose容器内是已验收运行方式。本机后端开发需独立Python3.12环境安装锁文件，显式设置APP_ENV/APP_ORIGIN/COOKIE_SECURE/DB_HOST/DB_PORT/MYSQL_*与初始化账号变量，不猜测数据库。
+## 安全、边界与来源说明
 
-前端独立入口：`cd frontend`后`npm ci`、`npm run lint`、`npm run build`、`npm run dev`。Vite开发代理默认127.0.0.1:8000，需显式启动本地后端并配置相符origin；本机双进程开发未作为本轮验收入口。
+- **安全机制**：所有密钥和数据库连接参数仅从环境变量读取，`.env*`、数据库卷和构建缓存均不纳入版本控制。登录会话使用 `HttpOnly`、`SameSite=Strict` Cookie，写接口校验 `X-CSRF-Token`，HTTP 与 WebSocket 均校验同源 `Origin`。密码经加盐哈希存储，日志不记录 token 或密钥。
+- **使用边界**：
+  - 当前版本专注于单家庭桌面端（1366×768 及以上分辨率）与进程内虚拟设备仿真，暂不包含真实硬件接入、手机端适配、多租户或 3D 视图。
+  - 后端设计为单 worker 模式（保证进程内设备仿真、调度与状态一致性）。
+  - `APP_ORIGIN` 必须与浏览器实际访问的地址完全一致（不含末尾斜杠）；如部署到 HTTPS 环境，必须前置 TLS 反向代理并将 `COOKIE_SECURE` 设为 `true`（`APP_ENV=production` 时拒绝明文 HTTP）。
+- **开源与素材声明**：
+  - 2D 平面图编辑器为项目自研 SVG 实现，未复制 Home3D / `Home_View` 的代码或资源。
+  - 系统内的家具、设备示意图和图标均为本地自绘，不依赖外部图床，也不分发第三方字体文件。
+  - 前后端依赖版本分别由 `frontend/package-lock.json` 和 `backend/requirements.lock` 锁定管理。
 
-Bash统一入口为`bash ./scripts/check.sh .env.test`，可用PYTHON指定解释器。PowerShell完整成功路径已实测；Bash更新后的语法与拒绝非测试目标需以报告实际结果为准，不冒充Linux端整套再验收。
+---
 
-## 契约、迁移与可靠性实验
+## 文档导航
 
-[OpenAPI](docs/contracts/openapi.json)标注 61 个 HTTP 操作已实现。契约标志只说明接口实现，真实模型分支仍待验证。[WS schema](docs/contracts/events.schema.json)包含9种事件，含场景、环境及设置更新。认证、健康和错误响应也有明确schema与示例；UUID和RFC3339格式检查显式启用。
-
-重新生成契约（从根目录，使用当前后端镜像）：
-
-```powershell
-docker compose --env-file .env.test run --rm --no-deps --volume "D:/homeai/docs/contracts:/contracts" backend python -m scripts.export_contracts --output /contracts
-```
-
-检查模式为`--check`，不修改文件；统一检查只读挂载contracts并拒绝契约漂移。修改DTO/端点时同时更新契约、src/api消费者与测试。空间导入/导出采用独立可移植DTO，业务已由T09完成。
-
-空库验证需新的独立目标，脚本遇到已有表会拒绝，不自动清库：
-
-```powershell
-& 'C:\Users\21279\AppData\Local\Programs\Python\Python312\python.exe' -X utf8 scripts/configure.py --migration-test
-docker compose --env-file .env.migration.test up -d --wait mysql
-docker compose --env-file .env.migration.test run --rm --no-deps --build backend python -m scripts.verify_migrations
-```
-
-本目录的迁移验证库已使用，不能再次声称为空库；原始成功证据保留。后续空库实验应新建显式配置的独立项目，保留既有数据。
-
-真实强制重启实验只接受独立测试配置，会SIGKILL测试后端、恢复服务并检查会话/状态/命令/回执：
-
-```powershell
-& 'C:\Users\21279\AppData\Local\Programs\Python\Python312\python.exe' -X utf8 scripts/verify_stage3_restart.py
-```
-
-另可在相同测试环境依次执行 `scripts/verify_stage5_restart.py`、`scripts/verify_stage6_restart.py` 复测延时与授权。三个脚本都会中断测试后端并写入合成数据，勿与其他检查并发运行。
-
-## 证据、互评与范围
-
-- [T06报告](docs/test-reports/T06.md)、[T07报告](docs/test-reports/T07.md)、[T08报告](docs/test-reports/T08.md)、[T09报告](docs/test-reports/T09.md)：分任务实际证据；[T10报告](docs/test-reports/T10.md)含完整后端72项、四配置浏览器84项及最终展示20项复验和应用数据保留证据。
-- [第四阶段详细设计](docs/10-第四阶段详细设计.md)。
-- [T03报告](docs/test-reports/T03.md)：契约、空库/增量迁移、原认证保留。
-- [T04报告](docs/test-reports/T04.md)：真实单灯闭环、202边界、幂等、事务、三处共享状态。
-- [T05报告](docs/test-reports/T05.md)：54项完整后端检查、40项真实浏览器、真实SIGKILL与确定性崩溃窗口、数据隔离及后续复验。
-- [T03互评](docs/reviews/T03-组员互评.md)、[T04互评](docs/reviews/T04-组员互评.md)、[T05互评](docs/reviews/T05-组员互评.md)均注明“根据组员分工生成的模拟互评草稿”，不冒充实际出席、发言或签字。
-- [详细设计](docs/09-第三阶段详细设计.md)、[任务状态](docs/04-任务与验收清单.md)、[SQL说明](sql/README.md)、[T01](docs/test-reports/T01.md)/[T02](docs/test-reports/T02.md)历史报告。
-
-第四阶段历史：当时保留feature/stage3工作区，未提交、推送或合并，不覆盖用户既有内容；第四阶段源指纹见[最终指纹](docs/test-reports/evidence/stage4-source.sha256)，状态/链接/敏感值检查见[交付审计](docs/test-reports/evidence/stage4-delivery-audit.json)。三人计划职责仍为李明泽架构/策略、刘宏硕后端/控制/部署、林振荣前端/可视化，模拟互评不表示三人已实际掌握代码。
-
-## 第七阶段 · 家庭助手
-
-登录后打开「家庭助手」或 `/assistant`。需要已有空间和设备。单灯种子可以试“打开客厅灯”。合成环境配置有空调和窗帘，可试“把客厅空调调到26度”“把空调调到17度，把窗帘开合40%”。低风险指令会自动提交，预览有效 60 真实秒。需要澄清时选择设备，需要确认时逐项核对。按命令回执和服务端状态判断结果。
-
-默认自动模式。没有配置时明确显示关键词降级。手动选择「仅关键词」时不会调用外部服务。模型只做结构化提取，控制走同一套策略、权限、确认、虚拟设备及 MySQL 回执链。模型可接收指令、房间与设备名称、类型能力和场景名称。使用合成数据演示，避免输入隐私信息。
-
-仅在需要启用真实模型时，为后端设置以下三个环境变量（本机可写入 Git 忽略的 .env）。不要写入前端、策略设置、日志或仓库。后端容器重建后生效，使用 `docker compose up -d --build --wait backend frontend`。保留原数据库卷和 0005 迁移。无需新增依赖。
-
-| 环境变量 | 要求 |
-|---|---|
-| `NL_MODEL_URL` | OpenAI 兼容的完整 HTTPS Chat Completions 端点，包含路径，禁止 URL 用户信息、查询串和片段 |
-| `NL_MODEL_KEY` | 提供方签发的 Bearer 密钥，仅填密钥本身 |
-| `NL_MODEL_NAME` | 提供方的模型 ID，需支持 JSON 对象输出 |
-
-三秒总预算，不跟随重定向，不重试。配置缺失、请求失败、超时、非法 JSON 或结构错误会降级。结构合法但目标或参数越界则直接拒绝。真实模型验证需在配置后观察“大模型解析”、结构化动作、命令成功和设备目标值回读，记录脱敏证据。当前只验证了模拟提供方和关键词链路。
-
-专项测试使用已核对的独立 `.env.test` 和合成数据，模型变量留空。后端测试时停止该测试项目的在线 worker，详见 [T14 报告](docs/test-reports/T14.md)。测试服务启动后在 frontend 运行 `$env:E2E_EVIDENCE_PREFIX='stage7-browser'; npm.cmd run test:e2e -- assistant.spec.js`。每个账号每分钟最多 10 次新解析，短时间重复运行需要等窗口释放。浏览器测试操作合成设备并释放接管，保留确认状态和历史。
-
-[设计](docs/14-第七阶段详细设计.md) · [使用说明](docs/12-用户手册初稿.md) · [模型与降级证据](docs/test-reports/T15.md)。
-
-## 配置、安全与来源
-
-密钥和连接配置只从环境读取；.env*、node_modules、缓存和数据库卷不入仓。cookie为HttpOnly/SameSite=Strict，写请求CSRF，HTTP/WS校验Origin；token不放URL、localStorage或日志。DEMO_MODE=false时故障接口拒绝，成员不能注入故障。
-
-沿用[T00来源决策](docs/reviews/T00-技术与来源决策.md)自研SVG2D，未复制Home3D。灯示意图与页面图形原创；不分发系统字体文件。依赖用锁文件和固定基础镜像digest追踪来源。后端单worker假设是当前可靠性边界，真实硬件不在本轮范围内。
+- [用户手册](docs/交付/06-用户手册.md)：安装、建图、设备控制、场景、环境联动、家庭助手与常见故障排查
+- [现场演示与答辩指南](docs/交付/08-答辩与现场演示.md)：完整演示流程与常见问题说明
+- [课程交付文档索引](docs/交付/README.md)：可行性、需求、概要/详细设计、测试报告与演示材料汇总
+- [OpenAPI 接口契约](docs/contracts/openapi.json) · [WebSocket 事件定义](docs/contracts/events.schema.json)
+- [数据库迁移与结构说明](sql/README.md) · [环境变量模板](.env.example)
