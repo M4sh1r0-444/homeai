@@ -50,6 +50,14 @@ class AutomationRepository:
         self.db.flush()
         return {**deepcopy(clean), "version": row.version}
 
+    def delete_document(self, key):
+        row = self.row(AutomationDocumentRow, key, lock=True)
+        if not row:
+            return False
+        self.db.delete(row)
+        self.db.flush()
+        return True
+
     def append_reading(self, room_id, metric, reading):
         self.db.add(
             EnvironmentRow(

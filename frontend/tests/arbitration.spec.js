@@ -33,10 +33,13 @@ test('T13 设置绑定、睡眠保护、手动倒计时、恢复自动与到期'
     await pause(true);
     await page.getByRole('link', { name: '策略与绑定', exact: true }).click();
     await expect(page.getByRole('heading', { name: '策略设置与语义绑定' })).toBeVisible();
+    await page.getByRole('tab', { name: '接管与光照优先级', exact: true }).click();
     await page.getByLabel('手动接管 真实秒', { exact: true }).fill('10');
+    await page.getByRole('tab', { name: '温控系数与滞回', exact: true }).click();
     await page.getByLabel('最短启停 仿真秒', { exact: true }).fill('0');
     await page.getByRole('button', { name: '保存策略设置', exact: true }).click();
     await expect(page.getByRole('status')).toContainText('策略设置已保存');
+    await page.getByRole('tab', { name: '房间绑定', exact: true }).click();
     await page.getByLabel(name + '湿度传感器', { exact: true }).selectOption('');
     await page.getByRole('button', { name: '保存语义绑定', exact: true }).click();
     await expect(page.getByRole('status')).toContainText('语义绑定已保存');

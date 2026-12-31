@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { useDevices } from '../stores/deviceStore';
+import { InfoTip } from './InfoTip';
 import { formatValue } from '../formatValue';
 
 const labels = {
@@ -38,6 +40,7 @@ const metrics = {
   presence: ['人体', ''],
   illuminance: ['环境光', ' lx'],
 };
+
 const values = {
   cool: '制冷',
   heat: '制热',
@@ -49,127 +52,223 @@ const values = {
   outdoor: '室外温度',
   month: '月份',
 };
+
 function reading(key, r) {
   const [name, unit] = metrics[key] || [key, ''];
-  const value = typeof r.value === 'boolean' ? (r.value ? '有人' : '无人') : formatValue(r.value) + unit;
-  return name + ' ' + (r.valid ? value : '无效（' + label(r.reason) + '）');
+  const value =
+    typeof r.value === 'boolean' ? (r.value ? '有人' : '无人') : formatValue(r.value) + unit;
+  return `${name} ${r.valid ? value : `无效（${label(r.reason)}）`}`;
 }
-const time = (t) => new Date(t).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
 
-function Decision({ record, device, type }) {
+const fullTime = (t) =>
+  new Date(t).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
+
+const shortTime = (t) =>
+  new Date(t).toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
+
+function DecisionRow({ record, device, type, expanded, onToggle }) {
   const { input: d, matchedRules, candidates, admitted, suppressed } = record;
   const actions = (list) =>
     list
       ?.map(([k, v]) => {
         const cap = type?.capabilities.find((c) => c.key === k);
-        const val = typeof v === 'boolean' ? (v ? '开启' : '关闭') : (values[v] ?? formatValue(v)) + (cap?.unit || '');
-        return (cap?.label || k) + ' ' + val;
+        const val =
+          typeof v === 'boolean'
+            ? v
+              ? '开启'
+              : '关闭'
+            : (values[v] ?? formatValue(v)) + (cap?.unit || '');
+        return `${cap?.label || k} ${val}`;
       })
       .join('，') || '保持确认状态';
+
+  const summaryParts = [];
+  const push = (text) => {
+    if (text && !summaryParts.includes(text)) summaryParts.push(text);
+  };
+  push(label(d.reason));
+  for (const r of matchedRules) push(label(r));
+  if (admitted.length) {
+    for (const c of admitted) {
+      if (c.rule) push(label(c.rule));
+      push(actions(c.actions));
+      if (c.reason) push(label(c.reason));
+    }
+  } else if (suppressed.length) {
+    for (const c of suppressed) {
+      if (c.rule) push(label(c.rule));
+      if (c.reason) push(label(c.reason));
+    }
+  }
+
+  const outcome = admitted.length
+    ? { text: '获准', cls: 'ok' }
+    : suppressed.length
+      ? { text: '抑制', cls: 'warn' }
+      : { text: '保持', cls: 'muted' };
+
   return (
-    <article className="decision" data-testid="decision-explanation">
-      <div className="decision-heading">
-        <strong>
-          {device?.name || d.deviceId} · {label(d.reason)}
-        </strong>
-        <span>{d.ownerId ? '场景自身持续温控' : '环境自动'}</span>
-      </div>
-      <small>
-        {time(d.realTime)} · 配置 v{record.configVersion}
-        {d.bindingVersion ? ' / 绑定 v' + d.bindingVersion : ''}
-      </small>
-      {d.inputs && (
-        <p>
-          输入　
-          {Object.entries(d.inputs)
-            .map(([key, r]) => reading(key, r))
-            .join(' · ')}{' '}
-          · 无人累计 {Math.round(d.absenceSimSeconds || 0)} 仿真秒
-        </p>
-      )}
-      {d.Tin != null && (
-        <p>
-          温控　室内 {formatValue(d.Tin)}℃ / 室外 {formatValue(d.Tout)}℃ / 湿度 {formatValue(d.H)}% · {values[d.season] || d.season}（
-          {values[d.seasonSource] || d.seasonSource}） · raw={formatValue(d.raw)}℃ → Tset={formatValue(d.Tset)}℃ ·
-          间隔剩余 {formatValue(d.remainingSimSeconds ?? 0)} 仿真秒
-        </p>
-      )}
-      <p>命中规则　{matchedRules.map(label).join('、') || '无'}</p>
-      <p>
-        候选　
-        {candidates
-          .map(
-            (c) =>
-              label(c.rule || 'thermal_comfort') + ' [' + (c.priority ?? '舒适') + '] ' + actions(c.actions),
-          )
-          .join(' · ') || '无'}
-      </p>
-      <p className="admitted">
-        获准　
-        {admitted
-          .map(
-            (c) =>
-              label(c.rule || 'thermal_comfort') +
-              ' · ' +
-              actions(c.actions) +
-              (c.reason ? '（' + label(c.reason) + '）' : ''),
-          )
-          .join('、') || '无'}
-      </p>
-      <p className="suppressed">
-        抑制　
-        {suppressed.map((c) => (c.rule ? label(c.rule) + ' · ' : '') + label(c.reason)).join('、') || '无'}
-      </p>
-      {d.lease && (
-        <p>
-          当时由{d.lease.source === 'manual' ? '手动' : '场景'}接管，计划到期 {time(d.lease.expiresAt)}
-        </p>
-      )}
-      <details>
-        <summary>设备与执行标识</summary>
-        <p>
-          设备 {d.deviceId} · 仿真时间 {time(d.simulationTime)}
-        </p>
-        {(d.ownerId || d.lease) && <p>接管所有者 {d.ownerId || d.lease.ownerId}</p>}
-        {d.fences && (
-          <p>
-            持久 fence <code>{JSON.stringify(d.fences)}</code> · 动作组 <code>{d.groupId}</code>
+    <article
+      className="log-item"
+      data-testid="decision-explanation"
+      data-expanded={expanded ? 'true' : 'false'}
+    >
+      <button
+        type="button"
+        className="log-row"
+        aria-expanded={expanded}
+        onClick={onToggle}
+      >
+        <span className="log-time">{shortTime(d.realTime)}</span>
+        <span className="log-device">{device?.name || d.deviceId}</span>
+        <span className="log-summary">{summaryParts.join(' · ')}</span>
+        <span className="log-status">
+          <span className={`log-tag ${outcome.cls}`}>{outcome.text}</span>
+          <span className="log-chevron" aria-hidden="true">
+            {expanded ? '▴' : '▾'}
+          </span>
+        </span>
+      </button>
+
+      {expanded && (
+        <div className="log-detail">
+          <p className="log-meta">
+            <span>{fullTime(d.realTime)}</span>
+            <span>{d.ownerId ? '场景自身持续温控' : '环境自动'}</span>
+            <span>
+              配置 v{record.configVersion}
+              {d.bindingVersion ? ` / 绑定 v${d.bindingVersion}` : ''}
+            </span>
           </p>
-        )}
-        {record.requestId && <p>请求 {record.requestId}</p>}
-      </details>
+          {d.inputs && (
+            <p>
+              <span className="log-field">输入</span>
+              {Object.entries(d.inputs)
+                .map(([key, r]) => reading(key, r))
+                .join(' · ')}{' '}
+              · 无人累计 {Math.round(d.absenceSimSeconds || 0)} 仿真秒
+            </p>
+          )}
+          {d.Tin != null && (
+            <p>
+              <span className="log-field">温控</span>
+              室内 {formatValue(d.Tin)}℃ / 室外 {formatValue(d.Tout)}℃ / 湿度 {formatValue(d.H)}% ·{' '}
+              {values[d.season] || d.season}（{values[d.seasonSource] || d.seasonSource}） · raw=
+              {formatValue(d.raw)}℃ → Tset={formatValue(d.Tset)}℃ · 间隔剩余{' '}
+              {formatValue(d.remainingSimSeconds ?? 0)} 仿真秒
+            </p>
+          )}
+          <p>
+            <span className="log-field">命中规则</span>
+            {matchedRules.map(label).join('、') || '无'}
+          </p>
+          <p>
+            <span className="log-field">候选</span>
+            {candidates
+              .map(
+                (c) =>
+                  `${label(c.rule || 'thermal_comfort')} [${c.priority ?? '舒适'}] ${actions(c.actions)}`,
+              )
+              .join(' · ') || '无'}
+          </p>
+          <p className="ok-text">
+            <span className="log-field">获准</span>
+            {admitted
+              .map(
+                (c) =>
+                  `${label(c.rule || 'thermal_comfort')} · ${actions(c.actions)}${c.reason ? `（${label(c.reason)}）` : ''}`,
+              )
+              .join('、') || '无'}
+          </p>
+          <p className="warn-text">
+            <span className="log-field">抑制</span>
+            {suppressed
+              .map((c) => `${c.rule ? `${label(c.rule)} · ` : ''}${label(c.reason)}`)
+              .join('、') || '无'}
+          </p>
+          {d.lease && (
+            <p>
+              <span className="log-field">接管</span>
+              当时由{d.lease.source === 'manual' ? '手动' : '场景'}接管，计划到期{' '}
+              {fullTime(d.lease.expiresAt)}
+            </p>
+          )}
+          <p className="log-ids">
+            <span className="log-field">标识</span>
+            设备 <code>{d.deviceId}</code> · 仿真时间 {fullTime(d.simulationTime)}
+            {(d.ownerId || d.lease) && (
+              <>
+                {' '}
+                · 接管所有者 <code>{d.ownerId || d.lease.ownerId}</code>
+              </>
+            )}
+            {d.fences && (
+              <>
+                {' '}
+                · fence <code>{JSON.stringify(d.fences)}</code> · 动作组 <code>{d.groupId}</code>
+              </>
+            )}
+            {record.requestId && (
+              <>
+                {' '}
+                · 请求 <code>{record.requestId}</code>
+              </>
+            )}
+          </p>
+        </div>
+      )}
     </article>
   );
 }
 
 export function DecisionExplanation({ logs, filter, onFilter }) {
   const { devices, types } = useDevices();
+  const [expanded, setExpanded] = useState({});
+
+  function toggle(id) {
+    setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
+  }
+
   return (
     <section className="surface">
-      <h2>环境仲裁与温控决策解释</h2>
-      <p className="hint">最近 12 次决策变化，输入为当时的快照。稳定结果合并记录，获准命令仍需设备确认。</p>
-      <label>
-        筛选设备{' '}
-        <select value={filter} onChange={(e) => onFilter(e.target.value)}>
-          <option value="">全部设备</option>
-          {Object.values(devices)
-            .filter((d) => types[d.deviceTypeId]?.capabilities.some((c) => c.writable))
-            .map((d) => (
-              <option key={d.id} value={d.id}>
-                {d.name} · {d.id.slice(-6)}
-              </option>
-            ))}
-        </select>
-      </label>
+      <div className="block-head">
+        <div className="block-title">
+          <h2>环境仲裁与温控决策解释</h2>
+          <InfoTip text="最近 12 次决策变化快照。点击任意记录展开完整温控公式与仲裁细节。" />
+        </div>
+        <label className="inline-select">
+          <span>筛选设备</span>
+          <select aria-label="筛选设备" value={filter} onChange={(e) => onFilter(e.target.value)}>
+            <option value="">全部设备</option>
+            {Object.values(devices)
+              .filter((d) => types[d.deviceTypeId]?.capabilities.some((c) => c.writable))
+              .map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.name} · {d.id.slice(-6)}
+                </option>
+              ))}
+          </select>
+        </label>
+      </div>
+
       {logs.length ? (
-        logs.map((d) => {
-          const device = devices[d.input.deviceId];
-          return (
-            <Decision key={d.decisionId} record={d} device={device} type={types[device?.deviceTypeId]} />
-          );
-        })
+        <div className="log-list">
+          {logs.map((d) => {
+            const device = devices[d.input.deviceId];
+            return (
+              <DecisionRow
+                key={d.decisionId}
+                record={d}
+                device={device}
+                type={types[device?.deviceTypeId]}
+                expanded={!!expanded[d.decisionId]}
+                onToggle={() => toggle(d.decisionId)}
+              />
+            );
+          })}
+        </div>
       ) : (
-        <p>尚无决策，配置绑定并继续仿真后求值。</p>
+        <p className="muted">尚无决策，配置绑定并继续仿真后求值。</p>
       )}
     </section>
   );

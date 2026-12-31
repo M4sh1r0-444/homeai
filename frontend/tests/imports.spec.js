@@ -8,6 +8,7 @@ test('T09 JSON校验失败无写入、预览不提交、确认导入与导出',a
   payload.document.rooms=[];payload.document.walls=[];
   const obj={...payload.document.objects[0],id:crypto.randomUUID(),name:`导入页面${Date.now()}`,xCm:100,yCm:180};payload.document.objects=[obj];
   await page.getByRole('link',{name:'物品管理',exact:true}).click();
+  await page.getByRole('button',{name:'导入 / 导出',exact:true}).click();
   const file=page.getByLabel('选择 JSON 文件',{exact:true});
   await file.setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{bad json')});await page.getByRole('button',{name:'校验并预览',exact:true}).click();await expect(page.getByRole('alert')).toContainText('JSON无法解析');
   expect((await(await page.request.get('/api/floorplans/home')).json()).version).toBe(before.version);

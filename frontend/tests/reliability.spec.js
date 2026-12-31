@@ -1,25 +1,25 @@
 import { test, expect } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
-import { light, login, headersFor } from './helpers';
+import { light, login, headersFor, injectFault } from './helpers';
 
 test('离线禁用、失败不变确认值、慢响应timeout后迟到确认', async ({page}) => {
   await login(page);
-  await page.getByRole('button', {name: '模拟离线', exact: true}).click();
+  await injectFault(page, '模拟离线');
   await expect(page.getByRole('button', {name: /^开关：/})).toBeDisabled();
-  await page.getByRole('button', {name: '清除模拟故障', exact: true}).click();
+  await injectFault(page, '清除模拟故障');
   await expect(page.getByRole('button', {name: /^开关：/})).toBeEnabled();
   const before = await page.getByTestId('panel-power').textContent(), target = before === '开启' ? '关闭' : '开启';
-  await page.getByRole('button', {name: '模拟失败', exact: true}).click();
+  await injectFault(page, '模拟失败');
   await page.getByRole('button', {name: `开关：${target}`, exact: true}).click();
   await expect(page.getByTestId('command-feedback').first()).toContainText('设备执行失败');
   for (const id of ['floor-power', 'list-power', 'panel-power']) await expect(page.getByTestId(id)).toHaveText(before);
-  await page.getByRole('button', {name: '模拟慢响应', exact: true}).click();
+  await injectFault(page, '模拟慢响应');
   await page.getByRole('button', {name: `开关：${target}`, exact: true}).click();
   await expect(page.getByTestId('command-feedback').first()).toContainText('等待确认超时');
   await expect(page.getByTestId('pending-power')).toHaveCount(0);
   for (const id of ['floor-power', 'list-power', 'panel-power']) await expect(page.getByTestId(id)).toHaveText(target);
   await expect(page.getByTestId('command-feedback').first()).toContainText('等待确认超时');
-  await page.getByRole('button', {name: '清除模拟故障', exact: true}).click();
+  await injectFault(page, '清除模拟故障');
 });
 
 test('真实WS重复乱序事件与旧快照不回退设备或命令', async ({page}) => {
@@ -112,6 +112,7 @@ test('命令详情不可达不无限spinner，也不把物理目标当作命令�
 
 test('成员没有故障入口，401后停止重连并回登录', async ({page}) => {
   await login(page, true);
+  await expect(page.getByRole('button', {name: '模拟 ▾', exact: true})).toHaveCount(0);
   await expect(page.getByRole('button', {name: '模拟离线', exact: true})).toHaveCount(0);
   const headers = await headersFor(page);
   expect((await page.request.post('/api/auth/logout', {headers})).status()).toBe(204);
@@ -121,7 +122,7 @@ test('成员没有故障入口，401后停止重连并回登录', async ({page})
 
 test('刷新恢复自己的未完成requestId，不重新下发', async ({page}) => {
   await login(page);
-  await page.getByRole('button', {name: '模拟慢响应', exact: true}).click();
+  await injectFault(page, '模拟慢响应');
   const accepted = page.waitForResponse(response => response.request().method() === 'POST' && response.url().endsWith(`/api/devices/${light}/commands`));
   const target = (await page.getByTestId('panel-power').textContent()) === '开启' ? '关闭' : '开启';
   await page.getByRole('button', {name: `开关：${target}`, exact: true}).click();
@@ -133,5 +134,5 @@ test('刷新恢复自己的未完成requestId，不重新下发', async ({page})
   await expect(page.getByTestId('command-feedback').first()).toContainText(command.requestId);
   await expect(page.getByTestId('command-feedback').first()).toContainText('等待确认超时');
   expect(posts).toBe(0);
-  await page.getByRole('button', {name: '清除模拟故障', exact: true}).click();
+  await injectFault(page, '清除模拟故障');
 });

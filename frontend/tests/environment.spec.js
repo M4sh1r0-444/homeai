@@ -14,6 +14,7 @@ test('环境仿真、暂停、倍速、无效读数与恢复',async({page,browse
   await expect(page.getByRole('heading',{name:'环境与动态温控',exact:true})).toBeVisible();
   const headers=await headersFor(page),s=await(await page.request.get('/api/simulator')).json();
   expect((await page.request.put('/api/simulator',{headers,data:{expectedVersion:s.version,paused:true,speed:60,seed:s.seed}})).status()).toBe(200);
+  await page.getByRole('button',{name:/仿真与读数注入/}).click();
   await expect(page.getByRole('button',{name:'高温高湿配置',exact:true})).toBeEnabled();
   await page.getByRole('button',{name:'高温高湿配置',exact:true}).click();
   await page.getByRole('button',{name:'继续仿真',exact:true}).click();

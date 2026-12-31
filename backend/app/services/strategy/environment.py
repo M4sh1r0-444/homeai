@@ -17,6 +17,38 @@ RANGES = {
     "humidity": (0, 100),
     "illuminance": (0, 200000),
 }
+SENSOR_PRECISION = {
+    "temperature": 1,
+    "humidity": 1,
+    "illuminance": 0,
+}
+SENSOR_DEADBAND = {
+    "temperature": 0.1,
+    "humidity": 0.5,
+    "illuminance": 5.0,
+}
+
+
+def quantize_sensor(metric, value):
+    if metric == "presence" or type(value) not in (int, float) or not math.isfinite(value):
+        return value
+    digits = SENSOR_PRECISION.get(metric)
+    if digits is None:
+        return value
+    rounded = round(float(value), digits)
+    return int(rounded) if digits == 0 else rounded
+
+
+def should_report_sensor(metric, current, reported, sample_due, injected):
+    if metric == "presence":
+        return current != reported
+    if type(current) not in (int, float) or not math.isfinite(current):
+        return True
+    if injected:
+        return current != reported
+    if not sample_due:
+        return False
+    return abs(reported - current) >= SENSOR_DEADBAND.get(metric, 0.0)
 
 
 def version_check(current, expected):
@@ -206,7 +238,8 @@ class EnvironmentStrategy:
                     )
                     valid, reason = valid_binding, None
                     injection = s["injections"].get(room_id + ":" + metric)
-                    if injection and datetime.fromisoformat(injection["expiresAt"]) > now:
+                    active_injection = bool(injection and datetime.fromisoformat(injection["expiresAt"]) > now)
+                    if active_injection:
                         value, valid = injection["value"], injection["valid"] and valid
                         reason = None if valid else "injected_invalid"
                     ref = b["sensors"].get(metric)
@@ -217,8 +250,11 @@ class EnvironmentStrategy:
                             sensor = repo.device(ref["deviceId"])
                             if not sensor.online or sensor.stale or sensor.archived:
                                 valid, reason = False, "sensor_offline"
-                            if valid:
-                                reports.append((ref["deviceId"], {ref["capability"]: value}))
+                            if valid and reading_valid(metric, value):
+                                reported = quantize_sensor(metric, value)
+                                current_val = sensor.state.get(ref["capability"])
+                                if should_report_sensor(metric, current_val, reported, sample_due, active_injection):
+                                    reports.append((ref["deviceId"], {ref["capability"]: reported}))
                     valid = valid and reading_valid(metric, value)
                     if not valid and not reason:
                         reason = "invalid_binding_or_value"

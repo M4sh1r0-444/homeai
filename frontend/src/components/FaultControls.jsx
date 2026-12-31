@@ -1,18 +1,76 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { devicesApi } from '../api/devices';
 import { useDevices } from '../stores/deviceStore';
 
-export function FaultControls({device}) {
-  const [busy, setBusy] = useState(false), [message, setMessage] = useState('');
-  const ingest = useDevices(state => state.ingestDevice);
+const FAULTS = [
+  ['offline', '模拟离线'],
+  ['fail', '模拟失败'],
+  ['slow', '模拟慢响应'],
+  ['none', '清除模拟故障'],
+];
+
+export function FaultControls({ device, inPopover = false }) {
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  const ingest = useDevices((state) => state.ingestDevice);
+
+  useEffect(() => {
+    setMessage('');
+  }, [device.id]);
+
   async function inject(kind) {
-    setBusy(true); setMessage('');
+    setBusy(true);
+    setMessage('');
     try {
       const result = await devicesApi.fault(device.id, kind, kind === 'none' ? 0 : 60);
       ingest(result.device);
       setMessage(result.kind === 'none' ? '模拟故障已清除' : '模拟故障已启用，持续60秒');
-    } catch (error) { setMessage(error.message); }
-    finally { setBusy(false); }
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setBusy(false);
+    }
   }
-  return <div className="fault-controls"><h3>模拟器 · 故障注入</h3><p className="hint">仅演示环境管理员可操作。</p><div className="fault-buttons">{[['offline', '模拟离线'], ['fail', '模拟失败'], ['slow', '模拟慢响应'], ['none', '清除模拟故障']].map(([kind, name]) => <button className="small secondary" disabled={busy} key={kind} onClick={() => inject(kind)}>{name}</button>)}</div>{message && <p role="status" className="hint">{message}</p>}</div>;
+
+  if (inPopover) {
+    return (
+      <div className="fault-popover">
+        <div className="pop-title">演示故障注入（管理员）</div>
+        {FAULTS.map(([kind, label]) => (
+          <button key={kind} type="button" disabled={busy} onClick={() => inject(kind)}>
+            {label}
+          </button>
+        ))}
+        {message && (
+          <p role="status" className="fault-msg">
+            {message}
+          </p>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="fault-inline">
+      <span className="fault-inline-label">演示故障注入</span>
+      <div className="fault-inline-actions">
+        {FAULTS.map(([kind, label]) => (
+          <button
+            key={kind}
+            type="button"
+            className="btn-text muted"
+            disabled={busy}
+            onClick={() => inject(kind)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {message && (
+        <span role="status" className="fault-msg-inline">
+          {message}
+        </span>
+      )}
+    </div>
+  );
 }

@@ -16,3 +16,12 @@ export async function headersFor(page) {
   const session = await (await page.request.get('/api/auth/me')).json();
   return {'Origin': new URL(page.url()).origin, 'X-CSRF-Token': session.csrfToken};
 }
+
+export async function injectFault(page, name) {
+  const trigger = page.getByRole('button', {name: '模拟 ▾', exact: true});
+  const button = page.getByRole('button', {name, exact: true});
+  if (!await button.isVisible()) await trigger.click();
+  await button.click();
+  await expect(page.locator('.fault-popover [role="status"]')).toContainText('模拟故障');
+  if (await button.isVisible()) await trigger.click();
+}

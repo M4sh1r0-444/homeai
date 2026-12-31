@@ -30,6 +30,7 @@ test('A28 光照不变，界面调整阈值触发真实自动开灯，恢复原�
     await expect.poll(power).toBe(false);
     await inject('illuminance',175);
     await page.getByRole('link',{name:'策略与绑定'}).click();
+    await page.getByRole('tab',{name:'接管与光照优先级',exact:true}).click();
     const input=page.getByLabel('自动开灯阈值 lx',{exact:true});
     await expect(input).toHaveValue('150');
     await page.waitForTimeout(1500);

@@ -6,7 +6,7 @@ import pytest
 
 from app.models.automation import ReadingInjection, SimulationProfile
 from app.models.planned import BindingsWrite, SimulatorWrite
-from app.services.strategy.environment import EnvironmentStrategy
+from app.services.strategy.environment import EnvironmentStrategy, quantize_sensor, should_report_sensor
 from scripts.stage5_fixture import provision
 
 
@@ -205,3 +205,22 @@ def test_complete_warming_cooling_curve_with_real_ack(environment_context):
     path=Path('/evidence/t11-curve.json')
     if path.parent.exists():
         path.write_text(json.dumps({"kind":"fixed_clock_real_gateway_mysql","seed":42,"speed":60,"transitions":changes,"samples":samples},indent=2),encoding='utf-8')
+
+
+def test_sensor_quantization_and_deadband():
+    assert quantize_sensor("temperature", 29.350481) == 29.4
+    assert quantize_sensor("humidity", 65.14) == 65.1
+    assert quantize_sensor("illuminance", 597.6) == 598
+    assert quantize_sensor("presence", True) is True
+    assert should_report_sensor("temperature", None, 25.0, sample_due=False, injected=False) is True
+    assert should_report_sensor("temperature", 25.0, 25.0, sample_due=True, injected=False) is False
+    assert should_report_sensor("temperature", 25.0, 25.1, sample_due=False, injected=False) is False
+    assert should_report_sensor("temperature", 25.0, 25.1, sample_due=True, injected=False) is True
+    assert should_report_sensor("temperature", 25.0, 25.1, sample_due=False, injected=True) is True
+    assert should_report_sensor("humidity", 60.0, 60.4, sample_due=True, injected=False) is False
+    assert should_report_sensor("humidity", 60.0, 60.5, sample_due=True, injected=False) is True
+    assert should_report_sensor("illuminance", 100, 104, sample_due=True, injected=False) is False
+    assert should_report_sensor("illuminance", 100, 105, sample_due=True, injected=False) is True
+    assert should_report_sensor("presence", False, False, sample_due=True, injected=False) is False
+    assert should_report_sensor("presence", False, True, sample_due=False, injected=False) is True
+

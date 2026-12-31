@@ -13,6 +13,7 @@ from app.core.ports.clock import UtcClock
 from app.data.ports.home import HomeUnitOfWork
 from app.models.home import CommandRequest
 from app.models.planned import Intent, NLAccepted, NLExecution, NLPreview
+from app.services.strategy.ai_permissions import PermissionDenied
 from app.services.strategy.intents import Catalog, Refused, keyword, safe_text
 
 
@@ -66,8 +67,10 @@ def remember(repo, body, user, operation, response):
 
 
 class Assistant:
-    def __init__(self, uow: HomeUnitOfWork, manual, scenes, provider):
+    def __init__(self, uow: HomeUnitOfWork, manual, scenes, provider, config_service=None, permissions=None):
         self.provider = provider
+        self.config_service = config_service
+        self.permissions = permissions
         self.parse_locks = WeakValueDictionary()
         self.uow, self.manual, self.scenes = uow, manual, scenes
         self.clock = UtcClock()
@@ -145,10 +148,16 @@ class Assistant:
         try:
             safe_text(body.text)
             if body.mode == "auto" and not body.clarification:
-                fallback = self.provider.unavailable()
+                if self.config_service and self.provider.transport is None:
+                    active_provider, _ = await asyncio.to_thread(
+                        self.config_service.resolve, user.id, self.provider
+                    )
+                else:
+                    active_provider = self.provider
+                fallback = active_provider.unavailable()
                 if not fallback:
                     context = await asyncio.to_thread(self.context)
-                    output, fallback = await self.provider.parse(body.text, context)
+                    output, fallback = await active_provider.parse(body.text, context)
         except Refused as exc:
             refusal = str(exc)
         # Never hold the arbitration lock, a transaction or a DB connection over network I/O.
@@ -192,6 +201,18 @@ class Assistant:
                     if checked != intents:
                         intents = checked
                         plan = catalog.expand(repo, self.scenes, intents, choices)
+                if self.permissions:
+                    plan = self.permissions.check_nl_intents_in(repo, user, catalog, intents, plan)
+            except PermissionDenied as exc:
+                self.permissions.record_denial_in(repo, user, exc.blocked_ops, exc.reason, body.text)
+                plan = dict(
+                    status="rejected",
+                    reason=exc.reason,
+                    candidates=[],
+                    actions=[],
+                    clarificationIndex=None,
+                )
+                intents = []
             except (Refused, ValidationError) as exc:
                 plan = dict(
                     status="rejected",
@@ -251,34 +272,51 @@ class Assistant:
             for device_id in sorted(plan["stamps"]):
                 repo.device(device_id, lock=True)
             try:
-                current = Catalog(repo).expand(
-                    repo, self.scenes, [Intent(**i) for i in record["intents"]], record["choices"]
-                )
+                catalog = Catalog(repo)
+                intents_live = [Intent(**i) for i in record["intents"]]
+                current = catalog.expand(repo, self.scenes, intents_live, record["choices"])
+                if self.permissions:
+                    current = self.permissions.check_nl_intents_in(
+                        repo, user, catalog, intents_live, current
+                    )
+            except PermissionDenied as exc:
+                denied_nl = exc
             except Refused as exc:
                 raise conflict(str(exc) + " 请重新解析。") from None
-            if digest(current) != digest(plan) or datetime.fromisoformat(record["until"]) <= self.clock.now():
-                raise conflict()
-            execution_id = str(uuid4())
-            ids = []
-            if plan["sceneId"]:
-                scene, changed = self.scenes.admit_in(
-                    repo, plan["sceneId"], str(uuid4()), user.id, self.scenes.clock.now()
-                )
             else:
-                for a in plan["actions"]:
-                    device = repo.device(a["deviceId"], lock=True)
-                    request = CommandRequest(requestId=uuid4(), capability=a["capability"], value=a["value"])
-                    command = self.manual.admit_in(
-                        repo, device, request, user.id, digest(["nl", execution_id, a]), "nl"
+                denied_nl = None
+            if denied_nl is None:
+                if digest(current) != digest(plan) or datetime.fromisoformat(record["until"]) <= self.clock.now():
+                    raise conflict()
+                execution_id = str(uuid4())
+                ids = []
+                if plan["sceneId"]:
+                    scene, changed = self.scenes.admit_in(
+                        repo, plan["sceneId"], str(uuid4()), user.id, self.scenes.clock.now()
                     )
-                    ids.append(str(command.requestId))
-                    updates.append((repo.device(a["deviceId"]), command))
-            accepted = dict(executionId=execution_id, commandRequestIds=ids)
-            repo.put_document(key, {**record, "used": True, "executionId": execution_id})
-            repo.put_document(
-                "nl-exec:" + execution_id, dict(user=user.id, ids=ids, scene=str(scene.id) if scene else None)
+                else:
+                    for a in plan["actions"]:
+                        device = repo.device(a["deviceId"], lock=True)
+                        request = CommandRequest(
+                            requestId=uuid4(), capability=a["capability"], value=a["value"]
+                        )
+                        command = self.manual.admit_in(
+                            repo, device, request, user.id, digest(["nl", execution_id, a]), "nl"
+                        )
+                        ids.append(str(command.requestId))
+                        updates.append((repo.device(a["deviceId"]), command))
+                accepted = dict(executionId=execution_id, commandRequestIds=ids)
+                repo.put_document(key, {**record, "used": True, "executionId": execution_id})
+                repo.put_document(
+                    "nl-exec:" + execution_id,
+                    dict(user=user.id, ids=ids, scene=str(scene.id) if scene else None),
+                )
+                remember(repo, body, user, "execute", accepted)
+        if denied_nl is not None:
+            self.permissions.record_denial(
+                user, denied_nl.blocked_ops, denied_nl.reason, "POST /api/nl/execute"
             )
-            remember(repo, body, user, "execute", accepted)
+            raise AppError(403, "FORBIDDEN", denied_nl.reason)
         if scene:
             self.scenes.publish(scene, changed)
         for update in updates:

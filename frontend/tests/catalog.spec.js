@@ -20,10 +20,12 @@ test('T07 管理界面注册加湿器、通用图布放和动态能力真实控�
   await page.getByRole('button',{name:'保存类型',exact:true}).click();
   await expect(page.getByRole('row').filter({hasText:`${code}_item`})).toBeVisible();
   await page.getByRole('link',{name:'空间与控制',exact:true}).click();
-  await page.getByLabel('布放类型',{exact:true}).selectOption({label:`${name}模板`});
+  await page.getByRole('button',{name:/布放/}).click();
+  await page.getByRole('button',{name:new RegExp(`${name}模板`)}).click();
   await page.getByLabel('xCm',{exact:true}).fill('100');
   await page.getByLabel('yCm',{exact:true}).fill('100');
   await expect(page.getByTestId('save-status')).toHaveText('已保存');
+  await page.getByRole('button',{name:'设备控制',exact:true}).click();
   await expect(page.getByRole('button',{name:'设置目标湿度',exact:true})).toBeVisible();
   await page.getByLabel('目标湿度目标',{exact:true}).fill('55');await page.getByRole('button',{name:'设置目标湿度',exact:true}).click();
   await expect(page.getByTestId('command-feedback').first()).toContainText('执行成功');

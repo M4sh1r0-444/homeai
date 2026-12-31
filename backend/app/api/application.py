@@ -8,6 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException
 
+from app.api.ai import install_ai
 from app.api.catalog import install_catalog
 from app.api.configuration import install_configuration
 from app.api.contracts import install_openapi
@@ -23,7 +24,7 @@ from app.models.auth import AuthResponse, LoginRequest
 MANAGEMENT = {"categories", "device-types", "furniture-types", "floorplans", "rooms", "furniture",
               "settings", "simulator", "automation-bindings"}
 PLANNED = MANAGEMENT | {"devices", "state", "commands", "scenes", "scene-executions",
-                        "env", "decision-logs", "nl"}
+                        "env", "decision-logs", "nl", "ai"}
 
 
 def create_app(settings, auth, ready, runtime=None):
@@ -77,7 +78,8 @@ def create_app(settings, auth, ready, runtime=None):
                     parts = path.split("/")
                     resource = parts[2] if len(parts) > 2 else ""
                     scene_edit = resource == "scenes" and len(parts) <= 4
-                    if (resource in MANAGEMENT or scene_edit) and request.state.identity.user.role != "admin":
+                    ai_perm_write = resource == "ai" and len(parts) > 3 and parts[3] == "permissions"
+                    if (resource in MANAGEMENT or scene_edit or ai_perm_write) and request.state.identity.user.role != "admin":
                         raise AppError(403, "FORBIDDEN", "需要管理员权限")
             response = await call_next(request)
             response.headers.update({"Cache-Control": "no-store", "X-Request-ID": request.state.request_id,
@@ -160,6 +162,7 @@ def create_app(settings, auth, ready, runtime=None):
     install_scenes(app, runtime)
     install_configuration(app, runtime)
     install_nl(app, runtime)
+    install_ai(app, runtime)
 
     @app.api_route("/api/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"], include_in_schema=False)
     def future(path: str):

@@ -9,7 +9,7 @@ test('真实登录、刷新恢复、退出、失效 cookie 与错误口令', asy
   await expect(page.getByRole('alert')).toHaveText('账号或密码错误');
   await page.getByLabel('密码', {exact: true}).fill(process.env.BOOTSTRAP_ADMIN_PASSWORD);
   await page.getByRole('button', {name: '登录', exact: true}).click();
-  await expect(page.getByRole('heading', {name: `你好，${process.env.BOOTSTRAP_ADMIN_USERNAME}`})).toBeVisible();
+  await expect(page.getByRole('heading', {name: '空间与控制'})).toBeVisible();
   await expect(page.getByText('当前角色：')).toContainText('管理员');
   const cookie = (await context.cookies()).find(item => item.name === 'session');
   expect(cookie.httpOnly).toBe(true); expect(cookie.sameSite).toBe('Strict');

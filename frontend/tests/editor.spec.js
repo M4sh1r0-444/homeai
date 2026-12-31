@@ -80,9 +80,11 @@ test('T08 墙体端点、拖动防抖、旋转与已保存删除撤销新ID',asy
   await draw(page,244,84,400,100);await expect(page.getByTestId('save-status')).toHaveText('已保存');
   let current=await(await page.request.get('/api/floorplans/home')).json();
   expect(current.walls.at(-1).start).toEqual(current.walls.at(-2).end);
+  await page.getByRole('button',{name:/布放/}).click();
   await page.getByTitle('拖放吸顶灯',{exact:true}).dragTo(page.getByTestId('editor-canvas'),{targetPosition:{x:100,y:120}});
   const name=`撤销灯${Date.now()}`;await page.getByLabel('物品名称',{exact:true}).fill(name);await page.getByLabel('xCm',{exact:true}).fill('165');await page.getByLabel('yCm',{exact:true}).fill('200');
   await expect(page.getByTestId('save-status')).toHaveText('已保存');
+  await page.getByRole('button',{name:'空间属性',exact:true}).click();
   let writes=0;page.on('request',r=>{if(r.method()==='PUT'&&r.url().endsWith('/api/floorplans/home'))writes++;});
   const a=await at(page,165,200),b=await at(page,220,240);
   await page.mouse.click(a.x,a.y);
@@ -112,8 +114,8 @@ test('T08 搜索交集、列表与图双向定位、加载失败不写空文档'
   await page.getByRole('link',{name:'物品管理',exact:true}).click();await page.getByLabel('搜索物品',{exact:true}).fill('客厅灯');
   await page.getByLabel('筛选类别',{exact:true}).selectOption('lighting');
   const row=page.getByRole('row').filter({hasText:'客厅灯'});await expect(row).toHaveCount(1);
-  await row.getByRole('button',{name:'在图中定位'}).click();await expect(page.getByLabel('物品名称',{exact:true})).toHaveValue('客厅灯');
-  await page.getByRole('button',{name:'选择客厅灯',exact:true}).click();await expect(page.locator('#items tr[data-selected=true]')).toContainText('客厅灯');
+  await row.getByRole('button',{name:'在图中定位'}).click();await page.getByRole('button',{name:'空间属性',exact:true}).click();await expect(page.getByLabel('物品名称',{exact:true})).toHaveValue('客厅灯');
+  await page.getByRole('button',{name:'选择客厅灯',exact:true}).click();await page.getByRole('link',{name:'物品管理',exact:true}).click();await expect(page.locator('#items tr[data-selected=true]')).toContainText('客厅灯');
   let writes=0;await page.route('**/api/floorplans/home',route=>{if(route.request().method()==='GET')route.abort();else{writes++;route.continue();}});
   await page.reload();await expect(page.getByTestId('save-status')).toHaveText('读取失败');expect(writes).toBe(0);
 });

@@ -5,6 +5,7 @@ from uuid import UUID
 
 from pydantic import Field, TypeAdapter, create_model
 
+from app.models import ai as ai_models
 from app.models import home as h
 from app.models import planned as p
 from app.models.auth import AuthResponse, LoginRequest
@@ -75,6 +76,16 @@ operation("POST", "/nl/parse", p.NLParse, p.NLPreview, task="T14")
 operation("POST", "/nl/cancel", p.NLCancel, None, 204, "T14")
 operation("POST", "/nl/execute", p.NLExecute, p.NLAccepted, 202, "T14")
 operation("GET", "/nl/executions/{id}", None, p.NLExecution, task="T14")
+operation("GET", "/ai/config", None, ai_models.AIConfigState, task="T15")
+operation("PUT", "/ai/config", ai_models.AIConfigWrite, ai_models.AIConfigState, task="T15")
+operation("DELETE", "/ai/config", None, ai_models.AIConfigState, task="T15")
+operation("POST", "/ai/config/test", ai_models.AIConfigTest, ai_models.AIConfigTestResult, task="T15")
+operation("GET", "/ai/permissions", None, ai_models.AIPermissionsState, task="T15")
+operation("PUT", "/ai/permissions", ai_models.AIPermissionsWrite, ai_models.AIPermissionsState, task="T15", permission="admin")
+operation("DELETE", "/ai/permissions/audit", None, ai_models.AIPermissionsState, task="T15", permission="admin")
+operation("POST", "/ai/plan", ai_models.AIPlanRequest, ai_models.AIPlanPreview, task="T15")
+operation("POST", "/ai/cancel", ai_models.AICancelRequest, None, 204, "T15")
+operation("POST", "/ai/execute", ai_models.AIExecuteRequest, ai_models.AIExecuteResult, task="T15")
 
 EVENT_DATA = {
     "state.snapshot": h.StateSnapshot, "device.updated": h.Device, "command.updated": h.Command,
@@ -165,8 +176,13 @@ def install_openapi(app):
                 for name, default, maximum in [("page", 1, None), ("pageSize", 20, 100)]:
                     item["parameters"].append({"name": name, "in": "query", "schema": {"type": "integer", "minimum": 1, "default": default, **({"maximum": maximum} if maximum else {})}})
             if method == "DELETE":
-                name = "floorplanVersion" if path.startswith(("/api/rooms", "/api/furniture/")) else "expectedVersion"
-                item["parameters"].append({"name": name, "in": "query", "required": True, "schema": {"type": "integer", "minimum": 1}})
+                if path == "/api/ai/config":
+                    item["parameters"].append({"name": "scope", "in": "query", "required": False, "schema": {"type": "string", "enum": ["personal", "global"], "default": "personal"}})
+                elif path == "/api/ai/permissions/audit":
+                    pass
+                else:
+                    name = "floorplanVersion" if path.startswith(("/api/rooms", "/api/furniture/")) else "expectedVersion"
+                    item["parameters"].append({"name": name, "in": "query", "required": True, "schema": {"type": "integer", "minimum": 1}})
             if method == "GET":
                 filters = []
                 if path in {"/api/device-types", "/api/furniture-types"}:
